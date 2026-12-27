@@ -89,7 +89,7 @@ async function fetchJson(url, { timeoutMs = BULK_TIMEOUT_MS, tries = 2 } = {}) {
 function volRatio(vol, med) {
   if (med == null || !Number.isFinite(vol)) return null;
   if (med > 0) return vol / med;
-  return vol > 0 ? ZERO_MEDIAN_RATIO : null;
+  return vol >= SPIKE_MIN_KRW ? ZERO_MEDIAN_RATIO : null;
 }
 
 function scanOk(payload) {
@@ -98,6 +98,7 @@ function scanOk(payload) {
       payload.meta &&
       payload.meta.bithumb_krw_coins > 0 &&
       payload.meta.gate_overlap > 0 &&
+      payload.meta.complete !== false &&
       Array.isArray(payload.rows) &&
       payload.rows.length > 0
   );
@@ -388,8 +389,10 @@ async function runScan() {
   const mc = {};
   for (const r of paprika.rows) mc[r.symbol] = r;
 
+  let skipped = 0;
   const details = await mapLimit(scan, CONCURRENCY, async (coin) => {
     if (remainingBudget() < 250) {
+      skipped += 1;
       errors.push(`deadline skip ${coin}`);
       return { coin, candles: [], oiHist: [] };
     }
@@ -418,6 +421,9 @@ async function runScan() {
     meta: {
       run_utc: new Date(now * 1000).toISOString(),
       scanned: scan.length,
+      skipped,
+      complete: skipped === 0,
+      stale: false,
       bithumb_krw_coins: Object.keys(bcoins).length,
       gate_overlap: overlap.length,
       usdt_krw: usdtKrw,
@@ -464,6 +470,13 @@ function startScan() {
   return scanInflight;
 }
 
+function staleCopy(payload) {
+  return {
+    ...payload,
+    meta: { ...(payload.meta || {}), stale: true },
+  };
+}
+
 async function getScanPayload() {
   const now = Date.now();
   if (cacheFresh(now)) return scanCache.payload;
@@ -471,14 +484,16 @@ async function getScanPayload() {
     startScan().catch(() => {});
     return scanCache.payload;
   }
-  if (failCache.payload && now - failCache.at < FAIL_TTL_MS) return failCache.payload;
+  if (failCache.payload && now - failCache.at < FAIL_TTL_MS) {
+    return scanCache.payload ? staleCopy(scanCache.payload) : failCache.payload;
+  }
   try {
     const payload = await startScan();
     if (scanOk(payload)) return payload;
-    if (scanCache.payload) return scanCache.payload;
+    if (scanCache.payload) return staleCopy(scanCache.payload);
     return payload;
   } catch (err) {
-    if (scanCache.payload) return scanCache.payload;
+    if (scanCache.payload) return staleCopy(scanCache.payload);
     throw err;
   }
 }
@@ -506,10 +521,13 @@ module.exports = async function handler(req, res) {
   try {
     const payload = await getScanPayload();
     const ok = scanOk(payload);
+    const stale = Boolean(payload && payload.meta && payload.meta.stale);
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader(
       'Cache-Control',
-      ok ? 'public, s-maxage=300, stale-while-revalidate=60' : 'public, s-maxage=30, stale-while-revalidate=30'
+      ok && !stale
+        ? 'public, s-maxage=300, stale-while-revalidate=60'
+        : 'public, s-maxage=30, stale-while-revalidate=30'
     );
     res.status(ok ? 200 : 502).json(payload);
   } catch (e) {

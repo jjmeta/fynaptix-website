@@ -550,6 +550,9 @@ async function load(manual){
     state.meta = data.meta || {};
     state.rows = data.rows;
     render();
+    if (state.meta.stale) {
+      $('metaLine').innerHTML = '<span class="status-err">Showing the previous scan. Last refresh did not complete. Tracking only — no orders.</span>';
+    }
   } catch (e) {
     if (state.rows.length) {
       $('metaLine').innerHTML = '<span class="status-err">Last refresh failed. Showing the previous scan. Tracking only — no orders.</span>';
