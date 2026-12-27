@@ -60,6 +60,7 @@ a{text-decoration:none;color:inherit;}
 .sb-brand-title{font-size:24px;font-weight:800;line-height:1;}
 .sb-group{padding:16px 20px 6px;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-neutral-600);font-weight:400;}
 .sb-item{display:grid;grid-template-columns:28px 1fr;align-items:center;padding:11px 20px;cursor:pointer;user-select:none;font-size:14px;font-weight:600;color:var(--color-neutral-700);transition:background .1s;}
+a.sb-item{color:inherit;}
 .sb-item:hover{background:var(--color-neutral-200);}
 .sb-item.active{background:var(--color-neutral-200);box-shadow:inset 4px 0 0 var(--color-accent);color:var(--color-text);}
 .sb-item-num{font-size:11px;font-weight:400;color:var(--color-neutral-500);}
@@ -433,6 +434,7 @@ a{text-decoration:none;color:inherit;}
     <div class="sb-item" onclick="showView('defi',this)"><span class="sb-item-num">03</span><span>DeFi On-Chain</span></div>
     <div class="sb-item" onclick="showView('hotspots',this)"><span class="sb-item-num">04</span><span>Memes on Chain</span></div>
     <div class="sb-item" onclick="showView('largecap',this)"><span class="sb-item-num">05</span><span>Large Cap</span></div>
+    <a class="sb-item" href="/crypto-scanner/bithumb/"><span class="sb-item-num">12</span><span>Bithumb Wake-Up</span></a>
   </nav>
   <div class="sb-footer">
     <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-neutral-700);margin-bottom:6px;font-weight:400;">Move colours</div>
@@ -441,7 +443,8 @@ a{text-decoration:none;color:inherit;}
       <button class="color-toggle-btn" id="btn-green" onclick="setColorMode('green')"><span class="color-toggle-swatch"><span style="background:oklch(0.5 0.13 150);"></span><span style="background:oklch(0.48 0.18 25);"></span></span>Green</button>
     </div>
     <div class="sb-clock" id="sbClock">Updated —</div>
-    <a class="sb-hub" href="/rwa/">RWA Scanner</a>
+    <a class="sb-hub" href="/crypto-scanner/bithumb/">Bithumb Wake-Up</a>
+    <a class="sb-hub" href="/rwa/" style="margin-top:4px;">RWA Scanner</a>
     <a class="sb-hub" href="/private/" style="margin-top:4px;">← Research Hub</a>
   </div>
 </aside>
@@ -471,6 +474,7 @@ a{text-decoration:none;color:inherit;}
               <div class="ov-tel-item"><span class="ov-tel-dot ov-tel-ok"></span>CG PRO API</div>
               <div class="ov-tel-item" id="ov-last-polled">POLLED —</div>
               <div class="ov-tel-item" id="ov-scan-speed">SCAN —</div>
+              <a class="ov-tel-item" href="/crypto-scanner/bithumb/">BITHUMB WAKE-UP →</a>
             </div>
           </div>
           <div class="ov-metrics">
