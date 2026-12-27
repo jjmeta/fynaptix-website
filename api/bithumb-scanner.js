@@ -17,9 +17,11 @@ const COIN_TIMEOUT_MS = 5500;
 const PAPRIKA_TTL_MS = 45 * 60 * 1000;
 const SCAN_TTL_MS = 300 * 1000;
 const SCAN_SWR_MS = 60 * 1000;
+const FAIL_TTL_MS = 30 * 1000;
 
 let paprikaCache = { at: 0, rows: null, src: 'unavailable' };
 let scanCache = { at: 0, payload: null };
+let failCache = { at: 0, payload: null };
 let scanInflight = null;
 
 function fnum(x) {
@@ -412,8 +414,18 @@ function startScan() {
     .then((payload) => {
       if (payload.meta && payload.meta.bithumb_krw_coins > 0) {
         scanCache = { at: Date.now(), payload };
+        failCache = { at: 0, payload: null };
+      } else {
+        failCache = { at: Date.now(), payload };
       }
       return payload;
+    })
+    .catch((err) => {
+      failCache = {
+        at: Date.now(),
+        payload: { error: 'scanner failure', detail: String(err && err.message ? err.message : err) },
+      };
+      throw err;
     })
     .finally(() => {
       scanInflight = null;
@@ -424,11 +436,18 @@ function startScan() {
 async function getScanPayload() {
   const now = Date.now();
   if (cacheFresh(now)) return scanCache.payload;
+  if (failCache.payload && now - failCache.at < FAIL_TTL_MS) return failCache.payload;
   if (cacheStaleOk(now)) {
     startScan().catch(() => {});
     return scanCache.payload;
   }
   return startScan();
+}
+
+function hasQuery(req) {
+  const raw = String((req && req.url) || '');
+  const i = raw.indexOf('?');
+  return i !== -1 && raw.slice(i + 1).length > 0;
 }
 
 module.exports = async function handler(req, res) {
@@ -440,19 +459,24 @@ module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(405).json({ error: 'method not allowed' });
   }
+  if (hasQuery(req)) {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(400).json({ error: 'query parameters are not supported' });
+  }
 
   try {
     const payload = await getScanPayload();
-    const ok = payload.meta.bithumb_krw_coins > 0;
+    const ok = payload && payload.meta && payload.meta.bithumb_krw_coins > 0;
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader(
       'Cache-Control',
-      ok ? 'public, s-maxage=300, stale-while-revalidate=60' : 'no-store'
+      ok ? 'public, s-maxage=300, stale-while-revalidate=60' : 'public, s-maxage=30, stale-while-revalidate=30'
     );
     res.status(ok ? 200 : 502).json(payload);
   } catch (e) {
-    res.setHeader('Cache-Control', 'no-store');
-    res.status(502).json({ error: 'scanner failure', detail: String(e && e.message ? e.message : e) });
+    const payload = failCache.payload || { error: 'scanner failure', detail: String(e && e.message ? e.message : e) };
+    res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=30');
+    res.status(502).json(payload);
   }
 };
 
