@@ -12,12 +12,16 @@ const BAR = 300;
 const TOP_BY_VALUE = 36;
 const TOP_BY_MOVE = 12;
 const CONCURRENCY = 10;
-const BULK_TIMEOUT_MS = 8000;
-const COIN_TIMEOUT_MS = 5500;
+const BULK_TIMEOUT_MS = 6000;
+const COIN_TIMEOUT_MS = 4000;
 const PAPRIKA_TTL_MS = 45 * 60 * 1000;
 const SCAN_TTL_MS = 300 * 1000;
 const SCAN_SWR_MS = 60 * 1000;
 const FAIL_TTL_MS = 30 * 1000;
+const SCAN_BUDGET_MS = 22000;
+const ZERO_MEDIAN_RATIO = 999;
+
+let scanDeadline = 0;
 
 let paprikaCache = { at: 0, rows: null, src: 'unavailable' };
 let scanCache = { at: 0, payload: null };
@@ -46,11 +50,18 @@ function median(values) {
   return s[Math.floor(s.length / 2)];
 }
 
+function remainingBudget() {
+  if (!scanDeadline) return BULK_TIMEOUT_MS;
+  return scanDeadline - Date.now();
+}
+
 async function fetchJson(url, { timeoutMs = BULK_TIMEOUT_MS, tries = 2 } = {}) {
   let lastErr = null;
   for (let i = 0; i < tries; i++) {
+    const left = remainingBudget();
+    if (left < 250) return { ok: false, error: 'deadline', data: null };
     const ac = new AbortController();
-    const timer = setTimeout(() => ac.abort(), timeoutMs);
+    const timer = setTimeout(() => ac.abort(), Math.min(timeoutMs, left));
     try {
       const r = await fetch(url, {
         headers: { Accept: 'application/json', 'User-Agent': UA },
@@ -73,6 +84,23 @@ async function fetchJson(url, { timeoutMs = BULK_TIMEOUT_MS, tries = 2 } = {}) {
     }
   }
   return { ok: false, error: lastErr || 'failed', data: null };
+}
+
+function volRatio(vol, med) {
+  if (med == null || !Number.isFinite(vol)) return null;
+  if (med > 0) return vol / med;
+  return vol > 0 ? ZERO_MEDIAN_RATIO : null;
+}
+
+function scanOk(payload) {
+  return Boolean(
+    payload &&
+      payload.meta &&
+      payload.meta.bithumb_krw_coins > 0 &&
+      payload.meta.gate_overlap > 0 &&
+      Array.isArray(payload.rows) &&
+      payload.rows.length > 0
+  );
 }
 
 async function mapLimit(items, limit, fn) {
@@ -105,7 +133,7 @@ async function bithumbTickers(errors) {
 
 async function bithumbCandles(coin, errors) {
   const url = `https://api.bithumb.com/v1/candles/minutes/5?market=KRW-${encodeURIComponent(coin)}&count=200`;
-  const r = await fetchJson(url, { timeoutMs: COIN_TIMEOUT_MS, tries: 2 });
+  const r = await fetchJson(url, { timeoutMs: COIN_TIMEOUT_MS, tries: 1 });
   if (!r.ok) {
     errors.push(`bithumb candles ${coin} -> ${r.error}`);
     return [];
@@ -149,7 +177,7 @@ async function gateTickers(errors) {
 
 async function gateOiHist(coin, errors) {
   const url = `https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=${encodeURIComponent(coin)}_USDT&interval=5m&limit=60`;
-  const r = await fetchJson(url, { timeoutMs: COIN_TIMEOUT_MS, tries: 2 });
+  const r = await fetchJson(url, { timeoutMs: COIN_TIMEOUT_MS, tries: 1 });
   if (!r.ok) {
     errors.push(`gate oi ${coin} -> ${r.error}`);
     return [];
@@ -247,7 +275,7 @@ function buildRow(coin, bith, candles, gate, oiHist, mc, usdtKrw, curBar) {
     const prior = cs.slice(-289, -1).map((x) => x.v);
     const med = median(prior);
     row.bar_utc = new Date(last.t * 1000).toISOString().slice(0, 16).replace('T', ' ');
-    row.bith_vol_ratio = med ? last.v / med : null;
+    row.bith_vol_ratio = volRatio(last.v, med);
     row.bith_bar_krw = last.v;
     row.bith_5m_ret_pct = pct(last.c, last.o);
     let mx = null;
@@ -255,10 +283,8 @@ function buildRow(coin, bith, candles, gate, oiHist, mc, usdtKrw, curBar) {
       if (cs.length >= 289 + k || cs.length > k + 30) {
         const seg = cs.slice(-289 - k, -k).map((x) => x.v);
         const m = median(seg);
-        if (m) {
-          const r = cs[cs.length - k].v / m;
-          mx = mx == null ? r : Math.max(mx, r);
-        }
+        const r = volRatio(cs[cs.length - k].v, m);
+        if (r != null) mx = mx == null ? r : Math.max(mx, r);
       }
     }
     row.bith_vol_ratio_max3 = mx;
@@ -342,6 +368,7 @@ function serializeRow(r, rank) {
 
 async function runScan() {
   const t0 = Date.now();
+  scanDeadline = t0 + SCAN_BUDGET_MS;
   const errors = [];
   const now = Math.floor(t0 / 1000);
   const curBar = Math.floor(now / BAR) * BAR;
@@ -362,6 +389,10 @@ async function runScan() {
   for (const r of paprika.rows) mc[r.symbol] = r;
 
   const details = await mapLimit(scan, CONCURRENCY, async (coin) => {
+    if (remainingBudget() < 250) {
+      errors.push(`deadline skip ${coin}`);
+      return { coin, candles: [], oiHist: [] };
+    }
     const [candles, oiHist] = await Promise.all([
       bithumbCandles(coin, errors),
       gateOiHist(coin, errors),
@@ -412,7 +443,7 @@ function startScan() {
   if (scanInflight) return scanInflight;
   scanInflight = runScan()
     .then((payload) => {
-      if (payload.meta && payload.meta.bithumb_krw_coins > 0) {
+      if (scanOk(payload)) {
         scanCache = { at: Date.now(), payload };
         failCache = { at: 0, payload: null };
       } else {
@@ -436,12 +467,20 @@ function startScan() {
 async function getScanPayload() {
   const now = Date.now();
   if (cacheFresh(now)) return scanCache.payload;
-  if (failCache.payload && now - failCache.at < FAIL_TTL_MS) return failCache.payload;
   if (cacheStaleOk(now)) {
     startScan().catch(() => {});
     return scanCache.payload;
   }
-  return startScan();
+  if (failCache.payload && now - failCache.at < FAIL_TTL_MS) return failCache.payload;
+  try {
+    const payload = await startScan();
+    if (scanOk(payload)) return payload;
+    if (scanCache.payload) return scanCache.payload;
+    return payload;
+  } catch (err) {
+    if (scanCache.payload) return scanCache.payload;
+    throw err;
+  }
 }
 
 function hasQuery(req) {
@@ -466,7 +505,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const payload = await getScanPayload();
-    const ok = payload && payload.meta && payload.meta.bithumb_krw_coins > 0;
+    const ok = scanOk(payload);
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader(
       'Cache-Control',

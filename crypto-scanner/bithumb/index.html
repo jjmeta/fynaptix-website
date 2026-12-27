@@ -314,7 +314,8 @@ function isSkip(r){
   return low || (noPrem && r.stage !== 'EARLY' && r.stage !== 'EXTENDED');
 }
 function isPullback(r){
-  return r.range_24h_pct != null && r.range_24h_pct >= 35 && r.range_24h_pct <= 70
+  return r.stage !== 'EARLY' && r.stage !== 'EXTENDED'
+    && r.range_24h_pct != null && r.range_24h_pct >= 35 && r.range_24h_pct <= 70
     && r.oi_4h_chg_pct != null && r.oi_4h_chg_pct >= 10
     && r.bith_prem_pct != null && r.bith_prem_pct > 0;
 }
@@ -378,7 +379,7 @@ function buildTakeaway(rows){
   if (extAll.length) {
     const text = extAll.map(r => {
       const bits = [];
-      if (r.range_24h_pct != null && r.range_24h_pct > 85) bits.push('sitting at ' + num(r.range_24h_pct, 0) + '% of its 24h range');
+      if (r.range_24h_pct != null && r.range_24h_pct >= 90) bits.push('sitting at ' + num(r.range_24h_pct, 0) + '% of its 24h range');
       else if (r.range_24h_pct != null) bits.push('at ' + num(r.range_24h_pct, 0) + '% of its 24h range');
       if (r.bith_24h_pct != null) bits.push('Bithumb 24h ' + signed(r.bith_24h_pct, 1) + '%');
       if (r.oi_4h_chg_pct != null && r.oi_4h_chg_pct < 0) bits.push('4h OI is cooling at ' + signed(r.oi_4h_chg_pct, 1) + '%');
@@ -543,13 +544,19 @@ async function load(manual){
   try {
     const r = await fetch('/api/bithumb-scanner', { cache: manual ? 'no-store' : 'default' });
     const data = await r.json();
-    if (!r.ok && !(data && data.rows)) throw new Error(data.error || ('HTTP ' + r.status));
+    if (!r.ok || !data || !Array.isArray(data.rows) || !data.rows.length) {
+      throw new Error((data && (data.error || (data.meta && data.meta.errors && data.meta.errors[0]))) || ('HTTP ' + r.status));
+    }
     state.meta = data.meta || {};
-    state.rows = data.rows || [];
+    state.rows = data.rows;
     render();
   } catch (e) {
-    $('takeaway').innerHTML = '<div class="status-err">Could not load the live scan. ' + esc(e.message || e) + '</div>';
-    $('metaLine').innerHTML = '<span class="status-err">Last refresh failed. Tracking only — no orders.</span>';
+    if (state.rows.length) {
+      $('metaLine').innerHTML = '<span class="status-err">Last refresh failed. Showing the previous scan. Tracking only — no orders.</span>';
+    } else {
+      $('takeaway').innerHTML = '<div class="status-err">Could not load the live scan. ' + esc(e.message || e) + '</div>';
+      $('metaLine').innerHTML = '<span class="status-err">Last refresh failed. Tracking only — no orders.</span>';
+    }
   } finally {
     state.loading = false;
     $('refreshBtn').disabled = false;
