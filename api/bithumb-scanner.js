@@ -15,8 +15,12 @@ const CONCURRENCY = 10;
 const BULK_TIMEOUT_MS = 8000;
 const COIN_TIMEOUT_MS = 5500;
 const PAPRIKA_TTL_MS = 45 * 60 * 1000;
+const SCAN_TTL_MS = 300 * 1000;
+const SCAN_SWR_MS = 60 * 1000;
 
 let paprikaCache = { at: 0, rows: null, src: 'unavailable' };
+let scanCache = { at: 0, payload: null };
+let scanInflight = null;
 
 function fnum(x) {
   const v = Number(x);
@@ -394,10 +398,42 @@ async function runScan() {
   };
 }
 
+function cacheFresh(now) {
+  return scanCache.payload && now - scanCache.at < SCAN_TTL_MS;
+}
+
+function cacheStaleOk(now) {
+  return scanCache.payload && now - scanCache.at < SCAN_TTL_MS + SCAN_SWR_MS;
+}
+
+function startScan() {
+  if (scanInflight) return scanInflight;
+  scanInflight = runScan()
+    .then((payload) => {
+      if (payload.meta && payload.meta.bithumb_krw_coins > 0) {
+        scanCache = { at: Date.now(), payload };
+      }
+      return payload;
+    })
+    .finally(() => {
+      scanInflight = null;
+    });
+  return scanInflight;
+}
+
+async function getScanPayload() {
+  const now = Date.now();
+  if (cacheFresh(now)) return scanCache.payload;
+  if (cacheStaleOk(now)) {
+    startScan().catch(() => {});
+    return scanCache.payload;
+  }
+  return startScan();
+}
+
 module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+    res.setHeader('Allow', 'GET, OPTIONS');
     return res.status(204).end();
   }
   if (req.method && req.method !== 'GET') {
@@ -406,10 +442,9 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const payload = await runScan();
+    const payload = await getScanPayload();
     const ok = payload.meta.bithumb_krw_coins > 0;
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader(
       'Cache-Control',
       ok ? 'public, s-maxage=300, stale-while-revalidate=60' : 'no-store'
@@ -423,3 +458,4 @@ module.exports = async function handler(req, res) {
 
 module.exports.config = { maxDuration: 30 };
 module.exports.runScan = runScan;
+module.exports.getScanPayload = getScanPayload;
