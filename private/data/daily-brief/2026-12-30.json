@@ -1,0 +1,636 @@
+{
+  "date": "2026-12-30",
+  "scanDate": "Wednesday, 30 Dec 2026 (AEST)",
+  "usSession": "US Session: Tue 29 Dec 2026",
+  "timezone": "AEST",
+  "summary": "U.S. stocks fell for a second day Tuesday (SPY -0.31% to $736.27, QQQ -0.58% to $674.72, VIX +0.78% to 15.55) as the 10-year yield rose to 5.068% and chip stocks slid ahead of the Jan 1 China chip export law; the S&P 500's 50-day average also crossed below its 200-day for the first time since April 2025. Quantum led the nine Fynaptix sleeves (+3.00% avg; IONQ +8.39% on S&P MidCap 400 inclusion) and AI Biotech was the only other green sleeve (+0.85%; RXRX +5.94%). AI & Compute was weakest (-1.75%; SOXL -6.16%), while rare earths stayed bid (USAR +5.00%, MP +1.62%) even as Critical Minerals fell overall (-1.18%).",
+  "macro": [
+    {
+      "id": "SPY",
+      "label": "SPY",
+      "value": "$736.27",
+      "changePct": -0.31,
+      "detail": "-0.31% (+1.01% 1W)",
+      "tone": "danger"
+    },
+    {
+      "id": "QQQ",
+      "label": "QQQ",
+      "value": "$674.72",
+      "changePct": -0.58,
+      "detail": "-0.58% (+0.67% 1W)",
+      "tone": "danger"
+    },
+    {
+      "id": "VIX",
+      "label": "VIX",
+      "value": "15.55",
+      "changePct": 0.78,
+      "detail": "+0.78% (-11.14% 1W)",
+      "tone": "warning"
+    },
+    {
+      "id": "SOXL",
+      "label": "SOXL",
+      "value": "$37.20",
+      "changePct": -6.16,
+      "detail": "-6.16% (-1.98% 1W)",
+      "tone": "danger"
+    },
+    {
+      "id": "US10Y",
+      "label": "US 10Y Yield",
+      "value": "5.068%",
+      "changePct": 0.84,
+      "detail": "+3.2 bps from 5.036% · Weak 7-yr auction",
+      "tone": "warning"
+    },
+    {
+      "id": "WTI",
+      "label": "WTI Crude",
+      "value": "$78.76",
+      "changePct": -1.69,
+      "detail": "-1.69% (-3.70% 1W)",
+      "tone": null
+    },
+    {
+      "id": "Bitcoin",
+      "label": "Bitcoin",
+      "value": "$48,030",
+      "changePct": -1.92,
+      "detail": "-1.92% (+6.74% 1W) · At scan time",
+      "tone": "danger"
+    },
+    {
+      "id": "Gold",
+      "label": "Gold",
+      "value": "$3,542.06",
+      "changePct": -1.43,
+      "detail": "-1.43% (-2.13% 1W)",
+      "tone": "danger"
+    }
+  ],
+  "themes": [
+    {
+      "lead": "Macro & Rates",
+      "title": "Second straight loss: SPY -0.31%, QQQ -0.58% as the 10-year yield climbs to 5.068%",
+      "detail": "Tech led stocks lower for a second day. The 10-year yield rose to 5.068% from 5.036% after the weakest bid-to-cover at a seven-year note auction since December 2021, and the S&P 500's 50-day average fell below its 200-day for the first time since April 2025 (a 'death cross'). The Dow was nearly flat (-0.05%). Gold fell -1.43% and WTI -1.69%.",
+      "status": "Primary driver",
+      "tone": "warning"
+    },
+    {
+      "lead": "Quantum",
+      "title": "Quantum leads (+3.00% avg): IonQ +8.39% on S&P MidCap 400 entry, Rigetti +3.23% on India system",
+      "detail": "S&P Dow Jones Indices said IonQ will join the S&P MidCap 400 before trading opens on Jan 4. Rigetti said India's Centre for Development of Advanced Computing accepted a 108-qubit system in Bengaluru. D-Wave rose +3.10%. Motley Fool notes IonQ is still down about 28% for 2026, Rigetti 52% and D-Wave 66%.",
+      "status": "Top sector",
+      "tone": "success"
+    },
+    {
+      "lead": "AI & Semis",
+      "title": "Chips slide again: SOXL -6.16%, Micron -4.54% on China chip law and CXMT competition",
+      "detail": "SMH fell -1.70% as the China chip export law takes effect Jan 1 and memory stocks fell on concern about competition from Chinese rival CXMT. Nvidia slipped -1.23%. Alphabet (-1.59%) fell after Google disclosed an intruder copied code from versions of two Gemini AI models, and Oracle (-2.08%) fell again.",
+      "status": "Weakest sector",
+      "tone": "danger"
+    },
+    {
+      "lead": "Critical Minerals",
+      "title": "Rare earths stay bid (USAR +5.00%, MP +1.62%, CRML +19.09%) but UUUU and LAC reverse",
+      "detail": "Rare-earth names rose again ahead of the Jan 1 Pentagon ban on magnets sourced from China, Russia, Iran or North Korea; USA Rare Earth is up 38.17% in a week. China has announced no export curbs. Energy Fuels (-6.30%) and Lithium Americas (-5.79%) reversed, leaving the sleeve -1.18%.",
+      "status": "Mixed",
+      "tone": "warning"
+    },
+    {
+      "lead": "AI Biotech",
+      "title": "AI drug discovery bid: RXRX +5.94%, SDGR +2.97% as healthcare outperforms",
+      "detail": "AI Biotech (+0.85% avg) was one of only two green sleeves, with healthcare (XLV +0.20%) among the few S&P sectors higher. Eli Lilly rose +0.31% to $1,350.39.",
+      "status": "Positive",
+      "tone": "success"
+    }
+  ],
+  "sectors": [
+    {
+      "name": "Critical Minerals",
+      "tag": null,
+      "catalyst": "Rare earths stayed bid but the sleeve fell (-1.18% avg): USA Rare Earth (+5.00%, +38.17% 1W) and MP Materials (+1.62%) gained again ahead of the Jan 1 Pentagon China-magnet ban, and Critical Metals (CRML) jumped 19.09%. Energy Fuels (-6.30%) and Lithium Americas (-5.79%) reversed, and copper and lithium names slipped. China has announced no export curbs.",
+      "tickers": [
+        {
+          "ticker": "USAR",
+          "sector": "Critical Minerals",
+          "price": "$7.24",
+          "changePct": 5,
+          "note": "Extends rare-earth rally ahead of the Jan 1 Pentagon China-magnet ban (+38.17% 1W)"
+        },
+        {
+          "ticker": "MP",
+          "sector": "Critical Minerals",
+          "price": "$42.77",
+          "changePct": 1.62,
+          "note": "Rare-earth bid holds for a second day (+11.55% 1W)"
+        },
+        {
+          "ticker": "LAC",
+          "sector": "Critical Minerals",
+          "price": "$1.14",
+          "changePct": -5.79,
+          "note": "Lithium weakest in the sleeve (-2.56% 1W)"
+        },
+        {
+          "ticker": "UUUU",
+          "sector": "Critical Minerals",
+          "price": "$6.69",
+          "changePct": -6.3,
+          "note": "Gives back part of Monday's +5.78% jump (+14.36% 1W)"
+        },
+        {
+          "ticker": "ALB",
+          "sector": "Critical Minerals",
+          "price": "$81.61",
+          "changePct": -1.21,
+          "note": "-0.95% 1W"
+        },
+        {
+          "ticker": "REMX",
+          "sector": "Critical Minerals",
+          "price": "$47.34",
+          "changePct": -0.25,
+          "note": "+3.14% 1W"
+        },
+        {
+          "ticker": "FCX",
+          "sector": "Critical Minerals",
+          "price": "$50.77",
+          "changePct": -1.36,
+          "note": "+0.65% 1W"
+        }
+      ]
+    },
+    {
+      "name": "Energy Storage",
+      "tag": null,
+      "catalyst": "Gave back Monday's gains (-1.29% avg) with every name lower: Fluence (-1.90%), Eos (-1.66%, still +18.67% 1W), Enphase (-1.47%) and QuantumScape (-1.15%).",
+      "tickers": [
+        {
+          "ticker": "EOSE",
+          "sector": "Energy Storage",
+          "price": "$1.78",
+          "changePct": -1.66,
+          "note": "+18.67% 1W"
+        },
+        {
+          "ticker": "FLNC",
+          "sector": "Energy Storage",
+          "price": "$6.21",
+          "changePct": -1.9,
+          "note": "-2.59% 1W"
+        },
+        {
+          "ticker": "ENPH",
+          "sector": "Energy Storage",
+          "price": "$22.12",
+          "changePct": -1.47,
+          "note": "+3.83% 1W"
+        },
+        {
+          "ticker": "GRID",
+          "sector": "Energy Storage",
+          "price": "$160.55",
+          "changePct": -0.27,
+          "note": "+1.49% 1W"
+        },
+        {
+          "ticker": "QS",
+          "sector": "Energy Storage",
+          "price": "$2.59",
+          "changePct": -1.15,
+          "note": "-3.00% 1W"
+        }
+      ]
+    },
+    {
+      "name": "AI & Compute",
+      "tag": null,
+      "catalyst": "Weakest sleeve (-1.75% avg) as tech led a second straight market decline. SOXL fell -6.16% and SMH -1.70% on the Jan 1 China chip export law and concern over competition from Chinese memory maker CXMT (Micron -4.54%). Alphabet (-1.59%) fell after Google said an intruder copied code from two Gemini models, and Oracle (-2.08%) fell again.",
+      "tickers": [
+        {
+          "ticker": "ORCL",
+          "sector": "AI & Compute",
+          "price": "$115.26",
+          "changePct": -2.08,
+          "note": "Second straight decline after Monday's OpenAI Q4 miss report (-2.12% 1W)"
+        },
+        {
+          "ticker": "MSFT",
+          "sector": "AI & Compute",
+          "price": "$461.84",
+          "changePct": -0.41,
+          "note": "+0.29% 1W"
+        },
+        {
+          "ticker": "GOOGL",
+          "sector": "AI & Compute",
+          "price": "$285.55",
+          "changePct": -1.59,
+          "note": "Google disclosed an intruder copied code from two Gemini AI models"
+        },
+        {
+          "ticker": "META",
+          "sector": "AI & Compute",
+          "price": "$722.07",
+          "changePct": -0.97,
+          "note": "-1.08% 1W"
+        },
+        {
+          "ticker": "AMZN",
+          "sector": "AI & Compute",
+          "price": "$273.99",
+          "changePct": -0.02,
+          "note": "+1.18% 1W"
+        },
+        {
+          "ticker": "AVGO",
+          "sector": "AI & Compute",
+          "price": "$397.98",
+          "changePct": -1.52,
+          "note": "+3.35% 1W"
+        },
+        {
+          "ticker": "TSM",
+          "sector": "AI & Compute",
+          "price": "$342.59",
+          "changePct": -1.56,
+          "note": "-0.09% 1W"
+        },
+        {
+          "ticker": "AMD",
+          "sector": "AI & Compute",
+          "price": "$476.95",
+          "changePct": -1.48,
+          "note": "-0.49% 1W"
+        },
+        {
+          "ticker": "SOXL",
+          "sector": "AI & Compute",
+          "price": "$37.20",
+          "changePct": -6.16,
+          "note": "3x semis fund hit as SMH fell 1.70% on the China chip law and CXMT memory competition"
+        }
+      ]
+    },
+    {
+      "name": "Robotics",
+      "tag": null,
+      "catalyst": "Pulled lower by chip-linked names (-1.28% avg): Teradyne (-3.40%), Symbotic (-1.56%) and Nvidia (-1.23%) fell as the China chip export law nears its Jan 1 start; Rockwell (-0.19%) and Tesla (-0.41%) held up better.",
+      "tickers": [
+        {
+          "ticker": "SYM",
+          "sector": "Robotics",
+          "price": "$32.71",
+          "changePct": -1.56,
+          "note": "-3.91% 1W"
+        },
+        {
+          "ticker": "NVDA",
+          "sector": "Robotics",
+          "price": "$140.11",
+          "changePct": -1.23,
+          "note": "Slips as the China chip export law nears its Jan 1 start (+3.87% 1W)"
+        },
+        {
+          "ticker": "ISRG",
+          "sector": "Robotics",
+          "price": "$432.49",
+          "changePct": -0.9,
+          "note": "-0.23% 1W"
+        },
+        {
+          "ticker": "ROK",
+          "sector": "Robotics",
+          "price": "$404.16",
+          "changePct": -0.19,
+          "note": "+2.53% 1W"
+        },
+        {
+          "ticker": "TSLA",
+          "sector": "Robotics",
+          "price": "$384.24",
+          "changePct": -0.41,
+          "note": "-0.79% 1W"
+        },
+        {
+          "ticker": "TER",
+          "sector": "Robotics",
+          "price": "$220.31",
+          "changePct": -3.4,
+          "note": "Weakest Robotics name as chip-related stocks sold off (-3.70% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "Nuclear & SMRs",
+      "tag": null,
+      "catalyst": "Mild, broad pullback (-0.77% avg) as the 10-year yield rose to 5.068%: NuScale (-1.64%), Cameco (-1.18%) and BWXT (-1.07%) slipped, while Constellation Energy (CEG +1.37%) was the lone gainer.",
+      "tickers": [
+        {
+          "ticker": "SMR",
+          "sector": "Nuclear & SMRs",
+          "price": "$3.00",
+          "changePct": -1.64,
+          "note": "+3.09% 1W"
+        },
+        {
+          "ticker": "OKLO",
+          "sector": "Nuclear & SMRs",
+          "price": "$20.23",
+          "changePct": -1.03,
+          "note": "-4.24% 1W"
+        },
+        {
+          "ticker": "VST",
+          "sector": "Nuclear & SMRs",
+          "price": "$146.81",
+          "changePct": -0.8,
+          "note": "-0.32% 1W"
+        },
+        {
+          "ticker": "LEU",
+          "sector": "Nuclear & SMRs",
+          "price": "$78.14",
+          "changePct": -1,
+          "note": "+1.38% 1W"
+        },
+        {
+          "ticker": "CCJ",
+          "sector": "Nuclear & SMRs",
+          "price": "$66.29",
+          "changePct": -1.18,
+          "note": "+0.27% 1W"
+        },
+        {
+          "ticker": "GEV",
+          "sector": "Nuclear & SMRs",
+          "price": "$809.29",
+          "changePct": -0.83,
+          "note": "+2.30% 1W"
+        },
+        {
+          "ticker": "BWXT",
+          "sector": "Nuclear & SMRs",
+          "price": "$139.17",
+          "changePct": -1.07,
+          "note": "+1.98% 1W"
+        },
+        {
+          "ticker": "CEG",
+          "sector": "Nuclear & SMRs",
+          "price": "$278.82",
+          "changePct": 1.37,
+          "note": "Only gainer in Nuclear & SMRs (+0.84% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "AI Biotech",
+      "tag": "Positive",
+      "catalyst": "The only other green sleeve (+0.85% avg), led by AI drug-discovery names Recursion (RXRX +5.94%) and Schrödinger (SDGR +2.97%), with Eli Lilly (+0.31%) steady. Healthcare (XLV +0.20%) was one of the few S&P sectors higher; Tempus AI (-1.44%) and XBI (-0.37%) lagged.",
+      "tickers": [
+        {
+          "ticker": "LLY",
+          "sector": "AI Biotech",
+          "price": "$1,350.39",
+          "changePct": 0.31,
+          "note": "+1.32% 1W"
+        },
+        {
+          "ticker": "RXRX",
+          "sector": "AI Biotech",
+          "price": "$3.03",
+          "changePct": 5.94,
+          "note": "Leads AI Biotech, up for the day on above-average volume (-1.46% 1W)"
+        },
+        {
+          "ticker": "SDGR",
+          "sector": "AI Biotech",
+          "price": "$24.96",
+          "changePct": 2.97,
+          "note": "Second-best AI Biotech name (-4.99% 1W)"
+        },
+        {
+          "ticker": "GH",
+          "sector": "AI Biotech",
+          "price": "$173.54",
+          "changePct": -0.96,
+          "note": "-1.39% 1W"
+        },
+        {
+          "ticker": "ILMN",
+          "sector": "AI Biotech",
+          "price": "$234.54",
+          "changePct": 0.15,
+          "note": "-0.14% 1W"
+        },
+        {
+          "ticker": "XBI",
+          "sector": "AI Biotech",
+          "price": "$154.72",
+          "changePct": -0.37,
+          "note": "-2.20% 1W"
+        },
+        {
+          "ticker": "RLAY",
+          "sector": "AI Biotech",
+          "price": "$25.25",
+          "changePct": 0.16,
+          "note": "+0.44% 1W"
+        },
+        {
+          "ticker": "TEM",
+          "sector": "AI Biotech",
+          "price": "$64.84",
+          "changePct": -1.44,
+          "note": "-6.97% 1W"
+        }
+      ]
+    },
+    {
+      "name": "Defense Tech",
+      "tag": null,
+      "catalyst": "Mixed (-0.91% avg) a day after the U.S. strike on Cuba: Palantir (+0.83%), Ondas (+0.81%) and L3Harris (+0.19%) held up, while Red Cat (-3.25%), Kratos (-2.21%) and AeroVironment (-1.83%, -9.19% 1W) extended their slide.",
+      "tickers": [
+        {
+          "ticker": "ONDS",
+          "sector": "Defense Tech",
+          "price": "$4.98",
+          "changePct": 0.81,
+          "note": "-0.80% 1W"
+        },
+        {
+          "ticker": "RCAT",
+          "sector": "Defense Tech",
+          "price": "$2.38",
+          "changePct": -3.25,
+          "note": "Weakest Defense name (-2.26% 1W)"
+        },
+        {
+          "ticker": "PLTR",
+          "sector": "Defense Tech",
+          "price": "$208.53",
+          "changePct": 0.83,
+          "note": "Leads Defense Tech (+2.24% 1W)"
+        },
+        {
+          "ticker": "LHX",
+          "sector": "Defense Tech",
+          "price": "$273.84",
+          "changePct": 0.19,
+          "note": "-0.27% 1W"
+        },
+        {
+          "ticker": "KTOS",
+          "sector": "Defense Tech",
+          "price": "$32.15",
+          "changePct": -2.21,
+          "note": "-6.23% 1W"
+        },
+        {
+          "ticker": "AVAV",
+          "sector": "Defense Tech",
+          "price": "$128.23",
+          "changePct": -1.83,
+          "note": "-9.19% 1W"
+        }
+      ]
+    },
+    {
+      "name": "Quantum",
+      "tag": "Top sector",
+      "catalyst": "Quantum led all sleeves (+3.00% avg) in a bounce after a brutal 2026: IonQ (+8.39%) jumped after S&P Dow Jones Indices said it will join the S&P MidCap 400 before the open on Jan 4, and Rigetti (+3.23%) said India's C-DAC accepted a 108-qubit system in Bengaluru. D-Wave (+3.10%) and IBM (+0.97%) also rose; all three pure plays remain down sharply on the week.",
+      "tickers": [
+        {
+          "ticker": "QBTS",
+          "sector": "Quantum",
+          "price": "$8.99",
+          "changePct": 3.1,
+          "note": "Rebounds with quantum peers but still -11.08% 1W; down about 66% in 2026 per Motley Fool"
+        },
+        {
+          "ticker": "IBM",
+          "sector": "Quantum",
+          "price": "$284.51",
+          "changePct": 0.97,
+          "note": "+1.61% 1W"
+        },
+        {
+          "ticker": "RGTI",
+          "sector": "Quantum",
+          "price": "$10.56",
+          "changePct": 3.23,
+          "note": "India's C-DAC accepted a 108-qubit Rigetti system at its Bengaluru data center (-14.15% 1W)"
+        },
+        {
+          "ticker": "QTUM",
+          "sector": "Quantum",
+          "price": "$126.54",
+          "changePct": -0.7,
+          "note": "-2.27% 1W"
+        },
+        {
+          "ticker": "IONQ",
+          "sector": "Quantum",
+          "price": "$32.05",
+          "changePct": 8.39,
+          "note": "Leads all tracked names; joins the S&P MidCap 400 before the open on Jan 4, replacing Equitable Holdings (-7.88% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "Space Economy",
+      "tag": null,
+      "catalyst": "Losses narrowed (-0.95% avg) after Monday's -3.65% drop, but the sleeve remains the week's weakest: AST SpaceMobile (-18.70% 1W), Intuitive Machines (LUNR -2.10%, -14.46% 1W) and Planet Labs (-1.90%) stayed under pressure, with Rocket Lab -0.99%.",
+      "tickers": [
+        {
+          "ticker": "RDW",
+          "sector": "Space Economy",
+          "price": "$6.14",
+          "changePct": -0.16,
+          "note": "-7.53% 1W"
+        },
+        {
+          "ticker": "UFO",
+          "sector": "Space Economy",
+          "price": "$40.83",
+          "changePct": -0.44,
+          "note": "-2.34% 1W"
+        },
+        {
+          "ticker": "LUNR",
+          "sector": "Space Economy",
+          "price": "$9.32",
+          "changePct": -2.1,
+          "note": "Weakest Space name (-14.46% 1W)"
+        },
+        {
+          "ticker": "RKLB",
+          "sector": "Space Economy",
+          "price": "$53.67",
+          "changePct": -0.99,
+          "note": "-10.29% 1W after a record 2026 launch year"
+        },
+        {
+          "ticker": "PL",
+          "sector": "Space Economy",
+          "price": "$11.90",
+          "changePct": -1.9,
+          "note": "-13.08% 1W"
+        },
+        {
+          "ticker": "ASTS",
+          "sector": "Space Economy",
+          "price": "$26.47",
+          "changePct": -0.11,
+          "note": "-18.70% 1W; about 80% below its May high per Benzinga"
+        }
+      ]
+    }
+  ],
+  "upcoming": [
+    {
+      "when": "Thu 31 Dec, 12:45 AM AEST",
+      "title": "Chicago PMI (Dec)",
+      "detail": "Previous 57.4, forecast 56. Released Wed 30 Dec, 9:45 AM ET."
+    },
+    {
+      "when": "Thu 31 Dec, 5:00 AM AEST",
+      "title": "FOMC minutes (December meeting)",
+      "detail": "Minutes of the December meeting, at which the Fed raised rates, are due Wed 30 Dec at 2:00 PM ET. With the 10-year yield at 5.068%, any hint of further tightening matters for long-duration AI, quantum and space names."
+    },
+    {
+      "when": "Thu 31 Dec, 11:30 PM AEST",
+      "title": "U.S. Initial Jobless Claims",
+      "detail": "Previous 181K, forecast 190K. U.S. markets close for New Year's Day on Fri 1 Jan."
+    },
+    {
+      "when": "Fri 1 Jan 2027",
+      "title": "Export Controls Modernization Act and Pentagon China-magnet ban take effect",
+      "detail": "The chip export law, including the Blackwell ban to China, and the defense supply-chain ban on Chinese rare-earth magnets both start on Jan 1. Watch whether China retaliates with mineral export curbs, the key driver for MP, USAR and UUUU."
+    },
+    {
+      "when": "Mon 4 Jan 2027",
+      "title": "IonQ joins the S&P MidCap 400",
+      "detail": "IonQ replaces Equitable Holdings before the open; index funds buy around the change."
+    },
+    {
+      "when": "Wed 6 Jan, 1:00 AM AEST",
+      "title": "ISM Manufacturing PMI (Dec) and JOLTS Job Openings (Nov)",
+      "detail": "ISM previous 55.4, forecast 55.1. JOLTS previous 7.739M, forecast 7.75M."
+    },
+    {
+      "when": "Fri 8 Jan, 11:30 PM AEST",
+      "title": "December Nonfarm Payrolls and Unemployment Rate",
+      "detail": "Payrolls previous -6K, forecast +67K. Unemployment previous 4.0%, forecast 4.1%. The first big rates test of 2027."
+    }
+  ],
+  "watchNote": {
+    "lead": "Holiday-shortened week",
+    "detail": "U.S. equity markets close Friday, Jan 1 for New Year's Day, so Wednesday and Thursday (U.S. time) are the final two sessions of 2026."
+  }
+}
