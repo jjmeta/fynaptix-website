@@ -72,6 +72,7 @@ function sidebar(activeId){
     +'<div class="hub-nav-groups">'
     +'<div class="hub-nav-group-label">Research</div>'
     +'<a class="hub-nav-item" href="/private/"><span class="hub-nav-num"></span><span>Home</span><span></span></a>'
+    +'<a class="hub-nav-item" href="/private/daily-brief/"><span class="hub-nav-num">●</span><span>Daily Brief</span><span></span></a>'
     +'<a class="hub-nav-item" href="/private/overview.html"><span class="hub-nav-num">★</span><span>Weekly Brief</span><span></span></a>'
     +sItems+oGroups+'</div>'
     +'<div class="hub-sidebar-footer"><a href="https://fynaptix.com/">← Public site</a></div>'

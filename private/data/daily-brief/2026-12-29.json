@@ -1,0 +1,626 @@
+{
+  "date": "2026-12-29",
+  "scanDate": "Tuesday, 29 Dec 2026 (AEST)",
+  "usSession": "US Session: Mon 28 Dec 2026",
+  "timezone": "AEST",
+  "summary": "U.S. stocks slipped Monday (SPY -0.22% to $738.58, QQQ -0.32% to $678.67, VIX +4.11% to 15.44) after a U.S. strike on a Cuban naval shipyard and President Trump's decision to let the China AI chip export bill become law. Only two of nine Fynaptix sleeves finished green: Critical Minerals led (+2.77% avg; USAR +13.13%, UUUU +5.78%) on China retaliation risk, and Energy Storage followed (+1.56%; ENPH +3.17%, EOSE +5.23%). Semis recovered from premarket losses (SOX +0.84%, SOXL +2.24%). Speculative tech sold off hard: Space Economy (-3.65%) and Quantum (-3.34%) were the weakest sleeves, and Defense Tech (-1.75%) gave back its early Cuba-strike pop.",
+  "macro": [
+    {
+      "id": "SPY",
+      "label": "SPY",
+      "value": "$738.58",
+      "changePct": -0.22,
+      "detail": "-0.22% (+0.99% 1W)",
+      "tone": "danger"
+    },
+    {
+      "id": "QQQ",
+      "label": "QQQ",
+      "value": "$678.67",
+      "changePct": -0.32,
+      "detail": "-0.32% (-0.18% 1W)",
+      "tone": "danger"
+    },
+    {
+      "id": "VIX",
+      "label": "VIX",
+      "value": "15.44",
+      "changePct": 4.11,
+      "detail": "+4.11% (-12.97% 1W)",
+      "tone": "warning"
+    },
+    {
+      "id": "SOXL",
+      "label": "SOXL",
+      "value": "$39.64",
+      "changePct": 2.24,
+      "detail": "+2.24% (-11.34% 1W)",
+      "tone": "success"
+    },
+    {
+      "id": "US10Y",
+      "label": "US 10Y Yield",
+      "value": "5.028%",
+      "changePct": 0,
+      "detail": "Unchanged · Holding above 5%",
+      "tone": "warning"
+    },
+    {
+      "id": "WTI",
+      "label": "WTI Crude",
+      "value": "$80.10",
+      "changePct": -0.65,
+      "detail": "-0.65% (-1.43% 1W)",
+      "tone": null
+    },
+    {
+      "id": "Bitcoin",
+      "label": "Bitcoin",
+      "value": "$48,609",
+      "changePct": -1.3,
+      "detail": "-1.30% (+4.78% 1W)",
+      "tone": "danger"
+    },
+    {
+      "id": "Gold",
+      "label": "Gold",
+      "value": "$3,594.45",
+      "changePct": -1.1,
+      "detail": "-1.10% (-1.72% 1W)",
+      "tone": "danger"
+    }
+  ],
+  "themes": [
+    {
+      "lead": "Macro & Geopolitics",
+      "title": "U.S. strike on Cuba and China chip-law friction push SPY (-0.22%) and QQQ (-0.32%) lower",
+      "detail": "Stocks slipped Monday after President Trump said the U.S. struck a Cuban naval shipyard in Havana, and after he said he would let the China AI chip export bill become law without signing it, raising the risk of retaliation from Beijing. SPY closed at $738.58, QQQ at $678.67, and VIX rose +4.11% to 15.44. Bitcoin fell -1.30% to $48,609 and gold -1.10%.",
+      "status": "Primary driver",
+      "tone": "warning"
+    },
+    {
+      "lead": "Critical Minerals",
+      "title": "Rare earths lead (+2.77% avg): USAR +13.13%, UUUU +5.78% on China retaliation risk",
+      "detail": "Reuters and Dow Jones reported rare-earth stocks climbing after Trump said he would allow the export-controls bill to pass, renewing fears China could restrict critical-mineral exports. USA Rare Earth (+31.6% 1W) and Energy Fuels (+14.8% 1W) led, with MP +1.28% ahead of the Jan 1 Pentagon China-magnet ban.",
+      "status": "Top sector",
+      "tone": "success"
+    },
+    {
+      "lead": "AI & Semis",
+      "title": "Chips recover from premarket export-law selling; OpenAI Q4 miss report hits Oracle",
+      "detail": "The Export Controls Modernization Act of 2026, which bans exports of Nvidia's Blackwell chips to China, takes effect Jan 1. NVDA and AMD were down about 3% premarket, but SOX closed +0.84% and SOXL +2.24%, with NVDA flat. Oracle fell -1.94% after the FT reported OpenAI missed an internal Q4 target and burned $13.5B in the quarter.",
+      "status": "Sector split",
+      "tone": "warning"
+    },
+    {
+      "lead": "Quantum & Space",
+      "title": "Speculative tech sells off: Quantum (-3.34% avg) and Space Economy (-3.65% avg) are the weakest sleeves",
+      "detail": "Rigetti (-5.10%), D-Wave (-5.01%) and IonQ (-4.67%) extended losses of about 20% on the week as China chip-law worries hit speculative tech. Space names fell broadly (LUNR -5.56%, ASTS -4.78%, RKLB -3.96%) even as Rocket Lab closed out a record 2026 with a 100% launch success rate.",
+      "status": "Laggards",
+      "tone": "danger"
+    },
+    {
+      "lead": "Defense Tech",
+      "title": "Cuba strike lifts drone stocks premarket, but gains fade by the close",
+      "detail": "Dow Jones reported Red Cat up 5.7% and AeroVironment and Kratos up about 2% in early trade after the Cuba strike. By the close only RCAT held a gain (+0.82%); ONDS (-4.45%) gave back part of last week's $500M Army counter-drone rally, and AVAV fell -3.53%.",
+      "status": "Faded rally",
+      "tone": "warning"
+    }
+  ],
+  "sectors": [
+    {
+      "name": "Critical Minerals",
+      "tag": "Top sector",
+      "catalyst": "Rare earths led all sleeves after President Trump said he will let the China AI chip export bill become law without his signature, renewing fears of Chinese mineral retaliation: USA Rare Earth (USAR +13.13%) and Energy Fuels (UUUU +5.78%) led, with MP (+1.28%) and REMX (+0.38%) firmer ahead of the Jan 1 Pentagon China-magnet ban.",
+      "tickers": [
+        {
+          "ticker": "USAR",
+          "sector": "Critical Minerals",
+          "price": "$6.89",
+          "changePct": 13.13,
+          "note": "Leads all tracked names as rare earths rally on China retaliation risk (+31.6% 1W)"
+        },
+        {
+          "ticker": "MP",
+          "sector": "Critical Minerals",
+          "price": "$42.09",
+          "changePct": 1.28,
+          "note": "Rare-earth bid ahead of Jan 1 Pentagon China-magnet ban (+17.9% 1W)"
+        },
+        {
+          "ticker": "LAC",
+          "sector": "Critical Minerals",
+          "price": "$1.21",
+          "changePct": -1.63,
+          "note": "Lithium cools after +14% week"
+        },
+        {
+          "ticker": "UUUU",
+          "sector": "Critical Minerals",
+          "price": "$7.14",
+          "changePct": 5.78,
+          "note": "Energy Fuels jumps on China export-restriction risk; Vacuumschmelze deal in focus"
+        },
+        {
+          "ticker": "ALB",
+          "sector": "Critical Minerals",
+          "price": "$82.61",
+          "changePct": -0.12,
+          "note": "Lithium flat"
+        },
+        {
+          "ticker": "REMX",
+          "sector": "Critical Minerals",
+          "price": "$47.46",
+          "changePct": 0.38,
+          "note": "Rare-earth/strategic metals ETF edges up"
+        },
+        {
+          "ticker": "FCX",
+          "sector": "Critical Minerals",
+          "price": "$51.47",
+          "changePct": 0.57,
+          "note": "Copper miner firm"
+        }
+      ]
+    },
+    {
+      "name": "Energy Storage",
+      "tag": "Positive",
+      "catalyst": "Eos Energy (EOSE +5.23%) extended its run and Enphase (ENPH +3.17%) rebounded, while Fluence (FLNC -1.86%) gave back Thursday's gain.",
+      "tickers": [
+        {
+          "ticker": "EOSE",
+          "sector": "Energy Storage",
+          "price": "$1.81",
+          "changePct": 5.23,
+          "note": "Extends rally (+17.9% 1W) as 45X tax-credit liquidity momentum carries into final week"
+        },
+        {
+          "ticker": "FLNC",
+          "sector": "Energy Storage",
+          "price": "$6.33",
+          "changePct": -1.86,
+          "note": "Grid-scale storage gives back Thursday gains"
+        },
+        {
+          "ticker": "ENPH",
+          "sector": "Energy Storage",
+          "price": "$22.45",
+          "changePct": 3.17,
+          "note": "Residential solar/storage rebounds (+2.5% 1W)"
+        },
+        {
+          "ticker": "GRID",
+          "sector": "Energy Storage",
+          "price": "$160.98",
+          "changePct": -0.3,
+          "note": "Grid infrastructure ETF flat"
+        },
+        {
+          "ticker": "QS",
+          "sector": "Energy Storage",
+          "price": "$2.62",
+          "changePct": 1.55,
+          "note": "Solid-state battery small-cap edges higher (-9.7% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "AI & Compute",
+      "tag": null,
+      "catalyst": "Chips shrugged off premarket export-law selling: SOX closed +0.84% and SOXL +2.24%, with AVGO +1.44% and AMD +0.63%. Cloud names lagged after the FT reported OpenAI missed an internal Q4 target, hitting Oracle (ORCL -1.94%).",
+      "tickers": [
+        {
+          "ticker": "ORCL",
+          "sector": "AI & Compute",
+          "price": "$117.71",
+          "changePct": -1.94,
+          "note": "FT says OpenAI missed internal Q4 target; Oracle has a $300B OpenAI contract"
+        },
+        {
+          "ticker": "MSFT",
+          "sector": "AI & Compute",
+          "price": "$463.73",
+          "changePct": -0.62,
+          "note": "Cloud megacap dips"
+        },
+        {
+          "ticker": "GOOGL",
+          "sector": "AI & Compute",
+          "price": "$290.16",
+          "changePct": -0.94,
+          "note": "Megacap lower in risk-off session"
+        },
+        {
+          "ticker": "META",
+          "sector": "AI & Compute",
+          "price": "$729.11",
+          "changePct": -1.06,
+          "note": "Megacap lower"
+        },
+        {
+          "ticker": "AMZN",
+          "sector": "AI & Compute",
+          "price": "$274.04",
+          "changePct": -0.06,
+          "note": "Flat"
+        },
+        {
+          "ticker": "AVGO",
+          "sector": "AI & Compute",
+          "price": "$404.12",
+          "changePct": 1.44,
+          "note": "Chips recover from premarket export-law selling"
+        },
+        {
+          "ticker": "TSM",
+          "sector": "AI & Compute",
+          "price": "$348.03",
+          "changePct": -0.02,
+          "note": "Flat; Cathie Wood reported buying ~$9M of TSMC"
+        },
+        {
+          "ticker": "AMD",
+          "sector": "AI & Compute",
+          "price": "$484.13",
+          "changePct": 0.63,
+          "note": "Recovers from ~3% premarket drop on export-curb fears"
+        },
+        {
+          "ticker": "SOXL",
+          "sector": "AI & Compute",
+          "price": "$39.64",
+          "changePct": 2.24,
+          "note": "3x semis rebounds with SOX (+0.84%) despite export law (-11.3% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "Robotics",
+      "tag": null,
+      "catalyst": "Teradyne (TER +3.50%) rallied with semis, while Tesla (-1.95%) and Symbotic (-2.47%) fell; NVDA closed flat after a ~3% premarket drop.",
+      "tickers": [
+        {
+          "ticker": "SYM",
+          "sector": "Robotics",
+          "price": "$33.23",
+          "changePct": -2.47,
+          "note": "Warehouse robotics lower"
+        },
+        {
+          "ticker": "NVDA",
+          "sector": "Robotics",
+          "price": "$141.85",
+          "changePct": 0.01,
+          "note": "Flat at close after ~3% premarket drop; Blackwell China ban in new law"
+        },
+        {
+          "ticker": "ISRG",
+          "sector": "Robotics",
+          "price": "$436.40",
+          "changePct": -0.43,
+          "note": "Surgical robotics softer"
+        },
+        {
+          "ticker": "ROK",
+          "sector": "Robotics",
+          "price": "$404.94",
+          "changePct": 0.15,
+          "note": "Industrial automation steady"
+        },
+        {
+          "ticker": "TSLA",
+          "sector": "Robotics",
+          "price": "$385.83",
+          "changePct": -1.95,
+          "note": "Lower; Cathie Wood reported trimming"
+        },
+        {
+          "ticker": "TER",
+          "sector": "Robotics",
+          "price": "$228.06",
+          "changePct": 3.5,
+          "note": "Robotics/chip-test name rallies with semis rebound"
+        }
+      ]
+    },
+    {
+      "name": "Nuclear & SMRs",
+      "tag": null,
+      "catalyst": "Mild risk-off drift: CEG (-1.99%) and OKLO (-1.35%) slipped while SMR (+0.66%) and GEV (+0.29%) held up.",
+      "tickers": [
+        {
+          "ticker": "SMR",
+          "sector": "Nuclear & SMRs",
+          "price": "$3.05",
+          "changePct": 0.66,
+          "note": "SMR developer edges up"
+        },
+        {
+          "ticker": "OKLO",
+          "sector": "Nuclear & SMRs",
+          "price": "$20.44",
+          "changePct": -1.35,
+          "note": "Extends slide (-10.4% 1W)"
+        },
+        {
+          "ticker": "VST",
+          "sector": "Nuclear & SMRs",
+          "price": "$147.99",
+          "changePct": -0.5,
+          "note": "Power producer dips"
+        },
+        {
+          "ticker": "LEU",
+          "sector": "Nuclear & SMRs",
+          "price": "$78.93",
+          "changePct": -0.93,
+          "note": "Enrichment name lower"
+        },
+        {
+          "ticker": "CCJ",
+          "sector": "Nuclear & SMRs",
+          "price": "$67.08",
+          "changePct": -0.84,
+          "note": "Uranium miner softer"
+        },
+        {
+          "ticker": "GEV",
+          "sector": "Nuclear & SMRs",
+          "price": "$816.09",
+          "changePct": 0.29,
+          "note": "Grid/nuclear equipment holds up"
+        },
+        {
+          "ticker": "BWXT",
+          "sector": "Nuclear & SMRs",
+          "price": "$140.67",
+          "changePct": -0.27,
+          "note": "Naval nuclear flat"
+        },
+        {
+          "ticker": "CEG",
+          "sector": "Nuclear & SMRs",
+          "price": "$275.06",
+          "changePct": -1.99,
+          "note": "Weakest nuclear name in risk-off tape"
+        }
+      ]
+    },
+    {
+      "name": "AI Biotech",
+      "tag": null,
+      "catalyst": "Biotech followed the broader tape lower (XBI -1.17%), with Recursion (RXRX -2.72%) and Relay (RLAY -2.06%) the weakest; Illumina (+0.61%) bucked the trend.",
+      "tickers": [
+        {
+          "ticker": "LLY",
+          "sector": "AI Biotech",
+          "price": "$1,346.24",
+          "changePct": -0.26,
+          "note": "Pharma megacap flat"
+        },
+        {
+          "ticker": "RXRX",
+          "sector": "AI Biotech",
+          "price": "$2.86",
+          "changePct": -2.72,
+          "note": "AI drug discovery lower (-13.3% 1W)"
+        },
+        {
+          "ticker": "SDGR",
+          "sector": "AI Biotech",
+          "price": "$24.24",
+          "changePct": -0.12,
+          "note": "Flat"
+        },
+        {
+          "ticker": "GH",
+          "sector": "AI Biotech",
+          "price": "$175.23",
+          "changePct": -0.72,
+          "note": "Diagnostics softer"
+        },
+        {
+          "ticker": "ILMN",
+          "sector": "AI Biotech",
+          "price": "$234.18",
+          "changePct": 0.61,
+          "note": "Genomics edges up"
+        },
+        {
+          "ticker": "XBI",
+          "sector": "AI Biotech",
+          "price": "$155.30",
+          "changePct": -1.17,
+          "note": "Biotech ETF lower in risk-off session"
+        },
+        {
+          "ticker": "RLAY",
+          "sector": "AI Biotech",
+          "price": "$25.21",
+          "changePct": -2.06,
+          "note": "AI-biotech lower"
+        },
+        {
+          "ticker": "TEM",
+          "sector": "AI Biotech",
+          "price": "$65.79",
+          "changePct": -1.17,
+          "note": "AI diagnostics lower (-5.9% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "Defense Tech",
+      "tag": null,
+      "catalyst": "A U.S. strike on a Cuban naval shipyard lifted drone stocks premarket, but gains faded: Ondas (ONDS -4.45%) and AeroVironment (AVAV -3.53%) fell, and only Red Cat (RCAT +0.82%) closed green.",
+      "tickers": [
+        {
+          "ticker": "ONDS",
+          "sector": "Defense Tech",
+          "price": "$4.94",
+          "changePct": -4.45,
+          "note": "Gives back part of $500M Army C-UAS IDIQ rally; ceiling value, initial order ~$0.87M"
+        },
+        {
+          "ticker": "RCAT",
+          "sector": "Defense Tech",
+          "price": "$2.46",
+          "changePct": 0.82,
+          "note": "Only green drone name; rose 5.7% in early trade after U.S. strike on Cuban naval shipyard"
+        },
+        {
+          "ticker": "PLTR",
+          "sector": "Defense Tech",
+          "price": "$206.82",
+          "changePct": -0.64,
+          "note": "Slips with broader tech"
+        },
+        {
+          "ticker": "LHX",
+          "sector": "Defense Tech",
+          "price": "$273.31",
+          "changePct": -0.52,
+          "note": "Defense prime steady"
+        },
+        {
+          "ticker": "KTOS",
+          "sector": "Defense Tech",
+          "price": "$32.87",
+          "changePct": -2.19,
+          "note": "Early Cuba-strike pop faded into close"
+        },
+        {
+          "ticker": "AVAV",
+          "sector": "Defense Tech",
+          "price": "$130.62",
+          "changePct": -3.53,
+          "note": "Early Cuba-strike pop faded; weakest defense name (-6.7% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "Quantum",
+      "tag": null,
+      "catalyst": "Quantum sold off again as China chip-law worries hit speculative tech: Rigetti (-5.10%), D-Wave (-5.01%) and IonQ (-4.67%), all down roughly 20% on the week.",
+      "tickers": [
+        {
+          "ticker": "QBTS",
+          "sector": "Quantum",
+          "price": "$8.72",
+          "changePct": -5.01,
+          "note": "Quantum sell-off deepens (-19.7% 1W)"
+        },
+        {
+          "ticker": "IBM",
+          "sector": "Quantum",
+          "price": "$281.79",
+          "changePct": -0.96,
+          "note": "Large-cap quantum exposure dips with tech"
+        },
+        {
+          "ticker": "RGTI",
+          "sector": "Quantum",
+          "price": "$10.23",
+          "changePct": -5.1,
+          "note": "Weakest quantum name (-23.7% 1W) as China chip-law worries hit speculative tech"
+        },
+        {
+          "ticker": "QTUM",
+          "sector": "Quantum",
+          "price": "$127.43",
+          "changePct": -0.97,
+          "note": "Quantum ETF lower"
+        },
+        {
+          "ticker": "IONQ",
+          "sector": "Quantum",
+          "price": "$29.57",
+          "changePct": -4.67,
+          "note": "Slides on China chip-law pressure on tech (-20.4% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "Space Economy",
+      "tag": null,
+      "catalyst": "Weakest sleeve for a second straight session: Intuitive Machines (LUNR -5.56%), AST SpaceMobile (ASTS -4.78%) and Rocket Lab (RKLB -3.96%) fell despite Rocket Lab closing out a record 2026 with a 100% mission success rate.",
+      "tickers": [
+        {
+          "ticker": "RDW",
+          "sector": "Space Economy",
+          "price": "$6.15",
+          "changePct": -2.69,
+          "note": "Space sell-off (-11.8% 1W)"
+        },
+        {
+          "ticker": "UFO",
+          "sector": "Space Economy",
+          "price": "$41.01",
+          "changePct": -1.39,
+          "note": "Space ETF lower"
+        },
+        {
+          "ticker": "LUNR",
+          "sector": "Space Economy",
+          "price": "$9.52",
+          "changePct": -5.56,
+          "note": "Weakest space name (-15.5% 1W)"
+        },
+        {
+          "ticker": "RKLB",
+          "sector": "Space Economy",
+          "price": "$54.20",
+          "changePct": -3.96,
+          "note": "Falls despite record 2026 (final Electron launch, 100% success)"
+        },
+        {
+          "ticker": "PL",
+          "sector": "Space Economy",
+          "price": "$12.13",
+          "changePct": -3.5,
+          "note": "Earth imaging lower (-10.8% 1W)"
+        },
+        {
+          "ticker": "ASTS",
+          "sector": "Space Economy",
+          "price": "$26.50",
+          "changePct": -4.78,
+          "note": "Extends slide (-18.6% 1W) despite Vodafone Spain approvals"
+        }
+      ]
+    }
+  ],
+  "upcoming": [
+    {
+      "when": "Thu 31 Dec, 12:45 AM AEST",
+      "title": "Chicago PMI (Dec)",
+      "detail": "Previous 57.4, forecast 56. Released Wed 30 Dec, 9:45 AM ET, in one of the last full U.S. sessions of 2026."
+    },
+    {
+      "when": "Thu 31 Dec, 11:30 PM AEST",
+      "title": "U.S. Initial Jobless Claims",
+      "detail": "Previous 181K, forecast 190K. U.S. markets close for New Year's Day on Fri 1 Jan."
+    },
+    {
+      "when": "Fri 1 Jan 2027",
+      "title": "Export Controls Modernization Act and Pentagon China-magnet ban take effect",
+      "detail": "The chip export law, including the Blackwell ban to China, and the defense supply-chain ban on Chinese rare-earth magnets both start on Jan 1. Watch whether China retaliates with mineral export curbs, which is the key driver for MP, USAR and UUUU."
+    },
+    {
+      "when": "Wed 6 Jan, 1:00 AM AEST",
+      "title": "ISM Manufacturing PMI (Dec) and JOLTS Job Openings (Nov)",
+      "detail": "ISM previous 55.4, forecast 55.1. JOLTS previous 7.739M, forecast 7.75M."
+    },
+    {
+      "when": "Fri 8 Jan, 11:30 PM AEST",
+      "title": "December Nonfarm Payrolls and Unemployment Rate",
+      "detail": "Payrolls previous -6K, forecast +67K. Unemployment previous 4.0%, forecast 4.1%. With the 10-year yield near 5.03%, this is the first big rates test of 2027."
+    }
+  ],
+  "watchNote": {
+    "lead": "Holiday-shortened week",
+    "detail": "U.S. equity markets close Friday, Jan 1 for New Year's Day, so Tuesday to Thursday (U.S. time) are the final three sessions of 2026."
+  }
+}
