@@ -5,6 +5,13 @@
   "refresh_schedule": "Mondays (each feed refreshed independently; check each feed's own \"generated\" field for its actual last-updated date)",
   "feeds": [
     {
+      "id": "daily_brief",
+      "name": "Daily Brief",
+      "description": "Daily nine-sector market scan: summary, macro snapshot, sector catalysts, ticker movers, themes and upcoming catalysts. Index lists every published day.",
+      "url": "https://fynaptix.com/private/data/daily-brief/index.json",
+      "source_page": "https://fynaptix.com/private/daily-brief/"
+    },
+    {
       "id": "weekly_brief",
       "name": "Weekly Brief",
       "description": "Cross-sector scoreboard, themes, news, risk gauge and week-ahead catalysts synthesizing all 9 sector dashboards.",

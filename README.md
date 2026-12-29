@@ -1,3 +1,16 @@
+# Fynaptix
+
+## Daily Brief (Research Hub)
+
+The private Research Hub publishes Jeremy's weekday/Saturday market scan at [`/private/daily-brief/`](https://fynaptix.com/private/daily-brief/). The page is static and data-driven: a new day is published by writing JSON only.
+
+**Files a daily update must add or change**
+
+1. `private/data/daily-brief/YYYY-MM-DD.json` — the day's scan (filename uses the Brisbane scan date).
+2. `private/data/daily-brief/index.json` — set `"latest"` to that date and add the day to `"briefs"`.
+
+Schema, field notes, and a tiny example live in [`private/data/daily-brief/README.md`](private/data/daily-brief/README.md). Seeded day: `2026-12-29` (US session Mon 28 Dec 2026). Archive URLs use `/private/daily-brief/?date=YYYY-MM-DD`.
+
 # Fynaptix Claude Enterprise Edition
 
 Updated enterprise positioning focused on:

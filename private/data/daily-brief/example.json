@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-30",
+  "scanDate": "Wednesday, 30 Dec 2026 (AEST)",
+  "usSession": "US Session: Tue 29 Dec 2026",
+  "timezone": "AEST",
+  "summary": "One short paragraph covering the US session, the top sleeve, and the weakest sleeve.",
+  "macro": [
+    { "id": "SPY", "label": "SPY", "value": "$738.58", "changePct": -0.22, "detail": "-0.22% (+0.99% 1W)", "tone": "danger" },
+    { "id": "QQQ", "label": "QQQ", "value": "$678.67", "changePct": -0.32, "detail": "-0.32% (-0.18% 1W)", "tone": "danger" },
+    { "id": "VIX", "label": "VIX", "value": "15.44", "changePct": 4.11, "detail": "+4.11% (-12.97% 1W)", "tone": "warning" },
+    { "id": "SOXL", "label": "SOXL", "value": "$39.64", "changePct": 2.24, "detail": "+2.24% (-11.34% 1W)", "tone": "success" },
+    { "id": "US10Y", "label": "US 10Y Yield", "value": "5.028%", "changePct": 0, "detail": "Unchanged · Holding above 5%", "tone": "warning" },
+    { "id": "WTI", "label": "WTI Crude", "value": "$80.10", "changePct": -0.65, "detail": "-0.65% (-1.43% 1W)", "tone": null },
+    { "id": "Bitcoin", "label": "Bitcoin", "value": "$48,609", "changePct": -1.3, "detail": "-1.30% (+4.78% 1W)", "tone": "danger" },
+    { "id": "Gold", "label": "Gold", "value": "$3,594.45", "changePct": -1.1, "detail": "-1.10% (-1.72% 1W)", "tone": "danger" }
+  ],
+  "themes": [
+    {
+      "lead": "Macro & Geopolitics",
+      "title": "Headline for the day's primary driver",
+      "detail": "Two or three sentences of context.",
+      "status": "Primary driver",
+      "tone": "warning"
+    }
+  ],
+  "sectors": [
+    {
+      "name": "Critical Minerals",
+      "tag": "Top sector",
+      "catalyst": "What moved this sleeve today.",
+      "tickers": [
+        { "ticker": "USAR", "sector": "Critical Minerals", "price": "$6.89", "changePct": 13.13, "note": "Short mover note" }
+      ]
+    }
+  ],
+  "upcoming": [
+    { "when": "Thu 31 Dec, 12:45 AM AEST", "title": "Chicago PMI (Dec)", "detail": "Previous 57.4, forecast 56." }
+  ],
+  "watchNote": {
+    "lead": "Holiday-shortened week",
+    "detail": "Optional callout above the upcoming catalysts."
+  }
+}
