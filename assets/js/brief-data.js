@@ -188,8 +188,34 @@
       .slice(0, n || 5);
   }
 
-  function catalysts(brief, n) {
-    return ((brief && brief.upcoming) || []).slice(0, n || 4);
+  var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+
+  function parseWhen(when, briefDate) {
+    var text = String(when || '');
+    var match = text.match(/(\d{1,2})\s+([A-Za-z]{3})(?:\s+(\d{4}))?/);
+    if (!match) return null;
+    var month = MONTHS[match[2].toLowerCase()];
+    if (month == null) return null;
+    var base = parseDate(briefDate) || new Date();
+    var year = match[3] ? +match[3] : base.getUTCFullYear();
+    if (!match[3] && month < base.getUTCMonth()) year += 1;
+    return new Date(Date.UTC(year, month, +match[1]));
+  }
+
+  function catalysts(brief, n, days) {
+    var list = ((brief && brief.upcoming) || []).slice();
+    if (days) {
+      var start = parseDate(brief && brief.date);
+      if (start) {
+        var end = new Date(start.getTime() + days * 86400000);
+        list = list.filter(function (item) {
+          var when = parseWhen(item.when, brief.date);
+          if (!when) return true;
+          return when >= start && when <= end;
+        });
+      }
+    }
+    return list.slice(0, n || 4);
   }
 
   global.FYNBriefData = {

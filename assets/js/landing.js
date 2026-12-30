@@ -40,7 +40,7 @@
           + '<p class="lp-brief-takeaway">' + esc(brief.summary || '') + '</p>';
       }
 
-      var cats = D.catalysts(brief, 4);
+      var cats = D.catalysts(brief, 4, 7);
       var catBody = document.getElementById('lp-catalysts-body');
       if (catBody) {
         if (!cats.length) fallback('lp-catalysts-body');

@@ -11,9 +11,7 @@
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('fyn-theme', next); } catch (e) {}
     document.querySelectorAll('.fx-theme-toggle').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
-      btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      btn.textContent = next === 'dark' ? 'Light' : 'Dark';
+      labelButton(btn, next);
     });
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', next === 'dark' ? '#0E0E0E' : '#F6F4F0');
@@ -26,7 +24,24 @@
     btn.addEventListener('click', function () {
       apply(current() === 'dark' ? 'light' : 'dark');
     });
+    labelButton(btn, current());
     return btn;
+  }
+
+  function labelButton(btn, theme) {
+    var next = theme === 'light' ? 'light' : 'dark';
+    btn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+    btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    if (btn.textContent !== (next === 'dark' ? 'Light' : 'Dark')) {
+      btn.textContent = next === 'dark' ? 'Light' : 'Dark';
+    }
+  }
+
+  function isVisible(el) {
+    if (!el) return false;
+    if (el.closest('[hidden]')) return false;
+    var style = window.getComputedStyle(el);
+    return style.display !== 'none' && style.visibility !== 'hidden';
   }
 
   function place(parent, before) {
@@ -81,19 +96,13 @@
       ensureHomeLink(footer || side);
     });
 
-    document.querySelectorAll('.lp-mobile-nav, .nav-links, #main-nav').forEach(function (nav) {
-      if (nav.querySelector('a[href="/"].fx-home-link, a.fx-home-nav')) return;
+    document.querySelectorAll('.lp-mobile-nav').forEach(function (nav) {
+      if (nav.querySelector('a[href="/"]')) return;
       var a = document.createElement('a');
       a.href = '/';
       a.className = 'fx-home-link fx-home-nav';
       a.textContent = '← Home';
-      if (nav.classList.contains('nav-links')) {
-        var li = document.createElement('li');
-        li.appendChild(a);
-        nav.insertBefore(li, nav.firstChild);
-      } else {
-        nav.insertBefore(a, nav.firstChild);
-      }
+      nav.insertBefore(a, nav.firstChild);
     });
 
     if (!document.querySelector('a[href="/"]')) {
@@ -120,11 +129,13 @@
     var hubTop = document.querySelector('.topbar-right, .topbar');
     if (hubTop && !document.querySelector('.hub-sidebar .fx-theme-toggle, .sidebar .fx-theme-toggle')) place(hubTop);
 
-    var botsHeader = document.querySelector('.page-header .ph-inner, .page-header, header');
-    if (botsHeader && !document.querySelector('.fx-theme-toggle')) place(botsHeader);
+    var authWall = document.getElementById('auth-wall');
+    if (authWall && isVisible(authWall)) place(authWall.querySelector('.auth-hdr') || authWall);
 
-    var toggles = document.querySelectorAll('.fx-theme-toggle');
-    if (!toggles.length) {
+    var botsHeader = document.querySelector('.page-header .ph-inner, .page-header, header');
+    if (botsHeader && isVisible(botsHeader) && !visibleToggle()) place(botsHeader);
+
+    if (!visibleToggle()) {
       var fallback = document.createElement('div');
       fallback.className = 'fx-theme-fallback';
       fallback.style.cssText = 'position:fixed;top:12px;right:12px;z-index:400;';
@@ -132,10 +143,18 @@
       document.body.appendChild(fallback);
     } else {
       var fallbackWrap = document.querySelector('.fx-theme-fallback');
-      if (fallbackWrap && document.querySelector('.hub-sidebar .fx-theme-toggle, .sidebar .fx-theme-toggle, .lp-nav .fx-theme-toggle, .tn-sb-footer .fx-theme-toggle, .sb-footer .fx-theme-toggle')) {
+      if (fallbackWrap && visibleToggle() && visibleToggle() !== fallbackWrap.querySelector('.fx-theme-toggle')) {
         fallbackWrap.remove();
       }
     }
+  }
+
+  function visibleToggle() {
+    var found = null;
+    document.querySelectorAll('.fx-theme-toggle').forEach(function (btn) {
+      if (!found && isVisible(btn)) found = btn;
+    });
+    return found;
   }
 
   function mount() {
@@ -156,6 +175,7 @@
       scheduled = false;
       ensureHomeRoutes();
       mountToggle();
+      apply(current());
     }, 50);
   });
   obs.observe(document.documentElement, { childList: true, subtree: true });

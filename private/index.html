@@ -145,10 +145,10 @@
       var cls=t.changePct>0?'up':t.changePct<0?'dn':'';
       return '<div class="hh-row"><span>'+x(t.ticker)+'</span><span class="'+cls+'">'+D.formatPct(t.changePct)+'</span></div>';
     }).join('')||'<p class="hh-muted">No movers in this scan.</p>';
-    var cats=D.catalysts(brief,6);
+    var cats=D.catalysts(brief,6,7);
     document.getElementById('hh-catalysts').innerHTML=cats.map(function(c){
       return '<div class="hh-row"><span>'+x(c.title)+'<div class="hh-muted">'+x(c.when)+'</div></span></div>';
-    }).join('')||'<p class="hh-muted">No upcoming catalysts listed.</p>';
+    }).join('')||'<p class="hh-muted">No catalysts in the next 7 days.</p>';
   }).catch(fail);
 
   if(window.FYNHeatmap){
