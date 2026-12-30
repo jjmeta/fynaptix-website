@@ -234,6 +234,11 @@ html:not([data-theme]) body {
 .fx-theme-toggle[aria-pressed="true"] {
   background: var(--fx-surface-2);
 }
+.fx-hub-theme-toggle { display: none; margin: 4px 20px 12px; align-self: flex-start; }
+@media (max-width: 768px) {
+  .fx-hub-theme-toggle { display: inline-flex; }
+  .hub-sidebar-footer .fx-theme-toggle { display: none; }
+}
 
 .fx-home-link {
   display: inline-flex;
