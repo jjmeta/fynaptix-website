@@ -198,7 +198,7 @@ function renderThemes(brief){
     return '<article class="db-read-row">'
       +'<div class="db-read-head">'
       +'<span class="db-read-kicker">'+x(n)+' · '+x(th.lead||'')+'</span>'
-      +(th.status?'<span class="db-read-tag">'+x(th.status)+'</span>':'')
+      +(th.status?'<span class="db-read-tag '+x(th.tone||'')+'">'+x(th.status)+'</span>':'')
       +'</div>'
       +'<h3 class="db-read-title">'+x(th.title)+'</h3>'
       +'<p class="db-read-body">'+x(th.detail)+'</p>'

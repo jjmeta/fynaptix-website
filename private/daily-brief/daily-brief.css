@@ -39,6 +39,8 @@
 .db-read-title{margin:0;font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-.02em;color:var(--color-text);}
 .db-read-avg{font-size:16px;line-height:1.4;font-weight:700;}
 .db-read-tag{font-size:14px;line-height:1.4;font-weight:600;color:var(--color-accent-700);}
+.db-read-tag.success{color:oklch(0.5 0.13 150);}
+.db-read-tag.warning,.db-read-tag.danger{color:var(--color-accent-700);}
 .db-read-body{margin:0;max-width:none;font-size:16px;line-height:1.65;color:var(--color-text);}
 .db-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
 .db-pill{font-size:13px;font-weight:700;padding:4px 7px;background:var(--n200);letter-spacing:.02em;}
@@ -74,11 +76,6 @@
 .db-archive-date{font-weight:800;}
 .db-archive-meta{font-size:13px;color:var(--n800);}
 .db-archive-go{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--n700);}
-
-.db-theme-status{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;}
-.db-theme-status.success{color:oklch(0.5 0.13 150);}
-.db-theme-status.warning{color:var(--color-accent-700);}
-.db-theme-status.danger{color:var(--color-accent-700);}
 
 @media(max-width:768px){
   .db-menu{display:block;width:calc(100% - 32px);margin:0 16px 12px;padding:10px 12px;border:1px solid var(--color-text);background:var(--color-bg);color:var(--color-text);font:inherit;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:left;cursor:pointer;}
