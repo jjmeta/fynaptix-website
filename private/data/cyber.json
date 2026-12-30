@@ -1,0 +1,245 @@
+{
+  "sector": "cyber",
+  "title": "Fynaptix · Cybersecurity & AI Security Research",
+  "heading": "Cybersecurity & AI Security Intelligence",
+  "subheading": "Platform security, zero trust and the identity layer for AI agents, after a record year for the cyber ETFs.",
+  "kicker": "AGENTIC DEFENCE // DEC 2026",
+  "generated": "Dec 30, 2026",
+  "disclaimer": "Not financial advice. This page organizes public information for research purposes only — not a recommendation to buy or sell any security.",
+  "footnote": "Figures approximate, from public reporting as of Dec 30, 2026. Always confirm independently. Refreshed weekly (Mondays).",
+  "kpis": [
+    {
+      "value": "+94.6%",
+      "sub": "HACK, 2026 YTD",
+      "highlight": true,
+      "label": "Best year on record with three sessions left (Dec 29); prior best was +38.6% in 2020. CIBR +69% YTD."
+    },
+    {
+      "value": "$43.9B",
+      "sub": "CROWDSTRIKE TO BUY ZSCALER",
+      "highlight": false,
+      "label": "All-stock deal announced Nov 23: 1.135 CRWD shares per ZS share. Still pending close."
+    },
+    {
+      "value": "$3.44B",
+      "sub": "PALO ALTO FQ1 REVENUE",
+      "highlight": false,
+      "label": "+39% YoY; Next-Gen Security ARR $9.73B (+66%). FY27 revenue guide raised to $14.52–14.57B."
+    },
+    {
+      "value": "Dec 2",
+      "sub": "NSA POST-QUANTUM WARNING",
+      "highlight": false,
+      "label": "Told national-security system operators to accelerate the switch to post-quantum cryptography. HACK +9.8% the next day."
+    }
+  ],
+  "themes": [
+    {
+      "tag": "DEC 17",
+      "title": "Palo Alto to acquire Clutch Security",
+      "description": "AI-agent and non-human identity discovery, to be integrated with Prisma AIRS."
+    },
+    {
+      "tag": "DEC 3",
+      "title": "HACK +9.8% after the NSA post-quantum warning",
+      "description": "CIBR up 18% since the Dec 2 notice, per Dec 29 coverage."
+    },
+    {
+      "tag": "NOV 23",
+      "title": "CrowdStrike agrees to buy Zscaler for ~$43.9B",
+      "description": "Same day both companies reported: CRWD record net new ARR, ZS revenue +20% and guidance withdrawn."
+    },
+    {
+      "tag": "NOV 18",
+      "title": "Palo Alto raises FY27 revenue guide to ~$14.5B",
+      "description": "Revenue $3.44B (+39%); Applied Compute acquisition announced."
+    },
+    {
+      "tag": "NOV 5",
+      "title": "Cloudflare Q3 revenue $782.5M, guide raised",
+      "description": "2026 revenue guide lifted to ~$2.96B."
+    },
+    {
+      "tag": "UPCOMING",
+      "title": "CrowdStrike–Zscaler close and Palo Alto FQ2",
+      "description": "Deal completion and whether Palo Alto’s Q2 NGS ARR lands in the $10.20–10.22B guide."
+    }
+  ],
+  "tiers": [
+    {
+      "tier": "TIER 1",
+      "label": "Platform leaders",
+      "note": "Tiered by maturity and role — not a ranked buy list.",
+      "columns": [
+        "Ticker",
+        "Company",
+        "Angle",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "ticker": "CRWD",
+          "company": "CrowdStrike",
+          "angle": "FQ3 FY27 (Nov 23): revenue $1.58B (+28%), record net new ARR $419.2M, ending ARR $6.26B (+27%). Falcon Guardian, which secures AI agents, crossed $100M ARR. Agreed to buy Zscaler for ~$43.9B in stock.",
+          "watch for": "Deal close, integration and whether SafeMind models actually improve once Zscaler network data is added. Record quarter is already in the price after HACK’s run."
+        },
+        {
+          "ticker": "PANW",
+          "company": "Palo Alto Networks",
+          "angle": "FQ1 FY27 (Nov 18): revenue $3.44B (+39%), NGS ARR $9.73B (+66%), RPO $21.0B (+35%). Raised FY27 revenue guide to $14.52–14.57B. Announced ~$4.5B Applied Compute deal and, on Dec 17, a deal for Clutch Security to map AI-agent identities into Prisma AIRS.",
+          "watch for": "Two acquisitions at once. Watch close timing and whether NGS ARR growth holds near the 61% Q2 guide."
+        },
+        {
+          "ticker": "ZS",
+          "company": "Zscaler",
+          "angle": "FQ1 FY27 (Nov 23): revenue $949.3M (+20%), ARR $3.882B (+21%), free cash flow $416.5M. Withdrew guidance because of the pending CrowdStrike sale.",
+          "watch for": "Standalone upside is now the deal spread, not the operating story. A failed or delayed close is the risk; until then ZS trades as a stub of CRWD."
+        }
+      ]
+    },
+    {
+      "tier": "TIER 2",
+      "label": "Network & edge",
+      "note": "Tiered by maturity and role — not a ranked buy list.",
+      "columns": [
+        "Ticker",
+        "Company",
+        "Angle",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "ticker": "NET",
+          "company": "Cloudflare",
+          "angle": "Q3 (Nov 5): revenue $782.5M (+39%); raised 2026 revenue guide to ~$2.963–2.964B. December coverage cited an Autonomous WAF launch and a sharp rise in AI-driven attack traffic.",
+          "watch for": "Edge security is a different budget from endpoint and SASE. Confirm the AI-traffic figures on Cloudflare’s own materials before treating them as a KPI."
+        }
+      ]
+    }
+  ],
+  "private_watchlist": [
+    {
+      "name": "Clutch Security",
+      "value": "Pending PANW deal · AI-agent identity",
+      "note": "Palo Alto agreed on Dec 17 to acquire Clutch to discover AI agents and non-human identities and fold them into Prisma AIRS. Terms not disclosed in the announcement used here."
+    },
+    {
+      "name": "Applied Compute",
+      "value": "~$4.5B · PANW all-stock",
+      "note": "Announced with Palo Alto’s Nov 18 results: open-weight models for enterprise AI security. Close and product integration still ahead."
+    }
+  ],
+  "bear_case": [
+    {
+      "title": "A record year is already priced",
+      "description": "HACK +94.6% and CIBR +69% in 2026, versus roughly +8% for the S&P 500. From end-May to Dec 2, CIBR added less than 15% before the NSA warning restarted the rally. Counter: The Dec 2 post-quantum notice is a real procurement catalyst, not just a headline."
+    },
+    {
+      "title": "Consolidation cuts the pure-play set",
+      "description": "If CrowdStrike closes the $43.9B Zscaler deal, one of the four names on this page disappears into another. Counter: A combined endpoint-plus-network dataset is the strategic point of the deal."
+    },
+    {
+      "title": "Growth is not the same as cash kept",
+      "description": "Zscaler’s FQ1 free-cash-flow margin was 44%, down from 52% a year earlier, even as revenue grew 20%. Counter: CrowdStrike posted record free cash flow of $474M in the same week."
+    },
+    {
+      "title": "AI cuts both ways",
+      "description": "Vendors are selling AI-agent security because agents create new identity and exploit paths. That spend can pause if enterprises slow agent rollouts. Counter: Palo Alto’s NGS ARR still grew 66% in the latest quarter."
+    }
+  ],
+  "catalysts": [
+    {
+      "date": "Dec 17",
+      "title": "Palo Alto to acquire Clutch Security",
+      "description": "AI-agent and non-human identity discovery, to be integrated with Prisma AIRS."
+    },
+    {
+      "date": "Dec 3",
+      "title": "HACK +9.8% after the NSA post-quantum warning",
+      "description": "CIBR up 18% since the Dec 2 notice, per Dec 29 coverage."
+    },
+    {
+      "date": "Nov 23",
+      "title": "CrowdStrike agrees to buy Zscaler for ~$43.9B",
+      "description": "Same day both companies reported: CRWD record net new ARR, ZS revenue +20% and guidance withdrawn."
+    },
+    {
+      "date": "Nov 18",
+      "title": "Palo Alto raises FY27 revenue guide to ~$14.5B",
+      "description": "Revenue $3.44B (+39%); Applied Compute acquisition announced."
+    },
+    {
+      "date": "Nov 5",
+      "title": "Cloudflare Q3 revenue $782.5M, guide raised",
+      "description": "2026 revenue guide lifted to ~$2.96B."
+    },
+    {
+      "date": "Upcoming",
+      "title": "CrowdStrike–Zscaler close and Palo Alto FQ2",
+      "description": "Deal completion and whether Palo Alto’s Q2 NGS ARR lands in the $10.20–10.22B guide."
+    }
+  ],
+  "etfs": [
+    {
+      "ticker": "HACK",
+      "name": "Amplify Cybersecurity",
+      "note": "+94.6% in 2026 through Dec 29 · best year on record",
+      "return": 94.6
+    },
+    {
+      "ticker": "CIBR",
+      "name": "First Trust NASDAQ Cybersecurity",
+      "note": "+69% in 2026 through Dec 29 · largest fund in the group",
+      "return": 69
+    }
+  ],
+  "sources": [
+    "CrowdStrike IR",
+    "Zscaler IR",
+    "Palo Alto Networks IR",
+    "Benzinga",
+    "ETFIQ",
+    "Yahoo Finance",
+    "Cloudflare results via Gilaver",
+    "Palo Alto Clutch release",
+    "NSA warning via Benzinga"
+  ],
+  "stance": {
+    "as_of": "Dec 30, 2026",
+    "basis": "Weights are a share of a hypothetical 100% sleeve for THIS SECTOR only — not a share of your portfolio. Core and Speculative names carry the weight; Watch and Avoid carry 0%.",
+    "positions": [
+      {
+        "ticker": "CRWD",
+        "name": "CrowdStrike",
+        "stance": "core",
+        "weight": 23.3,
+        "note": "FQ3 FY27 (Nov 23): revenue $1.58B (+28%), record net new ARR $419.2M, ending ARR $6.26B (+27%). Falcon Guardian, which secures AI agents, crossed $100M ARR. Agreed to buy Zscaler for ~$43.9B in stock.",
+        "change": "new"
+      },
+      {
+        "ticker": "PANW",
+        "name": "Palo Alto Networks",
+        "stance": "core",
+        "weight": 23.3,
+        "note": "FQ1 FY27 (Nov 18): revenue $3.44B (+39%), NGS ARR $9.73B (+66%), RPO $21.0B (+35%). Raised FY27 revenue guide to $14.52–14.57B. Announced ~$4.5B Applied Compute deal and, on Dec 17, a deal for Clutch Security to map AI-agent identities into Prisma AIRS.",
+        "change": "new"
+      },
+      {
+        "ticker": "ZS",
+        "name": "Zscaler",
+        "stance": "watch",
+        "weight": 0,
+        "note": "FQ1 FY27 (Nov 23): revenue $949.3M (+20%), ARR $3.882B (+21%), free cash flow $416.5M. Withdrew guidance because of the pending CrowdStrike sale.",
+        "change": "new"
+      },
+      {
+        "ticker": "NET",
+        "name": "Cloudflare",
+        "stance": "core",
+        "weight": 23.3,
+        "note": "Q3 (Nov 5): revenue $782.5M (+39%); raised 2026 revenue guide to ~$2.963–2.964B. December coverage cited an Autonomous WAF launch and a sharp rise in AI-driven attack traffic.",
+        "change": "new"
+      }
+    ]
+  }
+}

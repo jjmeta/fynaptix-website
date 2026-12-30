@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Fynaptix · Bithumb Wake-Up &amp; Open Interest Tracker</title>
@@ -156,14 +158,16 @@ tr:hover td{background:var(--color-neutral-100);}
   .tab{flex:1 1 auto;}
 }
 </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 <aside class="sidebar">
   <div class="sb-brand">
-    <div class="sb-brand-top">
+    <a href="/" class="sb-brand-top" aria-label="Fynaptix home" style="text-decoration:none;color:inherit;">
       <div class="sb-brand-sq"></div>
-      <span class="sb-brand-kicker">FYNAPTIX · LIVE</span>
-    </div>
+      <span class="sb-brand-kicker">FYNAPTIX</span>
+    </a>
+    <a href="/" class="fx-home-link">← Home</a>
     <div class="sb-brand-title">Bithumb Wake-Up</div>
   </div>
   <div class="sb-group">CRYPTO</div>
@@ -593,5 +597,6 @@ load(false);
 setInterval(() => load(false), REFRESH_MS);
 })();
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

@@ -32,7 +32,6 @@ const NAV = `
     <li><a href="/#how">How It Works</a></li>
     <li><a href="/#services">Services</a></li>
     <li><a href="/#usecases">Use Cases</a></li>
-    <li><a href="/blog">Blog</a></li>
     <li><a href="/assessment.html" style="color:#ff5f1f;font-weight:600">Free Assessment</a></li>
     <li><a class="nav-cta" href="/#contact">Get Started</a></li>
   </ul>
@@ -56,7 +55,6 @@ const FOOTER = `
     <div class="fc"><h4>Company</h4><ul>
       <li><a href="/#why">About</a></li>
       <li><a href="/#how">How It Works</a></li>
-      <li><a href="/blog">Blog</a></li>
       <li><a href="/#contact">Contact</a></li>
     </ul></div>
     <div class="fc"><h4>Connect</h4><ul>

@@ -1,0 +1,40 @@
+.hub-home{padding:28px 36px 48px;display:flex;flex-direction:column;gap:28px}
+.hh-takeaway{
+  background:var(--fx-surface);border:1px solid var(--fx-border);
+  padding:24px 28px;display:flex;flex-direction:column;gap:12px;
+}
+.hh-kicker{font-family:var(--fx-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fx-muted)}
+.hh-takeaway h1{margin:0;font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;line-height:1.1}
+.hh-date{font-size:15px;color:var(--fx-text-2)}
+.hh-takeaway p{margin:0;font-size:17px;line-height:1.65;max-width:72ch;color:var(--fx-text)}
+.hh-heat{
+  background:var(--fx-surface);border:1px solid var(--fx-border);padding:22px 24px 24px;
+}
+.hh-heat-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.hh-heat-head h2{margin:0;font-size:24px;letter-spacing:-.03em}
+.hh-split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hh-card{background:var(--fx-surface);border:1px solid var(--fx-border);padding:20px 22px}
+.hh-card h2{margin:0 0 14px;font-size:20px;letter-spacing:-.02em}
+.hh-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--fx-border);font-size:16px}
+.hh-row:first-of-type{border-top:none;padding-top:0}
+.hh-row .up{color:var(--fx-gain)}
+.hh-row .dn{color:var(--fx-loss)}
+.hh-muted{color:var(--fx-text-2);font-size:15px;line-height:1.55}
+.hh-links{display:flex;flex-wrap:wrap;gap:10px}
+.hh-links a{
+  border:1px solid var(--fx-border);padding:10px 14px;font-size:14px;background:var(--fx-surface);
+}
+.hh-links a:hover{border-color:var(--fx-accent);color:var(--fx-accent)}
+.hh-fallback a{color:var(--fx-accent);font-weight:600}
+.db-menu{display:none;}
+@media(max-width:900px){
+  .hub-home{padding:20px 16px 40px}
+  .hh-split{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .db-menu{display:block;width:calc(100% - 32px);margin:0 16px 12px;padding:10px 12px;border:1px solid var(--fx-border, #2A2A30);background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:left;cursor:pointer;}
+  .hub-sidebar .hub-nav-groups,
+  .hub-sidebar .hub-sidebar-footer{display:none;}
+  .hub-sidebar.nav-open .hub-nav-groups{display:block;}
+  .hub-sidebar.nav-open .hub-sidebar-footer{display:block;}
+}

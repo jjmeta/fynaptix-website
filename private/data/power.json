@@ -1,0 +1,280 @@
+{
+  "sector": "power",
+  "title": "Fynaptix · Power & Grid Infrastructure Research",
+  "heading": "Power & Grid Infrastructure Intelligence",
+  "subheading": "The electricity bottleneck under AI: turbines, switchgear, transmission build-out and the generators selling the megawatts.",
+  "kicker": "AI POWER // DEC 2026",
+  "generated": "Dec 30, 2026",
+  "disclaimer": "Not financial advice. This page organizes public information for research purposes only — not a recommendation to buy or sell any security.",
+  "footnote": "Figures approximate, from public reporting as of Dec 30, 2026. Always confirm independently. Refreshed weekly (Mondays).",
+  "kpis": [
+    {
+      "value": "$197B",
+      "sub": "GE VERNOVA Q3 BACKLOG",
+      "highlight": true,
+      "label": "Orders +96% organic to $29.3B; Huatai cut the stock to Sell on Dec 22 with a $498 target."
+    },
+    {
+      "value": "$337.83/MW-day",
+      "sub": "PJM 2029/30 CAPACITY AUCTION",
+      "highlight": false,
+      "label": "Cleared 131,466 MW and still fell 16,313 MW short of the reliability requirement; price at the cap for a fourth auction."
+    },
+    {
+      "value": "$4.31B",
+      "sub": "VERTIV Q3 SALES",
+      "highlight": false,
+      "label": "+61% YoY, organic orders more than doubled; FY sales guide raised to a $14.65B midpoint. Shares −23% since Sep 30."
+    },
+    {
+      "value": "$63.7B",
+      "sub": "QUANTA Q3 BACKLOG",
+      "highlight": false,
+      "label": "Record book for transmission and substations; shares recently ~31.8× forward earnings."
+    }
+  ],
+  "themes": [
+    {
+      "tag": "DEC 22",
+      "title": "PJM capacity auction clears at the cap, still short",
+      "description": "Vistra 12,529 MW (+15% vs July); Constellation 18,625 MW (−250 MW). Shortfall 16,313 MW."
+    },
+    {
+      "tag": "DEC 22",
+      "title": "Huatai downgrades GE Vernova to Sell, $498 target",
+      "description": "Shares closed $799.20 the next day, −2.79%. Follows JPMorgan’s Dec 7 cut to Neutral, $950 target."
+    },
+    {
+      "tag": "DEC 14",
+      "title": "Citi cuts Vertiv target to $275 from $362, keeps Buy",
+      "description": "Came after the Dec 9 selloff tied to Nvidia’s neocloud-financing disclosure and the Nscale pause."
+    },
+    {
+      "tag": "DEC 9",
+      "title": "Nvidia filing flags neocloud funding, land and power delays",
+      "description": "Vertiv −8%. The equipment trade is now trading customer financing, not just orders."
+    },
+    {
+      "tag": "DEC 8",
+      "title": "Vertiv opens a second UAE power-distribution plant",
+      "description": "Company says regional capacity for PowerBar systems rises 120%."
+    },
+    {
+      "tag": "UPCOMING",
+      "title": "Next Vertiv, Eaton and nVent prints",
+      "description": "The first reports since the December peak-orders and financing warnings. Watch organic orders, not just revenue."
+    }
+  ],
+  "tiers": [
+    {
+      "tier": "TIER 1",
+      "label": "Equipment & construction",
+      "note": "Tiered by maturity and role — not a ranked buy list.",
+      "columns": [
+        "Ticker",
+        "Company",
+        "Angle",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "ticker": "VRT",
+          "company": "Vertiv",
+          "angle": "Q3 sales $4.31B (+61%), adjusted EPS $2.21 (+78%); FY sales guide raised to $14.65B. Opened a second UAE plant on Dec 8 and signed a three-year Infineon supply deal for 800 VDC AI racks.",
+          "watch for": "Shares −23% since Sep 30 and −8% on Dec 9 after Nvidia’s filing flagged neocloud financing delays and Nscale paused a West Virginia site. Citi cut its target to $275 from $362 on Dec 14."
+        },
+        {
+          "ticker": "ETN",
+          "company": "Eaton",
+          "angle": "Q3 sales $8.9B (+28%); Electrical Americas organic sales +22% and electrical backlog +46%. Switchgear, distribution and cooling sit directly on the data-centre build.",
+          "watch for": "Next print has to show orders holding after December’s peak-orders debate. Multiple ~21× forward is a cushion versus Quanta and GE Vernova, not a free option."
+        },
+        {
+          "ticker": "GEV",
+          "company": "GE Vernova",
+          "angle": "Q3 orders +96% organic to $29.3B; backlog $197B. Closed $799.20 on Dec 22 after Huatai’s Sell call. Also on the Nuclear and Energy Storage sleeves — don’t double-count.",
+          "watch for": "JPMorgan (Dec 7) and Huatai (Dec 22) both argue power-equipment orders are peaking. ~33× forward leaves little room if prepayments slow while the backlog is worked off."
+        },
+        {
+          "ticker": "PWR",
+          "company": "Quanta Services",
+          "angle": "Record $63.7B Q3 backlog building the transmission and substations data centres need before a turbine can earn.",
+          "watch for": "~31.8× forward, close to GE Vernova, for a construction business. If utilities delay projects because data-centre load slips, that premium is the first thing to reprice."
+        },
+        {
+          "ticker": "NVT",
+          "company": "nVent",
+          "angle": "Q3 sales $1.5B (+44%); full-year organic growth guide lifted to 38–39% from 32–34%. Enclosures and liquid-cooling exposure to denser racks.",
+          "watch for": "Reported before the December financing scare. The next quarter is the test of whether customer funding problems have reached orders."
+        }
+      ]
+    },
+    {
+      "tier": "TIER 2",
+      "label": "Generators & power sellers",
+      "note": "Tiered by maturity and role — not a ranked buy list.",
+      "columns": [
+        "Ticker",
+        "Company",
+        "Angle",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "ticker": "VST",
+          "company": "Vistra",
+          "angle": "Cleared 12,529 MW in PJM’s December auction, +15% from July, worth about $1.54B of capacity payments for the year starting June 2029. ~98% of expected 2027 generation and ~78% of 2028 already hedged.",
+          "watch for": "Sells electricity, not equipment. A slower data-centre build can hit wholesale-price expectations even if power demand keeps rising. ~16× forward."
+        },
+        {
+          "ticker": "CEG",
+          "company": "Constellation",
+          "angle": "Cleared 18,625 MW in the same PJM auction, 250 MW fewer than July; nuclear plants 15,650 MW. Already the Core name on the Nuclear & SMRs sleeve — don’t double-count.",
+          "watch for": "Capacity revenue is locked years ahead, but PJM’s 16,313 MW shortfall and a binding price cap show contracted megawatts are leaving the auction for private data-centre deals."
+        }
+      ]
+    }
+  ],
+  "private_watchlist": [
+    {
+      "name": "Nscale",
+      "value": "Financing pause · West Virginia campus",
+      "note": "Paused its flagship West Virginia data centre while it seeks financing (reported Dec 9). A live example of power-and-land delays hitting the equipment trade."
+    },
+    {
+      "name": "Crusoe",
+      "value": "Private · AI campuses",
+      "note": "No fresh primary figure verified for this edition; treat as a private developer whose power procurement sits upstream of the listed equipment names."
+    }
+  ],
+  "bear_case": [
+    {
+      "title": "Orders can peak before revenue does",
+      "description": "JPMorgan’s Dec 7 note said three of the ten largest AI capital spenders had signalled spending could peak within two years, and that GE Vernova power-equipment orders look to be at a peak. Counter: Backlogs at GE Vernova ($197B) and Quanta ($63.7B) cover years of work even if new orders slow."
+    },
+    {
+      "title": "Financing is now the constraint",
+      "description": "Nvidia’s Dec 9 filing said neocloud partners have struggled to raise money, secure land and power, and finish sites on schedule. Vertiv fell 8% that day. Counter: Vertiv, Eaton and nVent all raised growth guides on their latest prints, before that warning."
+    },
+    {
+      "title": "The grid is already short",
+      "description": "PJM’s December auction cleared at the $337.83 cap and still missed its reliability requirement by 16,313 MW, more than double the prior two shortfalls. Counter: A short grid supports prices for generators that clear, which is why Vistra’s cleared megawatts rose 15%."
+    },
+    {
+      "title": "Hedges cut both ways",
+      "description": "Vistra has hedged ~98% of expected 2027 generation, so a spike in power prices does not fully flow through next year. Counter: The same hedges protect cash flow if data-centre load arrives later than the equity market hopes."
+    }
+  ],
+  "catalysts": [
+    {
+      "date": "Dec 22",
+      "title": "PJM capacity auction clears at the cap, still short",
+      "description": "Vistra 12,529 MW (+15% vs July); Constellation 18,625 MW (−250 MW). Shortfall 16,313 MW."
+    },
+    {
+      "date": "Dec 22",
+      "title": "Huatai downgrades GE Vernova to Sell, $498 target",
+      "description": "Shares closed $799.20 the next day, −2.79%. Follows JPMorgan’s Dec 7 cut to Neutral, $950 target."
+    },
+    {
+      "date": "Dec 14",
+      "title": "Citi cuts Vertiv target to $275 from $362, keeps Buy",
+      "description": "Came after the Dec 9 selloff tied to Nvidia’s neocloud-financing disclosure and the Nscale pause."
+    },
+    {
+      "date": "Dec 9",
+      "title": "Nvidia filing flags neocloud funding, land and power delays",
+      "description": "Vertiv −8%. The equipment trade is now trading customer financing, not just orders."
+    },
+    {
+      "date": "Dec 8",
+      "title": "Vertiv opens a second UAE power-distribution plant",
+      "description": "Company says regional capacity for PowerBar systems rises 120%."
+    },
+    {
+      "date": "Upcoming",
+      "title": "Next Vertiv, Eaton and nVent prints",
+      "description": "The first reports since the December peak-orders and financing warnings. Watch organic orders, not just revenue."
+    }
+  ],
+  "etfs": [
+    {
+      "ticker": "GRID",
+      "name": "First Trust Smart Grid",
+      "note": "Electrification and grid equipment · +4.9% to Dec 28 · 18.8% below the May 11 high",
+      "return": 4.9
+    }
+  ],
+  "sources": [
+    "Benzinga",
+    "Yahoo Finance",
+    "Vertiv IR",
+    "PJM / company 8-Ks via TECHi",
+    "Chip Dispatch",
+    "JPMorgan via CNBC",
+    "Citi via Yahoo Finance",
+    "ETFIQ"
+  ],
+  "stance": {
+    "as_of": "Dec 30, 2026",
+    "basis": "Weights are a share of a hypothetical 100% sleeve for THIS SECTOR only — not a share of your portfolio. Core and Speculative names carry the weight; Watch and Avoid carry 0%.",
+    "positions": [
+      {
+        "ticker": "VRT",
+        "name": "Vertiv",
+        "stance": "core",
+        "weight": 17.5,
+        "note": "Q3 sales $4.31B (+61%), adjusted EPS $2.21 (+78%); FY sales guide raised to $14.65B. Opened a second UAE plant on Dec 8 and signed a three-year Infineon supply deal for 800 VDC AI racks.",
+        "change": "new"
+      },
+      {
+        "ticker": "ETN",
+        "name": "Eaton",
+        "stance": "core",
+        "weight": 17.5,
+        "note": "Q3 sales $8.9B (+28%); Electrical Americas organic sales +22% and electrical backlog +46%. Switchgear, distribution and cooling sit directly on the data-centre build.",
+        "change": "new"
+      },
+      {
+        "ticker": "GEV",
+        "name": "GE Vernova",
+        "stance": "watch",
+        "weight": 0,
+        "note": "Q3 orders +96% organic to $29.3B; backlog $197B. Closed $799.20 on Dec 22 after Huatai’s Sell call. Also on the Nuclear and Energy Storage sleeves — don’t double-count.",
+        "change": "new"
+      },
+      {
+        "ticker": "PWR",
+        "name": "Quanta Services",
+        "stance": "core",
+        "weight": 17.5,
+        "note": "Record $63.7B Q3 backlog building the transmission and substations data centres need before a turbine can earn.",
+        "change": "new"
+      },
+      {
+        "ticker": "NVT",
+        "name": "nVent",
+        "stance": "watch",
+        "weight": 0,
+        "note": "Q3 sales $1.5B (+44%); full-year organic growth guide lifted to 38–39% from 32–34%. Enclosures and liquid-cooling exposure to denser racks.",
+        "change": "new"
+      },
+      {
+        "ticker": "VST",
+        "name": "Vistra",
+        "stance": "core",
+        "weight": 17.5,
+        "note": "Cleared 12,529 MW in PJM’s December auction, +15% from July, worth about $1.54B of capacity payments for the year starting June 2029. ~98% of expected 2027 generation and ~78% of 2028 already hedged.",
+        "change": "new"
+      },
+      {
+        "ticker": "CEG",
+        "name": "Constellation",
+        "stance": "watch",
+        "weight": 0,
+        "note": "Cleared 18,625 MW in the same PJM auction, 250 MW fewer than July; nuclear plants 15,650 MW. Already the Core name on the Nuclear & SMRs sleeve — don’t double-count.",
+        "change": "new"
+      }
+    ]
+  }
+}

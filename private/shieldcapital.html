@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../favicon.png">
 <meta charset="UTF-8"/>
@@ -18,11 +20,13 @@
   .card-sm.verdict .t{color:#ef4444}
   .tag{background:#ef444418;color:#ef4444;border:1px solid #ef444433}
 </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 <div class="layout">
   <aside class="sidebar">
-    <a class="sidebar-logo" href="/private/"><div class="logo-mark">&#8734;</div>Fynaptix Research</a>
+    <a class="sidebar-logo" href="/"><div class="logo-mark">&#8734;</div>Fynaptix Research</a>
+    <a class="fx-home-link" href="/" style="margin:8px 1.25rem 0;">← Home</a>
     <div style="flex:1;overflow-y:auto;padding:.5rem 0">
       <div class="sidebar-section">Research</div>
       <a class="nav-item" href="/private/">Hub Home</a>
@@ -35,8 +39,13 @@
       <a class="nav-item" href="/private/minerals.html">Critical Minerals</a>
       <a class="nav-item" href="/private/space.html">Space Economy</a>
       <a class="nav-item" href="/private/storage.html">Energy Storage</a>
-      <a class="nav-item" href="/private/biotech.html">AI Biotech</a>
+      <a class="nav-item" href="/private/biotech.html">AI Biotech &amp; Multiomics</a>
       <a class="nav-item" href="/private/quantum.html">Quantum</a>
+      <a class="nav-item" href="/private/power.html">Power &amp; Grid Infrastructure</a>
+      <a class="nav-item" href="/private/cyber.html">Cybersecurity &amp; AI Security</a>
+      <a class="nav-item" href="/private/datacenters.html">Data Centres &amp; Networking</a>
+      <a class="nav-item" href="/private/digital.html">Digital Assets &amp; Tokenisation</a>
+      <a class="nav-item" href="/private/mobility.html">Autonomous Mobility</a>
       <div class="sidebar-section" style="margin-top:.5rem">Fund Watch</div>
       <a class="nav-item" href="/private/ark.html">ARK Invest</a>
       <a class="nav-item" href="/private/bailliegifford.html">Baillie Gifford</a>
@@ -190,5 +199,6 @@
 </div>
 <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/private/sw.js')}</script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

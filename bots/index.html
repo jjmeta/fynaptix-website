@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Fynaptix · Bots</title>
@@ -227,6 +229,7 @@ canvas.donut-c{display:block;filter:drop-shadow(0 5px 14px rgba(0,0,20,.18));}
 .tl-msg-close{color:#FDE68A;}
 .tl-empty{color:#44476A;padding:16px 0;}
 </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 
@@ -234,7 +237,8 @@ canvas.donut-c{display:block;filter:drop-shadow(0 5px 14px rgba(0,0,20,.18));}
 <div id="auth-wall">
   <div class="auth-box">
     <div class="auth-hdr">
-      <div class="auth-kicker">Fynaptix · Private</div>
+      <a href="/" class="auth-kicker" aria-label="Fynaptix home" style="color:inherit;text-decoration:none;">FYNAPTIX</a>
+      <a href="/" class="fx-home-link">← Home</a>
       <div class="auth-title">Bots Dashboard</div>
     </div>
     <div class="auth-body">
@@ -261,7 +265,8 @@ canvas.donut-c{display:block;filter:drop-shadow(0 5px 14px rgba(0,0,20,.18));}
 
       <!-- breadcrumb -->
       <div class="ph-eyebrow">
-        <span class="ph-brand">Fynaptix · Private &nbsp;//&nbsp; 01 · General Telemetry</span>
+        <a href="/" class="ph-brand" aria-label="Fynaptix home" style="color:inherit;text-decoration:none;">FYNAPTIX</a>
+        <a href="/" class="fx-home-link" style="margin-left:12px;">← Home</a>
         <span class="live-chip"><span class="live-dot"></span>Live</span>
       </div>
 
@@ -1014,5 +1019,6 @@ function renderThoughtFeed(trades){
   if(countEl) countEl.textContent=events.length?events.length+' events':'';
 }
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

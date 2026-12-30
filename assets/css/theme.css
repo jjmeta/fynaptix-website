@@ -1,0 +1,311 @@
+/* Fynaptix shared theme — dark by default, light via html[data-theme="light"] */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --fx-bg: #0E0E0E;
+  --fx-surface: #16161A;
+  --fx-surface-2: #1C1C21;
+  --fx-border: #2A2A30;
+  --fx-text: #F2F0EB;
+  --fx-text-2: #C8C4BC;
+  --fx-muted: #A8A49C;
+  --fx-accent: #FF5A1F;
+  --fx-accent-hover: #FF7340;
+  --fx-accent-ink: #FF8A5C;
+  --fx-gain: #FF5A1F;
+  --fx-gain-green: #3DDC97;
+  --fx-loss: #B7B3AB;
+  --fx-loss-muted: #B7B3AB;
+  --fx-focus: #FF5A1F;
+  --fx-on-accent: #0E0E0E;
+  --fx-read-max: 68ch;
+  --fx-font: "Archivo", system-ui, sans-serif;
+  --fx-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: var(--fx-bg);
+  --color-text: var(--fx-text);
+  --color-accent: var(--fx-accent);
+  --color-accent-700: var(--fx-accent-ink);
+  --color-divider: var(--fx-border);
+  --n100: #1C1C21;
+  --n200: #222228;
+  --n300: #2A2A30;
+  --n400: #6E6A64;
+  --n500: #8A8680;
+  --n600: #A8A49C;
+  --n700: #C8C4BC;
+  --n800: #DDD9D2;
+  --n900: #F2F0EB;
+
+  --bg: var(--fx-bg);
+  --bg2: var(--fx-surface);
+  --bg3: var(--fx-surface-2);
+  --bg4: #24242A;
+  --text: var(--fx-text);
+  --muted: var(--fx-text-2);
+  --subtle: var(--fx-muted);
+  --border: var(--fx-border);
+  --accent: var(--fx-accent);
+  --accent-dark: var(--fx-accent-hover);
+  --gs: var(--fx-accent);
+  --gm: var(--fx-accent);
+  --ge: var(--fx-accent);
+  --green: var(--fx-gain-green);
+  --red: var(--fx-loss-muted);
+  --amber: #E0B15A;
+  --blue: #8BB4E8;
+
+  --ink: var(--fx-text);
+  --ink-800: #E4E0D8;
+  --ink-700: #C8C4BC;
+  --grey-600: #C8C4BC;
+  --grey-500: #B0ACA4;
+  --grey-400: #A8A49C;
+  --grey-300: #8A8680;
+  --grey-200: #3A3A42;
+  --hairline: var(--fx-border);
+  --hairline-2: #24242A;
+  --hairline-3: #1C1C21;
+  --surface: var(--fx-surface);
+  --white: var(--fx-surface);
+  --accent-soft: #3A2218;
+  --accent-text: var(--fx-accent);
+  --accent-ink: var(--fx-accent-ink);
+
+  --color-neutral-100: #1C1C21;
+  --color-neutral-200: #222228;
+  --color-neutral-300: #2A2A30;
+  --color-neutral-400: #6E6A64;
+  --color-neutral-500: #8A8680;
+  --color-neutral-600: #A8A49C;
+  --color-neutral-700: #C8C4BC;
+  --color-neutral-800: #DDD9D2;
+  --color-neutral-900: #F2F0EB;
+  --color-up: var(--fx-gain);
+  --color-dn: var(--fx-loss);
+  --color-bar-up: var(--fx-accent);
+
+  --card: var(--fx-surface);
+  --text-2: var(--fx-text-2);
+  --text-3: var(--fx-muted);
+
+  --heat-g4: #FF5A1F;
+  --heat-g3: #E24E18;
+  --heat-g2: #C44516;
+  --heat-g1: #8A3A1C;
+  --heat-flat: #3A3A42;
+  --heat-l1: #2E2E34;
+  --heat-l2: #24242A;
+  --heat-l3: #1A1A1E;
+  --heat-na: #2A2A30;
+  --heat-on-hot: #0E0E0E;
+  --heat-on-cool: #F2F0EB;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --fx-bg: #F6F4F0;
+  --fx-surface: #FFFFFF;
+  --fx-surface-2: #EEEBE6;
+  --fx-border: #D9D4CC;
+  --fx-text: #1A1917;
+  --fx-text-2: #3F3C38;
+  --fx-muted: #5C5852;
+  --fx-accent: #FF5A1F;
+  --fx-accent-hover: #E04A19;
+  --fx-accent-ink: #C2410C;
+  --fx-gain: #C2410C;
+  --fx-gain-green: #0F7A52;
+  --fx-loss: #5C5852;
+  --fx-loss-muted: #5C5852;
+  --fx-focus: #C2410C;
+  --fx-on-accent: #1A1917;
+
+  --color-bg: var(--fx-bg);
+  --color-text: var(--fx-text);
+  --color-accent: var(--fx-accent);
+  --color-accent-700: var(--fx-accent-ink);
+  --color-divider: rgba(26, 25, 23, 0.28);
+  --n100: #F8F4F4;
+  --n200: #EAE7E7;
+  --n300: #D7D3D3;
+  --n400: #BAB6B6;
+  --n500: #9B9797;
+  --n600: #7D7979;
+  --n700: #605D5D;
+  --n800: #444141;
+  --n900: #2D2B2B;
+
+  --bg: #FFFFFF;
+  --bg2: #FAFAFA;
+  --bg3: #F4F4F5;
+  --bg4: #ECECEF;
+  --text: #0B0B0C;
+  --muted: #3F3C38;
+  --subtle: #5C5852;
+  --border: #E4E0DA;
+  --green: #0F7A52;
+  --red: #9B3A32;
+  --amber: #A15C00;
+  --blue: #1D4ED8;
+
+  --ink: #0B0B0C;
+  --ink-800: #18181B;
+  --ink-700: #27272A;
+  --grey-600: #3F3F46;
+  --grey-500: #52525B;
+  --grey-400: #71717A;
+  --grey-300: #A1A1AA;
+  --grey-200: #D4D4D8;
+  --hairline: #E4E0DA;
+  --hairline-2: #EEEBE6;
+  --hairline-3: #F4F4F5;
+  --surface: #FAFAFA;
+  --white: #FFFFFF;
+  --accent-soft: #FFF1EB;
+  --accent-text: #E8643A;
+  --accent-ink: #C2410C;
+
+  --color-neutral-100: #F8F4F4;
+  --color-neutral-200: #EAE7E7;
+  --color-neutral-300: #D7D3D3;
+  --color-neutral-400: #BAB6B6;
+  --color-neutral-500: #9B9797;
+  --color-neutral-600: #7D7979;
+  --color-neutral-700: #605D5D;
+  --color-neutral-800: #444141;
+  --color-neutral-900: #2D2B2B;
+  --color-up: var(--fx-gain);
+  --color-dn: var(--fx-loss);
+  --color-bar-up: #FF5A1F;
+
+  --card: #FFFFFF;
+  --text-2: #3F3C38;
+  --text-3: #5C5852;
+
+  --heat-g4: #FF5A1F;
+  --heat-g3: #FF7A45;
+  --heat-g2: #FF9A70;
+  --heat-g1: #FFC2A8;
+  --heat-flat: #D9D4CC;
+  --heat-l1: #C8C4BC;
+  --heat-l2: #A8A49C;
+  --heat-l3: #7A7670;
+  --heat-na: #E4E0DA;
+  --heat-on-hot: #1A1917;
+  --heat-on-cool: #1A1917;
+}
+
+html {
+  background: var(--fx-bg);
+  color: var(--fx-text);
+}
+
+html[data-theme="dark"] body,
+html:not([data-theme]) body {
+  background: var(--fx-bg);
+  color: var(--fx-text);
+}
+
+.fx-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--fx-border);
+  background: transparent;
+  color: var(--fx-text);
+  font-family: var(--fx-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  line-height: 1;
+}
+.fx-theme-toggle:hover,
+.fx-theme-toggle:focus-visible {
+  border-color: var(--fx-accent);
+  color: var(--fx-accent);
+  outline: none;
+}
+.fx-theme-toggle[aria-pressed="true"] {
+  background: var(--fx-surface-2);
+}
+
+.fx-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--fx-text-2);
+  text-decoration: none;
+}
+.fx-home-link:hover,
+.fx-home-link:focus-visible {
+  color: var(--fx-accent);
+}
+.fx-wordmark {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+}
+
+.fx-gain { color: var(--fx-gain) !important; }
+.fx-loss { color: var(--fx-loss) !important; }
+.fx-flat { color: var(--fx-muted) !important; }
+
+/* Reading comfort on long pages */
+.hub-content,
+.main,
+.db-summary,
+.hub-section-desc,
+.db-sector-catalyst {
+  line-height: 1.6;
+}
+.hub-content {
+  font-size: 16px;
+}
+.db-summary {
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: var(--fx-read-max);
+}
+.hub-section-desc,
+.db-sector-catalyst,
+.hub-theme-cell p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Keep charts/tables readable when pages still use light hardcoded fills */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: var(--fx-surface);
+  color: var(--fx-text);
+  border-color: var(--fx-border);
+}
+html[data-theme="dark"] .pos,
+html[data-theme="dark"] .db-up,
+html[data-theme="dark"] .st-f-up,
+html[data-theme="dark"] .pill-green {
+  color: var(--fx-gain) !important;
+}
+html[data-theme="dark"] .neg,
+html[data-theme="dark"] .db-dn,
+html[data-theme="dark"] .dn,
+html[data-theme="dark"] .st-f-down,
+html[data-theme="dark"] .pill-red {
+  color: var(--fx-loss) !important;
+}
+.neg, .dn, .db-dn { color: var(--fx-loss); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-theme-toggle { transition: none; }
+}

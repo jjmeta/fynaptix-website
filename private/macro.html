@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../favicon.png">
   <meta charset="UTF-8"/>
@@ -33,16 +35,18 @@
     .commentary-p{font-size:15px;line-height:1.65;color:var(--n800);}
     .commentary-cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--n700);padding-top:8px;border-top:1px solid var(--color-divider);}
   </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 <div class="hub-layout">
 
   <aside class="hub-sidebar">
     <div class="hub-sidebar-inner">
-      <a href="/" class="hub-brand">
-        <div class="hub-brand-kicker"><span class="hub-brand-kicker-dot"></span>Fynaptix · Private</div>
-        <div class="hub-brand-name">Macro</div>
+      <a href="/" class="hub-brand" aria-label="Fynaptix home">
+        <div class="hub-brand-name fx-wordmark">FYNAPTIX</div>
+        <div class="hub-brand-kicker"><span class="hub-brand-kicker-dot"></span>Macro</div>
       </a>
+      <a href="/" class="fx-home-link" style="padding:0 20px 8px;">← Home</a>
       <div class="hub-nav-groups">
         <div class="hub-nav-group-label">Markets</div>
         <a href="/private/watchlist.html" class="mk-nav-item">Live Watchlist</a>
@@ -231,5 +235,6 @@
   tick();setInterval(tick,1000);
 })();
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

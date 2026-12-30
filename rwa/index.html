@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Fynaptix · RWA Scanner</title>
@@ -154,19 +156,21 @@ a{text-decoration:none;color:inherit;}
 .news-read-more{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-neutral-500);margin-top:auto;padding-top:4px;}
 .news-empty{padding:40px;text-align:center;color:var(--color-neutral-500);font-size:13px;grid-column:1/-1;}
 </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 
 <!-- ── SIDEBAR ── -->
 <aside class="sidebar">
   <div class="sb-brand">
-    <a href="/" class="sb-brand-top" style="text-decoration:none;color:inherit;">
+    <a href="/" class="sb-brand-top" aria-label="Fynaptix home" style="text-decoration:none;color:inherit;">
       <svg viewBox="0 0 40 24" width="28" height="17" aria-hidden="true">
         <circle cx="13" cy="12" r="9.2" fill="none" stroke="#71717a" stroke-width="2.6"/>
         <circle cx="27" cy="12" r="9.2" fill="none" stroke="#a1a1aa" stroke-width="2.6"/>
       </svg>
       <span style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;">Fynaptix</span>
     </a>
+    <a href="/" class="fx-home-link">← Home</a>
     <div class="sb-brand-kicker" style="margin-top:6px;">RWA Scanner</div>
     <div class="sb-brand-title" style="font-size:18px;margin-top:2px;">Real World Assets</div>
   </div>
@@ -692,5 +696,6 @@ fetchNews();
 setInterval(load, 60000);
 setInterval(fetchNews, 20*60*1000);
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

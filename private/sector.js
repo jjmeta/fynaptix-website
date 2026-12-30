@@ -10,13 +10,18 @@ var NAV_SECTORS=[
   {id:'minerals',n:'05',name:'Critical Minerals',href:'/private/minerals.html'},
   {id:'space',   n:'06',name:'Space Economy',href:'/private/space.html'},
   {id:'storage', n:'07',name:'Energy Storage',href:'/private/storage.html'},
-  {id:'biotech', n:'08',name:'AI Biotech',   href:'/private/biotech.html'},
-  {id:'quantum', n:'09',name:'Quantum',      href:'/private/quantum.html'}
+  {id:'biotech', n:'08',name:'AI Biotech & Multiomics', href:'/private/biotech.html'},
+  {id:'quantum', n:'09',name:'Quantum',      href:'/private/quantum.html'},
+  {id:'power',   n:'10',name:'Power & Grid Infrastructure', href:'/private/power.html'},
+  {id:'cyber',   n:'11',name:'Cybersecurity & AI Security', href:'/private/cyber.html'},
+  {id:'datacenters',n:'12',name:'Data Centres & Networking', href:'/private/datacenters.html'},
+  {id:'digital', n:'13',name:'Digital Assets & Tokenisation', href:'/private/digital.html'},
+  {id:'mobility',n:'14',name:'Autonomous Mobility', href:'/private/mobility.html'}
 ];
 var OTHER_NAV=[
   {group:'Markets',items:[{l:'Live Watchlist',h:'/private/watchlist.html'},{l:'Catalyst Calendar',h:'/private/markets.html'},{l:'IPO Pipeline',h:'/private/markets.html#ipo'},{l:'ETF Compare',h:'/private/etfs.html'},{l:'Macro',h:'/private/macro.html'}]},
-  {group:'Crypto',items:[{l:'Crypto Scanner',h:'/crypto-scanner/'},{l:'Bithumb Wake-Up',h:'/crypto-scanner/bithumb/'},{l:'Trading Bots',h:'/aibot/'}]},
-  {group:'Track record',items:[{l:'Research Archive',h:'/private/archive.html'},{l:'Calibration',h:'/private/calibration.html'}]},
+  {group:'Crypto',items:[{l:'Crypto Scanner',h:'/crypto-scanner/'},{l:'Trading Bots',h:'/aibot/'}]},
+  {group:'Track record',items:[{l:'Calibration',h:'/private/calibration.html'}]},
   {group:'Strategy',items:[{l:'Portfolio Strategy',h:'/private/strategy.html'},{l:'Decision Journal',h:'/private/journal.html'},{l:'Paper Portfolio',h:'/private/paper.html'}]},
   {group:'Fund watch',items:[{l:'ARK Invest',h:'/private/ark.html'},{l:'Baillie Gifford',h:'/private/bailliegifford.html'},{l:'Investor Voices',h:'/private/investors.html'}]}
 ];
@@ -42,7 +47,7 @@ function fmtAsOf(D,fallback){
   var d=new Date(D.asOf+'T12:00:00Z');if(isNaN(d))return fallback;
   var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()];
   var w=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()];
-  return {short:m+' '+d.getUTCDate()+' · '+w,long:m+' '+d.getUTCDate()+', '+d.getUTCFullYear()};
+  return {short:m+' '+d.getUTCDate()+' · '+w,long:m+' '+d.getUTCDate()+', '+d.getUTCFullYear(),month:m+' '+d.getUTCFullYear()};
 }
 function stanceStyle(s){
   if(s==='Core')return 'background:var(--color-text);color:var(--color-bg);box-shadow:inset 0 0 0 1px var(--color-text);';
@@ -67,15 +72,16 @@ function sidebar(activeId){
       }).join('');
   }).join('');
   return '<aside class="hub-sidebar"><div class="hub-sidebar-inner">'
-    +'<a href="/" class="hub-brand" style="display:block;color:inherit;text-decoration:none;"><div class="hub-brand-kicker"><span class="hub-brand-kicker-dot"></span>Fynaptix · Private</div>'
-    +'<div class="hub-brand-name">Research<br>Hub</div></a>'
+    +'<a href="/" class="hub-brand" aria-label="Fynaptix home" style="display:block;color:inherit;text-decoration:none;"><div class="hub-brand-name fx-wordmark">FYNAPTIX</div>'
+    +'<div class="hub-brand-kicker"><span class="hub-brand-kicker-dot"></span>Research Hub</div></a>'
+    +'<a href="/" class="fx-home-link" style="padding:0 20px 8px;">← Home</a>'
     +'<div class="hub-nav-groups">'
     +'<div class="hub-nav-group-label">Research</div>'
     +'<a class="hub-nav-item" href="/private/"><span class="hub-nav-num"></span><span>Home</span><span></span></a>'
     +'<a class="hub-nav-item" href="/private/daily-brief/"><span class="hub-nav-num">●</span><span>Daily Brief</span><span></span></a>'
     +'<a class="hub-nav-item" href="/private/overview.html"><span class="hub-nav-num">★</span><span>Weekly Brief</span><span></span></a>'
     +sItems+oGroups+'</div>'
-    +'<div class="hub-sidebar-footer"><a href="https://fynaptix.com/">← Public site</a></div>'
+    +'<div class="hub-sidebar-footer"><a href="/">← Home</a></div>'
     +'</div></aside>';
 }
 
@@ -224,7 +230,7 @@ function buildMain(D){
     +strip()
     +'<div class="hub-content">'
     +'<div class="hub-page-header">'
-    +'<div><div class="hub-kicker">'+x(D.n)+' · '+x(D.kicker)+' · Sep 2026</div>'
+    +'<div><div class="hub-kicker">'+x(D.n)+' · '+x(D.kicker)+' · '+(D.asOf?fmtAsOf(D).month:'Sep 2026')+'</div>'
     +'<h1 class="hub-h1">'+x(D.title)+'</h1>'
     +'<p style="margin:14px 0 0;font-size:16px;max-width:560px;color:var(--n800);text-wrap:pretty;">'+x(D.sub)+'</p></div>'
     +'<div class="hub-readout">'

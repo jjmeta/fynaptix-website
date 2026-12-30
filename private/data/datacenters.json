@@ -1,0 +1,268 @@
+{
+  "sector": "datacenters",
+  "title": "Fynaptix · Data Centres & Networking Research",
+  "heading": "Data Centres & Networking Intelligence",
+  "subheading": "The buildings, power shells and optical fabric under AI: Ethernet switching, copper and optics inside the rack, and wholesale capacity.",
+  "kicker": "PHYSICAL LAYER // DEC 2026",
+  "generated": "Dec 30, 2026",
+  "disclaimer": "Not financial advice. This page organizes public information for research purposes only — not a recommendation to buy or sell any security.",
+  "footnote": "Figures approximate, from public reporting as of Dec 30, 2026. Always confirm independently. Refreshed weekly (Mondays).",
+  "kpis": [
+    {
+      "value": "$3.66B",
+      "sub": "ARISTA Q3 REVENUE",
+      "highlight": true,
+      "label": "+58.5% YoY. Management points to more than 10 GW of AI networking across at least 10 accelerator types by end-2027."
+    },
+    {
+      "value": "$540.2M",
+      "sub": "CREDO Q2 FY27 REVENUE",
+      "highlight": false,
+      "label": "+101.5% YoY for the quarter ended Oct 31. Copper cables and retimers inside and between racks."
+    },
+    {
+      "value": "$1.95B",
+      "sub": "COHERENT DATACENTRE & COMMS",
+      "highlight": false,
+      "label": "+79.1% in the quarter ended Sep 30. Nvidia invested $2B in March and signed a multi-year optics supply agreement."
+    },
+    {
+      "value": "$533M",
+      "sub": "EQUINIX ANNUALISED GROSS BOOKINGS",
+      "highlight": false,
+      "label": "+35% in the Oct 28 results; interconnection revenue +10%. 282 data centres. New-deal prices +12% YoY."
+    }
+  ],
+  "themes": [
+    {
+      "tag": "DEC 29",
+      "title": "Equinix rises after an upgrade, with record bookings",
+      "description": "Kalkine: annualised gross bookings at a record and guidance raised again. Price cited $1,080.15."
+    },
+    {
+      "tag": "DEC 22",
+      "title": "IREN: 3.2 GW of Texas projects in ERCOT Batch Zero",
+      "description": "Childress 600 MW available; Microsoft network upgrade still the gating item for the ARR target."
+    },
+    {
+      "tag": "DEC 12",
+      "title": "TD Cowen: Arista and Equinix among 2027 best ideas",
+      "description": "Thesis is AI plus traditional cloud networking, and capacity scarcity supporting Equinix pricing."
+    },
+    {
+      "tag": "DEC 9",
+      "title": "Equinix at Wells Fargo: inference moving into production",
+      "description": "Fabric One beta; hardware tightness expected to last about two years."
+    },
+    {
+      "tag": "NOV 5",
+      "title": "IREN pushes >$4B ARR target to Jan–Feb 2027",
+      "description": "Microsoft asked for a network upgrade across the 200 MW Childress deployment."
+    },
+    {
+      "tag": "UPCOMING",
+      "title": "IREN Horizon commissioning and Equinix Fabric One launch",
+      "description": "Watch whether the January–February ARR window holds, and whether Fabric One leaves beta in early 2027."
+    }
+  ],
+  "tiers": [
+    {
+      "tier": "TIER 1",
+      "label": "Switching & interconnection",
+      "note": "Tiered by maturity and role — not a ranked buy list.",
+      "columns": [
+        "Ticker",
+        "Company",
+        "Angle",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "ticker": "ANET",
+          "company": "Arista Networks",
+          "angle": "Q3 revenue $3.66B (+58.5%). Pushing open Ethernet for AI scale-up and scale-across fabrics; TD Cowen named it a 2027 best idea on Dec 12.",
+          "watch for": "Open Ethernet still has to keep winning against proprietary fabrics. Customer acceptance, not partnership announcements, sets the revenue timing."
+        },
+        {
+          "ticker": "EQIX",
+          "company": "Equinix",
+          "angle": "Record bookings and firm pricing: new deals +12% YoY, mix-adjusted +15%, churn near 2%. Fabric One in beta, full launch guided for early 2027. Inference workloads described as typically 0.5–5 MW.",
+          "watch for": "Higher rates hit data-centre REITs. Hardware availability is not expected to ease meaningfully for about two years, with memory constraints into the back half of 2028."
+        }
+      ]
+    },
+    {
+      "tier": "TIER 2",
+      "label": "Optics, copper & AI hosting",
+      "note": "Tiered by maturity and role — not a ranked buy list.",
+      "columns": [
+        "Ticker",
+        "Company",
+        "Angle",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "ticker": "CRDO",
+          "company": "Credo",
+          "angle": "Q2 FY27 revenue $540.2M (+101.5%). Expanding from active electrical cables into optics, including 1.6T products, after the CoMira and DustPhotonics deals.",
+          "watch for": "Closest layer to the accelerator purchase order, so a pause in GPU deployments hits Credo before it hits campus transport."
+        },
+        {
+          "ticker": "COHR",
+          "company": "Coherent",
+          "angle": "Datacentre and communications revenue $1.95B (+79.1%) in the Sep quarter. Nvidia’s $2B equity investment (Mar 2, 2026) came with a multibillion-dollar purchase commitment for lasers and optical networking.",
+          "watch for": "Optics capacity is the constraint. Watch whether the Nvidia commitment converts to shipments on the guided timeline."
+        },
+        {
+          "ticker": "CIEN",
+          "company": "Ciena",
+          "angle": "Q4 FY26 optical revenue $1.30B (+39.7%) for the quarter ended Oct 31. The inter-campus hop: AI clusters that have to behave as one fabric across buildings.",
+          "watch for": "Slower growth than the rack layers. Blue Planet software fell 20.5% for the fiscal year even as optical grew 42.1%."
+        },
+        {
+          "ticker": "IREN",
+          "company": "IREN",
+          "angle": "Building four liquid-cooled Horizon halls for Microsoft at Childress under a ~$9.7B, five-year deal; Horizon 1 (50 MW) delivered in August. Also a ~$3.4B Nvidia GPU-cloud contract. 3.2 GW of Texas projects confirmed in ERCOT Batch Zero on Dec 18.",
+          "watch for": "A Microsoft-requested network upgrade pushed the >$4B ARR target from year-end to January–February 2027. Hosting revenue depends on commissioning, not on contracted megawatts."
+        }
+      ]
+    }
+  ],
+  "private_watchlist": [
+    {
+      "name": "Nscale",
+      "value": "Paused campus · West Virginia",
+      "note": "Paused its flagship site while seeking financing (reported Dec 9). Same bottleneck as the listed hosts: power, land and capital have to arrive together."
+    },
+    {
+      "name": "CoreWeave",
+      "value": "Not re-verified · GPU cloud",
+      "note": "No fresh primary figure pulled for this edition. Left off the public watchlist rather than recycle a stale mark."
+    }
+  ],
+  "bear_case": [
+    {
+      "title": "Contracted megawatts are not revenue",
+      "description": "IREN moved its >$4B ARR target into early 2027 after a network redesign Microsoft requested once the first hall was already accepted. Counter: Childress has 600 MW available today, enough for the current customer contracts, per IREN."
+    },
+    {
+      "title": "Rates still price the landlords",
+      "description": "Equinix and other AI data-centre names were flagged again on Dec 28 as sensitive to higher yields, even with record bookings. Counter: SRVR’s one-month total return was +8.4% to Dec 28, so the group can rally inside a weak year."
+    },
+    {
+      "title": "The rack layer grows faster than the campus layer",
+      "description": "Credo +101.5% and Coherent datacentre +79.1% versus Ciena optical +39.7% in the latest filed quarters. A slowdown shows up first in cables and modules. Counter: Arista still grew 58.5% on a much larger base, so switching is not the laggard."
+    },
+    {
+      "title": "Open standards are not yet the installed base",
+      "description": "Arista’s 10 GW AI-networking ambition depends on Ethernet displacing proprietary fabrics across many accelerator types. Counter: Management is already naming scale-across fabrics of up to one million XPUs as the next product."
+    }
+  ],
+  "catalysts": [
+    {
+      "date": "Dec 29",
+      "title": "Equinix rises after an upgrade, with record bookings",
+      "description": "Kalkine: annualised gross bookings at a record and guidance raised again. Price cited $1,080.15."
+    },
+    {
+      "date": "Dec 22",
+      "title": "IREN: 3.2 GW of Texas projects in ERCOT Batch Zero",
+      "description": "Childress 600 MW available; Microsoft network upgrade still the gating item for the ARR target."
+    },
+    {
+      "date": "Dec 12",
+      "title": "TD Cowen: Arista and Equinix among 2027 best ideas",
+      "description": "Thesis is AI plus traditional cloud networking, and capacity scarcity supporting Equinix pricing."
+    },
+    {
+      "date": "Dec 9",
+      "title": "Equinix at Wells Fargo: inference moving into production",
+      "description": "Fabric One beta; hardware tightness expected to last about two years."
+    },
+    {
+      "date": "Nov 5",
+      "title": "IREN pushes >$4B ARR target to Jan–Feb 2027",
+      "description": "Microsoft asked for a network upgrade across the 200 MW Childress deployment."
+    },
+    {
+      "date": "Upcoming",
+      "title": "IREN Horizon commissioning and Equinix Fabric One launch",
+      "description": "Watch whether the January–February ARR window holds, and whether Fabric One leaves beta in early 2027."
+    }
+  ],
+  "etfs": [
+    {
+      "ticker": "SRVR",
+      "name": "Pacer Data & Infrastructure Real Estate",
+      "note": "Data centres and digital infrastructure · +3.3% YTD to Dec 28 · +3.0% 1Y",
+      "return": 3.3
+    }
+  ],
+  "sources": [
+    "Dicaria",
+    "Equinix via Investing.com",
+    "TD Cowen via Be the Investor",
+    "Data Center Frontier",
+    "NVIDIA IR",
+    "Coherent 8-K",
+    "CNBC",
+    "Yahoo Finance",
+    "Kalkine",
+    "ETFIQ"
+  ],
+  "stance": {
+    "as_of": "Dec 30, 2026",
+    "basis": "Weights are a share of a hypothetical 100% sleeve for THIS SECTOR only — not a share of your portfolio. Core and Speculative names carry the weight; Watch and Avoid carry 0%.",
+    "positions": [
+      {
+        "ticker": "ANET",
+        "name": "Arista Networks",
+        "stance": "core",
+        "weight": 17.5,
+        "note": "Q3 revenue $3.66B (+58.5%). Pushing open Ethernet for AI scale-up and scale-across fabrics; TD Cowen named it a 2027 best idea on Dec 12.",
+        "change": "new"
+      },
+      {
+        "ticker": "EQIX",
+        "name": "Equinix",
+        "stance": "core",
+        "weight": 17.5,
+        "note": "Record bookings and firm pricing: new deals +12% YoY, mix-adjusted +15%, churn near 2%. Fabric One in beta, full launch guided for early 2027. Inference workloads described as typically 0.5–5 MW.",
+        "change": "new"
+      },
+      {
+        "ticker": "CRDO",
+        "name": "Credo",
+        "stance": "core",
+        "weight": 17.5,
+        "note": "Q2 FY27 revenue $540.2M (+101.5%). Expanding from active electrical cables into optics, including 1.6T products, after the CoMira and DustPhotonics deals.",
+        "change": "new"
+      },
+      {
+        "ticker": "COHR",
+        "name": "Coherent",
+        "stance": "core",
+        "weight": 17.5,
+        "note": "Datacentre and communications revenue $1.95B (+79.1%) in the Sep quarter. Nvidia’s $2B equity investment (Mar 2, 2026) came with a multibillion-dollar purchase commitment for lasers and optical networking.",
+        "change": "new"
+      },
+      {
+        "ticker": "CIEN",
+        "name": "Ciena",
+        "stance": "watch",
+        "weight": 0,
+        "note": "Q4 FY26 optical revenue $1.30B (+39.7%) for the quarter ended Oct 31. The inter-campus hop: AI clusters that have to behave as one fabric across buildings.",
+        "change": "new"
+      },
+      {
+        "ticker": "IREN",
+        "name": "IREN",
+        "stance": "watch",
+        "weight": 0,
+        "note": "Building four liquid-cooled Horizon halls for Microsoft at Childress under a ~$9.7B, five-year deal; Horizon 1 (50 MW) delivered in August. Also a ~$3.4B Nvidia GPU-cloud contract. 3.2 GW of Texas projects confirmed in ERCOT Batch Zero on Dec 18.",
+        "change": "new"
+      }
+    ]
+  }
+}

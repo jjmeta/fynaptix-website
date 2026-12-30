@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../favicon.png">
 <meta charset="UTF-8"/>
@@ -14,12 +16,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/private/research.css"/>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 <div class="layout">
 
   <aside class="sidebar">
     <a class="sidebar-logo" href="/"><div class="logo-mark">∞</div>Fynaptix Research</a>
+    <a class="fx-home-link" href="/" style="margin:8px 1.25rem 0;">← Home</a>
     <div style="flex:1;overflow-y:auto;padding:.5rem 0">
       <div class="sidebar-section">Research</div>
       <a class="nav-item" href="/private/">Home</a>
@@ -32,8 +36,13 @@
       <a class="nav-item" href="/private/minerals.html">Critical Minerals</a>
       <a class="nav-item" href="/private/space.html">Space Economy</a>
       <a class="nav-item" href="/private/storage.html">Energy Storage</a>
-      <a class="nav-item" href="/private/biotech.html">AI Biotech</a>
+      <a class="nav-item" href="/private/biotech.html">AI Biotech &amp; Multiomics</a>
       <a class="nav-item" href="/private/quantum.html">Quantum</a>
+      <a class="nav-item" href="/private/power.html">Power &amp; Grid Infrastructure</a>
+      <a class="nav-item" href="/private/cyber.html">Cybersecurity &amp; AI Security</a>
+      <a class="nav-item" href="/private/datacenters.html">Data Centres &amp; Networking</a>
+      <a class="nav-item" href="/private/digital.html">Digital Assets &amp; Tokenisation</a>
+      <a class="nav-item" href="/private/mobility.html">Autonomous Mobility</a>
       <div class="sidebar-section" style="margin-top:.5rem">Fund Watch</div>
       <a class="nav-item" href="/private/ark.html">ARK Invest</a>
       <a class="nav-item" href="/private/bailliegifford.html">Baillie Gifford</a>
@@ -104,7 +113,7 @@
           <div class="tradingview-widget-container__widget"></div>
           <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
           {
-            "width": "100%", "height": 700, "colorTheme": "dark", "isTransparent": true, "locale": "en", "showSymbolLogo": true,
+            "width": "100%", "height": 1100, "colorTheme": "dark", "isTransparent": true, "locale": "en", "showSymbolLogo": true,
             "symbolsGroups": [
               {"name": "AI & Compute", "symbols": [
                 {"name":"NASDAQ:MSFT","displayName":"Microsoft"},
@@ -166,7 +175,7 @@
                 {"name":"NASDAQ:EOSE","displayName":"Eos Energy"},
                 {"name":"NYSE:STEM","displayName":"Stem"}
               ]},
-              {"name": "AI Biotech", "symbols": [
+              {"name": "AI Biotech & Multiomics", "symbols": [
                 {"name":"NASDAQ:RXRX","displayName":"Recursion"},
                 {"name":"NASDAQ:SDGR","displayName":"Schrödinger"},
                 {"name":"NASDAQ:RLAY","displayName":"Relay Tx"},
@@ -183,6 +192,42 @@
                 {"name":"NYSE:QBTS","displayName":"D-Wave"},
                 {"name":"NYSE:IBM","displayName":"IBM"},
                 {"name":"NASDAQ:GOOGL","displayName":"Alphabet"}
+              ]},
+              {"name": "Power & Grid", "symbols": [
+                {"name":"NYSE:VRT","displayName":"Vertiv"},
+                {"name":"NYSE:ETN","displayName":"Eaton"},
+                {"name":"NYSE:GEV","displayName":"GE Vernova"},
+                {"name":"NYSE:PWR","displayName":"Quanta"},
+                {"name":"NYSE:NVT","displayName":"nVent"},
+                {"name":"NYSE:VST","displayName":"Vistra"},
+                {"name":"NASDAQ:CEG","displayName":"Constellation"}
+              ]},
+              {"name": "Cybersecurity", "symbols": [
+                {"name":"NASDAQ:CRWD","displayName":"CrowdStrike"},
+                {"name":"NASDAQ:PANW","displayName":"Palo Alto"},
+                {"name":"NASDAQ:ZS","displayName":"Zscaler"},
+                {"name":"NYSE:NET","displayName":"Cloudflare"}
+              ]},
+              {"name": "Data Centres", "symbols": [
+                {"name":"NYSE:ANET","displayName":"Arista"},
+                {"name":"NASDAQ:EQIX","displayName":"Equinix"},
+                {"name":"NASDAQ:CRDO","displayName":"Credo"},
+                {"name":"NYSE:COHR","displayName":"Coherent"},
+                {"name":"NYSE:CIEN","displayName":"Ciena"},
+                {"name":"NASDAQ:IREN","displayName":"IREN"}
+              ]},
+              {"name": "Digital Assets", "symbols": [
+                {"name":"NASDAQ:COIN","displayName":"Coinbase"},
+                {"name":"NASDAQ:HOOD","displayName":"Robinhood"},
+                {"name":"NYSE:CRCL","displayName":"Circle"},
+                {"name":"NASDAQ:MSTR","displayName":"Strategy"}
+              ]},
+              {"name": "Autonomous Mobility", "symbols": [
+                {"name":"NASDAQ:TSLA","displayName":"Tesla"},
+                {"name":"NASDAQ:KDK","displayName":"Kodiak AI"},
+                {"name":"NASDAQ:PONY","displayName":"Pony.ai"},
+                {"name":"NYSE:JOBY","displayName":"Joby"},
+                {"name":"NYSE:ACHR","displayName":"Archer"}
               ]},
               {"name": "ETFs", "symbols": [
                 {"name":"AMEX:ROBO","displayName":"ROBO"},
@@ -212,5 +257,6 @@
 
 <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/private/sw.js')}</script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

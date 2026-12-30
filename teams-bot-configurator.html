@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
 <meta charset="UTF-8"/>
@@ -342,6 +344,7 @@ footer a:hover{color:var(--text)}
   .tab-panel:not(#tab-guide){display:none!important}
 }
 </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 <div id="app">
@@ -353,7 +356,6 @@ footer a:hover{color:var(--text)}
     <li><a href="/#how">How It Works</a></li>
     <li><a href="/#services">Services</a></li>
     <li><a href="/#usecases">Use Cases</a></li>
-    <li><a href="/blog">Blog</a></li>
     <li class="nav-dropdown" id="nd-free">
       <button class="nav-dropdown-btn" onclick="toggleDropdown(event)">Free Tools <span class="nav-dropdown-arrow"></span></button>
       <div class="nav-dropdown-menu">
@@ -383,7 +385,6 @@ footer a:hover{color:var(--text)}
     <li><a href="/#how" onclick="closeMobile()">How It Works</a></li>
     <li><a href="/#services" onclick="closeMobile()">Services</a></li>
     <li><a href="/#usecases" onclick="closeMobile()">Use Cases</a></li>
-    <li><a href="/blog" onclick="closeMobile()">Blog</a></li>
     <li class="mob-tools-parent">
       <button class="mob-tools-btn" onclick="toggleMobileSub('mob-free-sub','mob-free-arrow')">Free Tools <span class="mob-tools-arrow" id="mob-free-arrow"></span></button>
       <ul class="mob-tools-sub" id="mob-free-sub">
@@ -881,7 +882,6 @@ footer a:hover{color:var(--text)}
   <p>© 2025 Fynaptix. All rights reserved.</p>
   <div style="display:flex;gap:20px">
     <a href="/#contact">Contact</a>
-    <a href="/blog">Blog</a>
   </div>
 </footer>
 
@@ -1778,5 +1778,6 @@ function restartWizard() {
  */
 document.getElementById('wizard-progress').style.display = 'none';
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

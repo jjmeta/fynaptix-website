@@ -51,7 +51,7 @@ Required fields:
 | `summary` | string | Short paragraph for the top of the page. |
 | `macro` | array | Snapshot rows. Include SPY, QQQ, VIX, SOXL, US 10Y, WTI, Bitcoin, gold. |
 | `themes` | array | Key themes / headlines. |
-| `sectors` | array | Nine sleeves, each with catalyst text and tickers. |
+| `sectors` | array | Sector sleeves, each with catalyst text and tickers. Historical days through 2026-12-30 cover the original nine; later scans should cover all fourteen. |
 | `upcoming` | array | Upcoming catalysts. |
 
 Optional:
@@ -94,7 +94,7 @@ Optional:
 ```
 
 - `tag` may be `null` when the sleeve has no badge.
-- Keep the nine sector names exactly: `AI & Compute`, `Robotics`, `Defense Tech`, `Nuclear & SMRs`, `Critical Minerals`, `Space Economy`, `Energy Storage`, `AI Biotech`, `Quantum`.
+- Keep the sector names exactly: `AI & Compute`, `Robotics`, `Defense Tech`, `Nuclear & SMRs`, `Critical Minerals`, `Space Economy`, `Energy Storage`, `AI Biotech & Multiomics`, `Quantum`, `Power & Grid Infrastructure`, `Cybersecurity & AI Security`, `Data Centres & Networking`, `Digital Assets & Tokenisation`, `Autonomous Mobility`. Scans published before the five new sleeves were added may still list only the original nine, with the biotech sleeve named `AI Biotech`.
 - Sector strength bars are computed on the page as the equal-weight average of each sector's `tickers[].changePct`. Do not store averages unless you want them for other tools.
 - `price` is a display string. `changePct` is a number (not a string).
 

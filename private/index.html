@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../favicon.png">
   <meta charset="UTF-8"/>
@@ -8,572 +9,152 @@
   <title>Fynaptix · Research Hub</title>
   <meta name="robots" content="noindex,nofollow"/>
   <link rel="manifest" href="/private/manifest.json"/>
-  <meta name="theme-color" content="#ffffff"/>
+  <meta name="theme-color" content="#0E0E0E"/>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#f3f2f2;color:#201e1d;font-family:Archivo,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  @keyframes fx-pulse{0%,100%{opacity:.3}50%{opacity:1}}
-  .hub{display:flex;align-items:stretch;min-height:100vh}
-  .sb{width:252px;flex:0 0 252px;border-right:2px solid #201e1d;padding:24px 0 32px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow-y:auto;background:#f3f2f2;transition:transform .25s}
-  .sb-logo{display:flex;align-items:center;gap:10px;padding:0 22px;cursor:pointer;}
-  .sb-logo:hover{opacity:.75;}
-  .sb-logo-text{display:flex;flex-direction:column;line-height:1.1}
-  .sb-logo-name{font-size:15px;font-weight:700;letter-spacing:-.02em}
-  .sb-logo-sub{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.16em;color:#7d7979}
-  .sb-group{display:flex;flex-direction:column;gap:3px;padding:0 12px}
-  .sb-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.18em;color:#7d7979;padding:6px 10px}
-  .sb-link{font-size:14px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;transition:background .12s}
-  .sb-link:hover,.sb-link.active{background:#eae7e7}
-  .sb-link.active{font-weight:600;box-shadow:inset 4px 0 0 #ff5a1f;}
-  .sb-dot{width:7px;height:7px;background:#ff5a1f;flex-shrink:0}
-  .sb-sector-dot{width:7px;height:7px;flex-shrink:0;display:inline-block}
-  .sb-footer{margin:auto 22px 0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#7d7979;padding-top:18px}
-  .main{flex:1;min-width:0;display:flex;flex-direction:column}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 36px;border-bottom:1px solid #ececef;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:5}
-  .topbar-live{display:flex;align-items:center;gap:10px;flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:#52525b}
-  .topbar-dot{width:6px;height:6px;border-radius:50%;background:#ff5a1f;animation:fx-pulse 2.4s ease-in-out infinite;flex-shrink:0}
-  .topbar-right{display:flex;align-items:center;gap:10px;flex:1 1 auto;justify-content:flex-end}
-  .topbar-search{flex:1;min-width:0;max-width:300px;border:1px solid #e4e4e7;padding:10px 14px;font-size:13px;font-family:Archivo,sans-serif;outline:none;background:#fff}
-  .topbar-search:focus{border-color:#ff5a1f}
-  .topbar-cta{background:#201e1d;color:#f3f2f2;padding:11px 18px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s}
-  .topbar-cta:hover{background:#444141}
-  .mkt-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-bottom:1px solid #ececef}
-  .mkt-cell{padding:18px 20px;display:flex;flex-direction:column;gap:7px;border-right:1px solid #ececef}
-  .mkt-cell:last-child{border-right:none}
-  .mkt-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.16em;color:#a1a1aa}
-  .mkt-val{font-size:22px;font-weight:600;letter-spacing:-.03em}
-  .mkt-chg{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#71717a}
-  .mkt-chg.pos{color:#c2410c}
-  .data-grid{padding:34px 36px;border-bottom:1px solid #ececef;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:44px}
-  .data-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-  .data-dot{width:8px;height:8px;background:#ff5a1f;flex-shrink:0;display:inline-block}
-  .data-title{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;color:#52525b}
-  .mom-row{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) 54px;align-items:center;gap:12px;margin-bottom:9px}
-  .mom-name{font-size:13px;color:#52525b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mom-track{height:10px;background:#f4f4f5}
-  .mom-bar{height:100%;background:#9b9797}
-  .mom-val{font-family:'IBM Plex Mono',monospace;font-size:12px;text-align:right}
-  .mom-note{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:#a1a1aa;margin-top:8px}
-  .macro-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
-  .macro-card{background:#f3f2f2;border:1px solid rgba(32,30,29,.2);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
-  .mc-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-  .mc-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.16em;color:#a1a1aa}
-  .mc-val{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#52525b}
-  .mc-val.hi{color:#c2410c}
-  .mc-desc{font-size:13px;color:#52525b}
-  .hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));border-bottom:1px solid #ececef}
-  .hero-main{padding:44px 36px;display:flex;flex-direction:column;gap:18px;border-right:1px solid #ececef;position:relative;overflow:hidden;transition:background .15s}
-  .hero-main:hover{background:#fafafa}
-  .hero-bar{position:absolute;top:0;left:0;width:3px;height:100%;background:#ff5a1f}
-  .hero-kicker{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;color:#ff5a1f}
-  .hero-hl{font-size:clamp(26px,3.5vw,46px);font-weight:700;letter-spacing:-.042em;line-height:1.03;max-width:620px}
-  .hero-sub{font-size:16px;line-height:1.6;color:#52525b;max-width:560px}
-  .hero-cta{font-size:14px;font-weight:600;margin-top:6px}
-  .hero-links{display:flex;flex-direction:column}
-  .hero-link{padding:26px 30px;border-bottom:1px solid #ececef;display:flex;flex-direction:column;gap:7px;transition:background .15s}
-  .hero-link:last-child{border-bottom:none;flex:1}
-  .hero-link:hover{background:#fafafa}
-  .hl-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.16em;color:#a1a1aa}
-  .hl-title{font-size:19px;font-weight:600;letter-spacing:-.02em}
-  .hl-desc{font-size:14px;color:#52525b;line-height:1.5}
-  .sg-header{padding:40px 36px 18px;display:flex;align-items:baseline;justify-content:space-between}
-  .sg-note{font-size:13px;color:#a1a1aa}
-  .sg{padding:0 36px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-  .sc{background:#f3f2f2;border:1px solid rgba(32,30,29,.2);padding:24px;display:flex;flex-direction:column;gap:9px;min-height:158px;transition:background .15s}
-  .sc:hover{background:#eae7e7}
-  .sc-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.16em;color:#a1a1aa}
-  .sc-name{font-size:23px;font-weight:600;letter-spacing:-.03em}
-  .sc-desc{font-size:14px;line-height:1.5;color:#52525b}
-  .sc-footer{margin-top:auto;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#71717a}
-  .sc-footer.hot{color:#c2410c}
-  .bot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));border-top:1px solid #ececef}
-  .bot-cell{padding:38px 36px;display:flex;flex-direction:column;gap:20px;border-right:1px solid #ececef}
-  .bot-cell:last-child{border-right:none}
-  .bot-head{display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;color:#52525b}
-  .mv-row{display:grid;grid-template-columns:52px minmax(0,1fr) 84px 74px;align-items:center;gap:10px;padding:13px 0;border-top:1px solid #ececef}
-  .mv-ticker{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500}
-  .mv-name{font-size:15px}
-  .mv-price{font-size:15px;text-align:right;font-family:'IBM Plex Mono',monospace}
-  .mv-chg{font-size:15px;text-align:right;font-family:'IBM Plex Mono',monospace;color:#71717a}
-  .mv-chg.pos{color:#c2410c}
-  .mv-hdr{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.14em;color:#a1a1aa}
-  .mv-last{border-bottom:1px solid #ececef}
-  .tr-bars{display:flex;align-items:flex-end;gap:14px;height:112px;border-bottom:1px solid #d4d4d8}
-  .tr-bar{flex:1;max-width:26px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
-  .tr-bar-gap{background:#f4f4f5}
-  .tr-bar-fill{background:#ff5a1f}
-  .tr-bar-dim{background:#d4d4d8}
-  .tr-ql{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.14em;color:#a1a1aa;margin-top:8px}
-  .tr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-  .tr-stat{background:#fff;border:1px solid #ececef;padding:20px;display:flex;flex-direction:column;gap:6px}
-  .tr-stat-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.16em;color:#a1a1aa}
-  .tr-stat-val{font-size:30px;font-weight:600;letter-spacing:-.03em}
-  .tr-stat-val.acc{color:#ff5a1f}
-  .tr-stat-sub{font-size:12px;color:#71717a}
-  .tr-links{display:flex;flex-direction:column;gap:12px}
-  .tr-link{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border:1px solid #ececef;transition:border-color .15s}
-  .tr-link:hover{border-color:#0b0b0c}
-  .tr-link-body{display:flex;flex-direction:column;gap:3px}
-  .tr-link-title{font-size:17px;font-weight:600;letter-spacing:-.02em}
-  .tr-link-desc{font-size:13px;color:#52525b}
-  .tr-link-arrow{font-family:'IBM Plex Mono',monospace;font-size:11px}
-  .funds{padding:38px 36px;border-top:1px solid #ececef;display:flex;flex-direction:column;gap:18px}
-  .funds-hd{display:flex;align-items:baseline;justify-content:space-between}
-  .funds-bar{display:flex;height:22px;width:100%;overflow:hidden}
-  .funds-legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#52525b}
-  .fl-item{display:flex;align-items:center;gap:7px}
-  .fl-dot{width:8px;height:8px;flex-shrink:0}
-  .funds-note{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:#a1a1aa}
-  .fund-chips{display:flex;flex-wrap:wrap;gap:10px}
-  .chip{border:1px solid #ececef;padding:11px 16px;font-size:14px;font-weight:500;transition:border-color .15s}
-  .chip:hover{border-color:#0b0b0c}
-  .chip.primary{border-color:#0b0b0c}
-  .hub-footer{padding:24px 36px 40px;border-top:1px solid #ececef;display:flex;justify-content:space-between;gap:30px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:#a1a1aa}
-  @media(max-width:768px){
-    .sb{position:fixed;top:0;left:0;z-index:200;height:100vh;transform:translateX(-100%);width:252px;background:#f3f2f2}
-    .sb.open{transform:translateX(0)}
-    .main{width:100vw}
-    .topbar{padding:12px 16px}
-    .topbar-search{display:none}
-    .topbar-cta{padding:9px 12px;font-size:12px}
-    .data-grid{padding:20px 16px;gap:24px}
-    .hero-grid{grid-template-columns:1fr}
-    .hero-main{border-right:none;padding:28px 20px}
-    .hero-link{padding:20px}
-    .sg{padding:0 16px 24px}
-    .sg-header{padding:24px 16px 12px}
-    .bot-grid{grid-template-columns:1fr}
-    .bot-cell{border-right:none;padding:28px 20px}
-    .funds{padding:24px 20px}
-    .hub-footer{flex-direction:column;gap:12px;padding:20px}
-    .menu-btn{display:flex!important}
-    .overlay{display:none}
-  }
-  .menu-btn{display:none;position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:50%;background:#0b0b0c;color:#fff;border:none;font-size:18px;cursor:pointer;z-index:300;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-  </style>
+  <link rel="stylesheet" href="/private/hub.css"/>
+  <link rel="stylesheet" href="/assets/css/heatmap.css"/>
+  <link rel="stylesheet" href="/private/hub-home.css"/>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
-<div class="hub">
-
-  <aside class="sb" id="sb">
-    <a href="/" class="sb-logo">
-      <svg viewBox="0 0 40 24" role="img" aria-label="Fynaptix" style="height:22px;width:auto;display:block;overflow:visible">
-        <circle cx="13" cy="12" r="9.2" fill="none" stroke="#71717a" stroke-width="2.6"/>
-        <circle cx="27" cy="12" r="9.2" fill="none" stroke="#a1a1aa" stroke-width="2.6"/>
-      </svg>
-      <span class="sb-logo-text">
-        <span class="sb-logo-name">FYNAPTIX</span>
-        <span class="sb-logo-sub">RESEARCH HUB</span>
-      </span>
-    </a>
-    <div class="sb-group">
-      <span class="sb-label">THIS WEEK</span>
-      <a href="/private/daily-brief/" class="sb-link"><span>Daily Brief</span><span class="sb-dot"></span></a>
-      <a href="/private/overview.html" class="sb-link active"><span>Weekly Brief</span><span class="sb-dot"></span></a>
-      <a href="/private/markets.html" class="sb-link">Catalyst Calendar</a>
+<div class="hub-layout">
+  <aside class="hub-sidebar" id="hub-sidebar">
+    <div class="hub-sidebar-inner">
+      <a href="/" class="hub-brand" aria-label="Fynaptix home">
+        <div class="hub-brand-name fx-wordmark">FYNAPTIX</div>
+        <div class="hub-brand-kicker"><span class="hub-brand-kicker-dot"></span>Research Hub</div>
+      </a>
+      <a href="/" class="fx-home-link" style="padding:0 20px 8px;">← Home</a>
+      <button class="db-menu" id="hh-menu" type="button" aria-expanded="false" aria-controls="hub-nav">Menu</button>
+      <div class="hub-nav-groups" id="hub-nav"></div>
+      <div class="hub-sidebar-footer"><a href="/">← Home</a></div>
     </div>
-    <div class="sb-group">
-      <span class="sb-label">SECTORS</span>
-      <a href="/private/ai.html" class="sb-link">AI &amp; Compute</a>
-      <a href="/private/robotics.html" class="sb-link">Robotics</a>
-      <a href="/private/defense.html" class="sb-link">Defense Tech</a>
-      <a href="/private/nuclear.html" class="sb-link">Nuclear &amp; SMRs</a>
-      <a href="/private/minerals.html" class="sb-link">Critical Minerals</a>
-      <a href="/private/space.html" class="sb-link">Space Economy</a>
-      <a href="/private/storage.html" class="sb-link">Energy Storage</a>
-      <a href="/private/biotech.html" class="sb-link">AI Biotech</a>
-      <a href="/private/quantum.html" class="sb-link">Quantum</a>
-    </div>
-    <div class="sb-group">
-      <span class="sb-label">MARKETS</span>
-      <a href="/private/watchlist.html" class="sb-link">Live Watchlist</a>
-      <a href="/private/macro.html" class="sb-link">Macro Dashboard</a>
-      <a href="/private/markets.html#ipo" class="sb-link">IPO Pipeline</a>
-      <a href="/private/etfs.html" class="sb-link">ETF Compare</a>
-    </div>
-    <div class="sb-group">
-      <span class="sb-label">CRYPTO</span>
-      <a href="/private/crypto-alpha.html" class="sb-link">Alpha Investors</a>
-      <a href="/private/crypto-signals.html" class="sb-link">Crypto Signals</a>
-    </div>
-    <div class="sb-group">
-      <span class="sb-label">TRACK RECORD</span>
-      <a href="/private/calibration.html" class="sb-link">Calibration</a>
-      <a href="/private/journal.html" class="sb-link">Decision Journal</a>
-      <a href="/private/paper.html" class="sb-link">Paper Portfolio</a>
-      <a href="/private/archive.html" class="sb-link">Research Archive</a>
-    </div>
-    <div class="sb-group">
-      <span class="sb-label">FUNDS &amp; VOICES</span>
-      <a href="/private/ark.html" class="sb-link">ARK Invest</a>
-      <a href="/private/bailliegifford.html" class="sb-link">Baillie Gifford</a>
-      <a href="/private/investors.html" class="sb-link">Investor Voices</a>
-    </div>
-    <a href="/" class="sb-footer">← PUBLIC SITE</a>
   </aside>
 
-  <div id="overlay" onclick="closeSb()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100"></div>
+  <main class="hub-main">
+    <div class="hub-home">
+      <section class="hh-takeaway" id="hh-takeaway">
+        <div class="hh-kicker">Today's takeaway</div>
+        <h1>Research Hub</h1>
+        <div class="hh-date" id="hh-date">Loading latest brief…</div>
+        <p id="hh-summary">The latest daily brief will appear here.</p>
+        <p class="hh-fallback" id="hh-fallback" hidden><a href="/private/daily-brief/">See today's brief</a></p>
+      </section>
 
-  <div class="main">
+      <section class="hh-heat">
+        <div class="hh-heat-head">
+          <h2>Sector heatmap</h2>
+        </div>
+        <div id="hh-heatmap"></div>
+      </section>
 
-    <div class="topbar">
-      <div class="topbar-live">
-        <span class="topbar-dot"></span>
-        <span id="ts">LIVE · RESEARCH HUB</span>
+      <div class="hh-split">
+        <section class="hh-card">
+          <h2>Top movers</h2>
+          <div id="hh-movers"><p class="hh-muted">Loading movers…</p></div>
+        </section>
+        <section class="hh-card">
+          <h2>Next 7 days</h2>
+          <div id="hh-catalysts"><p class="hh-muted">Loading catalysts…</p></div>
+        </section>
       </div>
-      <div class="topbar-right">
-        <input class="topbar-search" placeholder="Search theses, tickers, sectors…"/>
-        <a href="/private/daily-brief/" class="topbar-cta">Today's daily brief</a>
-      </div>
+
+      <nav class="hh-links" aria-label="Hub shortcuts">
+        <a href="/private/daily-brief/">Daily Brief</a>
+        <a href="/private/overview.html">Weekly Brief</a>
+        <a href="/private/watchlist.html">Live Watchlist</a>
+        <a href="/private/markets.html">Catalyst Calendar</a>
+        <a href="/private/calibration.html">Calibration</a>
+      </nav>
     </div>
-
-    <!-- RESEARCH HUB HERO BANNER -->
-    <div style="background:#201e1d;color:#f3f2f2;padding:28px 36px 24px;position:relative;overflow:hidden;border-bottom:2px solid #201e1d">
-      <!-- Grid texture -->
-      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none"></div>
-      <!-- Red radial glow -->
-      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 100% at 80% 50%,rgba(255,90,31,.14) 0%,transparent 65%);pointer-events:none"></div>
-      <!-- Decorative circles top-right (white + red) -->
-      <svg style="position:absolute;right:-30px;top:-40px;pointer-events:none" width="260" height="220" viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="195" cy="90" r="110" fill="none" stroke="white" stroke-width="1" opacity=".08"/>
-        <circle cx="195" cy="90" r="75"  fill="none" stroke="white" stroke-width="1" opacity=".1"/>
-        <circle cx="195" cy="90" r="42"  fill="none" stroke="#ff5a1f" stroke-width="1.5" opacity=".3"/>
-        <circle cx="195" cy="90" r="16"  fill="#ff5a1f" opacity=".15"/>
-        <circle cx="60"  cy="180" r="50" fill="none" stroke="white" stroke-width=".8" opacity=".07"/>
-      </svg>
-      <!-- Dot grid bottom-left (orange tinted) -->
-      <svg style="position:absolute;left:0;bottom:0;pointer-events:none" width="160" height="80" viewBox="0 0 160 80">
-        <g>
-          <circle r="1.5" cx="16" cy="16" fill="white" opacity=".08"/><circle r="1.5" cx="40" cy="16" fill="white" opacity=".08"/><circle r="1.5" cx="64" cy="16" fill="white" opacity=".08"/><circle r="1.5" cx="88" cy="16" fill="#ff5a1f" opacity=".2"/><circle r="1.5" cx="112" cy="16" fill="white" opacity=".08"/><circle r="1.5" cx="136" cy="16" fill="white" opacity=".08"/>
-          <circle r="1.5" cx="16" cy="40" fill="white" opacity=".08"/><circle r="1.5" cx="40" cy="40" fill="#ff5a1f" opacity=".2"/><circle r="1.5" cx="64" cy="40" fill="white" opacity=".08"/><circle r="1.5" cx="88" cy="40" fill="white" opacity=".08"/><circle r="1.5" cx="112" cy="40" fill="white" opacity=".08"/><circle r="1.5" cx="136" cy="40" fill="#ff5a1f" opacity=".2"/>
-          <circle r="1.5" cx="16" cy="64" fill="white" opacity=".08"/><circle r="1.5" cx="40" cy="64" fill="white" opacity=".08"/><circle r="1.5" cx="64" cy="64" fill="#ff5a1f" opacity=".2"/><circle r="1.5" cx="88" cy="64" fill="white" opacity=".08"/><circle r="1.5" cx="112" cy="64" fill="white" opacity=".08"/><circle r="1.5" cx="136" cy="64" fill="white" opacity=".08"/>
-        </g>
-      </svg>
-      <!-- Thin red accent line -->
-      <div style="position:absolute;top:0;left:0;width:3px;height:100%;background:#ff5a1f;pointer-events:none"></div>
-      <!-- Content -->
-      <div style="position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap">
-        <div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.22em;color:rgba(243,242,242,.4);margin-bottom:8px">FYNAPTIX · PRIVATE</div>
-          <h1 style="font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#f3f2f2">Research Hub</h1>
-          <p style="font-size:14px;color:rgba(243,242,242,.5);margin-top:8px;font-family:'IBM Plex Mono',monospace;letter-spacing:.06em;line-height:1.6">Daily briefs · Weekly briefs · Sector intelligence · Macro signals · Crypto research</p>
-        </div>
-        <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
-          <div style="text-align:right">
-            <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.18em;color:rgba(243,242,242,.35);margin-bottom:4px">LAST BRIEF</div>
-            <div style="font-size:15px;font-weight:600;color:#f3f2f2" id="hub-date">—</div>
-          </div>
-          <div style="text-align:right">
-            <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.18em;color:rgba(243,242,242,.35);margin-bottom:4px">SECTORS TRACKED</div>
-            <div style="font-size:15px;font-weight:600;color:#ff5a1f">9</div>
-          </div>
-          <a href="/private/daily-brief/" style="background:#ff5a1f;color:#201e1d;border:1px solid #ff5a1f;padding:10px 18px;font-size:13px;font-weight:600;font-family:Archivo,sans-serif;letter-spacing:-.01em;transition:background .15s" onmouseover="this.style.background='#e04a19';this.style.borderColor='#e04a19'" onmouseout="this.style.background='#ff5a1f';this.style.borderColor='#ff5a1f'">Today's daily brief →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="mkt-strip">
-      <div class="mkt-cell">
-        <span class="mkt-label">BITCOIN</span>
-        <span class="mkt-val" id="btc-p">—</span>
-        <span class="mkt-chg" id="btc-c">loading…</span>
-        <svg viewBox="0 0 120 26" preserveAspectRatio="none" style="width:100%;height:26px;display:block;margin-top:4px">
-          <polyline points="0,20 15,17 30,21 45,13 60,16 75,9 90,12 105,6 120,3" fill="none" stroke="#ff5a1f" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-        </svg>
-      </div>
-      <div class="mkt-cell">
-        <span class="mkt-label">ETHEREUM</span>
-        <span class="mkt-val" id="eth-p">—</span>
-        <span class="mkt-chg" id="eth-c">loading…</span>
-        <svg viewBox="0 0 120 26" preserveAspectRatio="none" style="width:100%;height:26px;display:block;margin-top:4px">
-          <polyline points="0,15 15,18 30,13 45,17 60,12 75,15 90,10 105,13 120,9" fill="none" stroke="#a1a1aa" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-        </svg>
-      </div>
-      <div class="mkt-cell">
-        <span class="mkt-label">S&amp;P 500</span>
-        <span class="mkt-val">5,738</span>
-        <span class="mkt-chg">NEAR RECORD</span>
-        <svg viewBox="0 0 120 26" preserveAspectRatio="none" style="width:100%;height:26px;display:block;margin-top:4px">
-          <polyline points="0,19 15,16 30,18 45,12 60,14 75,10 90,11 105,7 120,5" fill="none" stroke="#a1a1aa" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-        </svg>
-      </div>
-      <div class="mkt-cell">
-        <span class="mkt-label">NASDAQ</span>
-        <span class="mkt-val">18,210</span>
-        <span class="mkt-chg">+0.4%</span>
-        <svg viewBox="0 0 120 26" preserveAspectRatio="none" style="width:100%;height:26px;display:block;margin-top:4px">
-          <polyline points="0,17 15,20 30,15 45,18 60,11 75,14 90,9 105,11 120,8" fill="none" stroke="#a1a1aa" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-        </svg>
-      </div>
-      <div class="mkt-cell">
-        <span class="mkt-label">VIX</span>
-        <span class="mkt-val">16.2</span>
-        <span class="mkt-chg">CALM</span>
-        <svg viewBox="0 0 120 26" preserveAspectRatio="none" style="width:100%;height:26px;display:block;margin-top:4px">
-          <polyline points="0,8 15,11 30,7 45,13 60,10 75,16 90,14 105,19 120,21" fill="none" stroke="#d4d4d8" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-        </svg>
-      </div>
-      <div class="mkt-cell">
-        <span class="mkt-label">FEAR &amp; GREED</span>
-        <span class="mkt-val" id="fg-v">—</span>
-        <div style="display:flex;gap:2px;align-items:flex-end;height:14px;margin-top:4px">
-          <div style="flex:1;height:40%;background:#ececef"></div>
-          <div style="flex:1;height:55%;background:#ececef"></div>
-          <div style="flex:1;height:70%;background:#e4e4e7"></div>
-          <div style="flex:1;height:85%;background:#d4d4d8"></div>
-          <div style="flex:1;height:100%;background:#ff5a1f"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="data-grid">
-      <div>
-        <div class="data-head"><span class="data-dot"></span><span class="data-title">SECTOR MOMENTUM · 4 WEEKS</span></div>
-        <div id="mom-rows"></div>
-        <p class="mom-note">ORANGE = TOP QUARTILE · EQUAL-WEIGHT BASKET PER SECTOR</p>
-      </div>
-      <div>
-        <div class="data-head"><span class="data-dot"></span><span class="data-title">MACRO · 6 MONTHS</span></div>
-        <div class="macro-cards">
-          <div class="macro-card">
-            <div class="mc-hd"><span class="mc-lbl">BITCOIN</span><span class="mc-val hi" id="btc-6m">—</span></div>
-            <svg viewBox="0 0 300 90" preserveAspectRatio="none" style="width:100%;height:92px;display:block">
-              <polygon points="0,66 25,60 50,68 75,52 100,57 125,44 150,48 175,34 200,39 225,25 250,29 275,16 300,10 300,90 0,90" fill="#ff5a1f" opacity="0.1"/>
-              <polyline points="0,66 25,60 50,68 75,52 100,57 125,44 150,48 175,34 200,39 225,25 250,29 275,16 300,10" fill="none" stroke="#ff5a1f" stroke-width="2" vector-effect="non-scaling-stroke"/>
-            </svg>
-            <span class="mc-desc">Front-running the liquidity turn</span>
-          </div>
-          <div class="macro-card">
-            <div class="mc-hd"><span class="mc-lbl">S&amp;P 500</span><span class="mc-val">+14.2%</span></div>
-            <svg viewBox="0 0 300 90" preserveAspectRatio="none" style="width:100%;height:92px;display:block">
-              <polygon points="0,62 25,58 50,60 75,50 100,53 125,46 150,49 175,41 200,44 225,36 250,33 275,27 300,20 300,90 0,90" fill="#0b0b0c" opacity="0.06"/>
-              <polyline points="0,62 25,58 50,60 75,50 100,53 125,46 150,49 175,41 200,44 225,36 250,33 275,27 300,20" fill="none" stroke="#27272a" stroke-width="2" vector-effect="non-scaling-stroke"/>
-            </svg>
-            <span class="mc-desc">Near record, dispersion doing the work</span>
-          </div>
-          <div class="macro-card">
-            <div class="mc-hd"><span class="mc-lbl">US 10Y</span><span class="mc-val">4.18%</span></div>
-            <svg viewBox="0 0 300 90" preserveAspectRatio="none" style="width:100%;height:92px;display:block">
-              <polygon points="0,30 25,34 50,28 75,38 100,35 125,44 150,40 175,50 200,46 225,54 250,50 275,58 300,55 300,90 0,90" fill="#0b0b0c" opacity="0.06"/>
-              <polyline points="0,30 25,34 50,28 75,38 100,35 125,44 150,40 175,50 200,46 225,54 250,50 275,58 300,55" fill="none" stroke="#a1a1aa" stroke-width="2" vector-effect="non-scaling-stroke"/>
-            </svg>
-            <span class="mc-desc">Easing — long duration gets its bid back</span>
-          </div>
-        </div>
-        <a href="/private/macro.html" style="font-size:14px;font-weight:600;">Open the macro dashboard →</a>
-      </div>
-    </div>
-
-    <div class="hero-grid">
-      <a href="/private/overview.html" class="hero-main">
-        <div class="hero-bar"></div>
-        <span class="hero-kicker">★ WEEKLY BRIEF</span>
-        <span class="hero-hl">Compute capex is now a power story. Minerals are next.</span>
-        <span class="hero-sub">All nine sectors at a glance — scoreboard, live markets, themes, risk gauge and the week ahead.</span>
-        <span class="hero-cta">Read the full brief →</span>
-      </a>
-      <div class="hero-links">
-        <a href="/private/daily-brief/" class="hero-link">
-          <span class="hl-label">DAILY BRIEF</span>
-          <span class="hl-title">Nine-sector scan from the last US session.</span>
-          <span class="hl-desc">Macro snapshot, sector strength, ticker movers, themes and the archive.</span>
-        </a>
-        <a href="/private/markets.html" class="hero-link">
-          <span class="hl-label">NEXT CATALYSTS</span>
-          <span class="hl-title">Earnings, Fed decisions &amp; sector catalysts.</span>
-          <span class="hl-desc">Everything on the clock in one ordered view.</span>
-        </a>
-        <a href="/private/calibration.html" class="hero-link">
-          <span class="hl-label">CALIBRATION</span>
-          <span class="hl-title">Theses due review this week.</span>
-          <span class="hl-desc">Score them honestly — hit rate updates by sector and conviction.</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="sg-header">
-      <div class="bot-head"><span class="data-dot"></span>SECTOR DASHBOARDS</div>
-      <span class="sg-note">Refreshed Monday mornings</span>
-    </div>
-    <div class="sg">
-      <a href="/private/ai.html" class="sc"><span class="sc-tag">01 · SUPERCYCLE</span><span class="sc-name">AI &amp; Compute</span><span class="sc-desc">Hyperscaler capex, silicon stack, the bubble debate.</span><svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:28px;display:block"><polyline points="0,21 15,18 30,20 45,14 60,16 75,11 90,13 105,8 120,6" fill="none" stroke="#a1a1aa" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="sc-footer">UPDATED MON</span></a>
-      <a href="/private/robotics.html" class="sc"><span class="sc-tag">02 · PHYSICAL AI</span><span class="sc-name">Robotics</span><span class="sc-desc">Humanoids, warehouse automation, components.</span><svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:28px;display:block"><polyline points="0,18 15,21 30,16 45,19 60,14 75,17 90,12 105,14 120,10" fill="none" stroke="#a1a1aa" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="sc-footer">UPDATED MON</span></a>
-      <a href="/private/defense.html" class="sc"><span class="sc-tag">03 · AUTONOMY</span><span class="sc-name">Defense Tech</span><span class="sc-desc">Battlefield software, drones, rearmament.</span><svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:28px;display:block"><polyline points="0,22 15,20 30,21 45,15 60,17 75,10 90,12 105,7 120,4" fill="none" stroke="#ff5a1f" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="sc-footer">UPDATED MON</span></a>
-      <a href="/private/nuclear.html" class="sc"><span class="sc-tag">04 · AI POWER</span><span class="sc-name">Nuclear &amp; SMRs</span><span class="sc-desc">Reactors, uranium, data-center demand.</span><svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:28px;display:block"><polyline points="0,24 15,21 30,22 45,16 60,13 75,15 90,9 105,6 120,3" fill="none" stroke="#ff5a1f" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="sc-footer">UPDATED MON</span></a>
-      <a href="/private/minerals.html" class="sc"><span class="sc-tag">05 · SOVEREIGNTY</span><span class="sc-name">Critical Minerals</span><span class="sc-desc">Rare earths, lithium, onshoring.</span><svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:28px;display:block"><polyline points="0,25 15,23 30,24 45,20 60,21 75,16 90,17 105,9 120,2" fill="none" stroke="#ff5a1f" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="sc-footer hot">UPDATED MON</span></a>
-      <a href="/private/space.html" class="sc"><span class="sc-tag">06 · FRONTIER</span><span class="sc-name">Space Economy</span><span class="sc-desc">Launch and satellites post-SpaceX IPO.</span><svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:28px;display:block"><polyline points="0,19 15,17 30,20 45,15 60,18 75,13 90,15 105,12 120,11" fill="none" stroke="#a1a1aa" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="sc-footer">UPDATED MON</span></a>
-      <a href="/private/storage.html" class="sc"><span class="sc-tag">07 · GRID</span><span class="sc-name">Energy Storage</span><span class="sc-desc">Grid batteries, next-gen chemistry.</span><svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:28px;display:block"><polyline points="0,16 15,18 30,15 45,19 60,16 75,18 90,15 105,17 120,15" fill="none" stroke="#d4d4d8" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="sc-footer">UPDATED MON</span></a>
-      <a href="/private/biotech.html" class="sc"><span class="sc-tag">08 · COMP BIO</span><span class="sc-name">AI Biotech</span><span class="sc-desc">Drug discovery models, longevity capital.</span><svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:28px;display:block"><polyline points="0,12 15,14 30,11 45,15 60,14 75,18 90,16 105,20 120,22" fill="none" stroke="#d4d4d8" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="sc-footer">UPDATED MON</span></a>
-      <a href="/private/quantum.html" class="sc"><span class="sc-tag">09 · DEEP TECH</span><span class="sc-name">Quantum</span><span class="sc-desc">Pure-plays, giants, the road to advantage.</span><svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:28px;display:block"><polyline points="0,20 15,22 30,18 45,21 60,17 75,19 90,15 105,17 120,14" fill="none" stroke="#a1a1aa" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="sc-footer">UPDATED MON</span></a>
-    </div>
-
-    <div class="bot-grid">
-      <div class="bot-cell">
-        <div class="bot-head"><span class="data-dot"></span>TOP MOVERS · 24H</div>
-        <div>
-          <div class="mv-row mv-hdr"><span></span><span>NAME</span><span style="text-align:right">PRICE</span><span style="text-align:right">24H</span></div>
-          <div class="mv-row"><span class="mv-ticker">MP</span><span class="mv-name">MP Materials</span><span class="mv-price">$58.20</span><span class="mv-chg pos">+23.5%</span></div>
-          <div class="mv-row"><span class="mv-ticker">AVAV</span><span class="mv-name">AeroVironment</span><span class="mv-price">$214.40</span><span class="mv-chg pos">+6.1%</span></div>
-          <div class="mv-row"><span class="mv-ticker">PLTR</span><span class="mv-name">Palantir</span><span class="mv-price">$89.14</span><span class="mv-chg pos">+3.8%</span></div>
-          <div class="mv-row mv-last"><span class="mv-ticker">KTOS</span><span class="mv-name">Kratos Defense</span><span class="mv-price">$41.95</span><span class="mv-chg">−1.2%</span></div>
-        </div>
-        <a href="/private/watchlist.html" style="font-size:14px;font-weight:600;">Open the live watchlist →</a>
-      </div>
-      <div class="bot-cell">
-        <div class="bot-head"><span class="data-dot"></span>TRACK RECORD</div>
-        <div>
-          <div class="tr-bars">
-            <div class="tr-bar"><div class="tr-bar-gap" style="height:15%"></div><div class="tr-bar-fill" style="height:52%"></div></div>
-            <div class="tr-bar"><div class="tr-bar-gap" style="height:22%"></div><div class="tr-bar-fill" style="height:44%"></div></div>
-            <div class="tr-bar"><div class="tr-bar-gap" style="height:12%"></div><div class="tr-bar-fill" style="height:61%"></div></div>
-            <div class="tr-bar"><div class="tr-bar-gap" style="height:18%"></div><div class="tr-bar-fill" style="height:58%"></div></div>
-            <div class="tr-bar"><div class="tr-bar-gap" style="height:10%"></div><div class="tr-bar-fill" style="height:70%"></div></div>
-            <div class="tr-bar"><div class="tr-bar-gap" style="height:16%"></div><div class="tr-bar-fill" style="height:64%"></div></div>
-            <div class="tr-bar"><div class="tr-bar-gap" style="height:9%"></div><div class="tr-bar-fill" style="height:76%"></div></div>
-            <div class="tr-bar"><div class="tr-bar-gap" style="height:40%"></div><div class="tr-bar-dim" style="height:31%"></div></div>
-          </div>
-          <div class="tr-ql"><span>Q1 25</span><span>Q2</span><span>Q3</span><span>Q4</span><span>Q1 26</span><span>Q2</span><span>Q3</span><span>OPEN</span></div>
-        </div>
-        <div class="tr-stats">
-          <div class="tr-stat"><span class="tr-stat-lbl">HIT RATE</span><span class="tr-stat-val">64%</span><span class="tr-stat-sub">44 scored theses</span></div>
-          <div class="tr-stat"><span class="tr-stat-lbl">BEST SECTOR</span><span class="tr-stat-val">78%</span><span class="tr-stat-sub">Nuclear &amp; SMRs</span></div>
-          <div class="tr-stat"><span class="tr-stat-lbl">DUE REVIEW</span><span class="tr-stat-val acc">04</span><span class="tr-stat-sub">Score them today</span></div>
-        </div>
-        <div class="tr-links">
-          <a href="/private/journal.html" class="tr-link"><span class="tr-link-body"><span class="tr-link-title">Decision Journal</span><span class="tr-link-desc">Where theses get written down</span></span><span class="tr-link-arrow">→</span></a>
-          <a href="/private/archive.html" class="tr-link"><span class="tr-link-body"><span class="tr-link-title">Research Archive</span><span class="tr-link-desc">Every week kept — compare how numbers moved</span></span><span class="tr-link-arrow">→</span></a>
-          <a href="/private/paper.html" class="tr-link"><span class="tr-link-body"><span class="tr-link-title">Paper Portfolio</span><span class="tr-link-desc">Hypothetical positions with automatic P&amp;L</span></span><span class="tr-link-arrow">→</span></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="funds">
-      <div class="funds-hd">
-        <div class="bot-head"><span class="data-dot"></span>FUNDS &amp; CAPITAL FLOWS</div>
-        <a href="/private/investors.html" style="font-size:13px;color:#52525b;">All investor voices →</a>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px;padding-bottom:6px">
-        <div class="funds-bar">
-          <div style="width:34%;background:#ff5a1f"></div><div style="width:18%;background:#201e1d"></div>
-          <div style="width:14%;background:#52525b"></div><div style="width:12%;background:#71717a"></div>
-          <div style="width:9%;background:#a1a1aa"></div><div style="width:7%;background:#d4d4d8"></div>
-          <div style="width:6%;background:#f4f4f5;outline:1px solid #e4e4e7"></div>
-        </div>
-        <div class="funds-legend">
-          <span class="fl-item"><span class="fl-dot" style="background:#ff5a1f"></span>AI &amp; COMPUTE 34%</span>
-          <span class="fl-item"><span class="fl-dot" style="background:#201e1d"></span>DEFENSE 18%</span>
-          <span class="fl-item"><span class="fl-dot" style="background:#52525b"></span>NUCLEAR 14%</span>
-          <span class="fl-item"><span class="fl-dot" style="background:#71717a"></span>ROBOTICS 12%</span>
-          <span class="fl-item"><span class="fl-dot" style="background:#a1a1aa"></span>MINERALS 9%</span>
-          <span class="fl-item"><span class="fl-dot" style="background:#d4d4d8"></span>SPACE 7%</span>
-          <span class="fl-item"><span class="fl-dot" style="background:#f4f4f5;border:1px solid #e4e4e7"></span>OTHER 6%</span>
-        </div>
-        <span class="funds-note">DISCLOSED DEPLOYMENT MIX ACROSS TRACKED FUNDS · LAST 12 WEEKS</span>
-      </div>
-      <div class="fund-chips">
-        <a href="/private/ark.html" class="chip">ARK Invest</a>
-        <a href="/private/bailliegifford.html" class="chip">Baillie Gifford</a>
-        <a href="/private/a16z.html" class="chip">a16z</a>
-        <a href="/private/sequoia.html" class="chip">Sequoia</a>
-        <a href="/private/foundersfund.html" class="chip">Founders Fund</a>
-        <a href="/private/thrive.html" class="chip">Thrive Capital</a>
-        <a href="/private/shieldcapital.html" class="chip">Shield Capital</a>
-        <a href="/private/dcvc.html" class="chip">DCVC</a>
-        <a href="/private/8vc.html" class="chip">8VC</a>
-        <a href="/private/eclipse.html" class="chip">Eclipse</a>
-        <a href="/private/markets.html#ipo" class="chip primary">IPO pipeline →</a>
-      </div>
-    </div>
-
-    <div class="hub-footer">
+    <div class="hub-footer" style="padding:0 36px 32px;">
       <span>© 2026 FYNAPTIX · PERSONAL RESEARCH HUB</span>
-      <span style="max-width:620px;text-align:right;line-height:1.7">NOT FINANCIAL ADVICE. EVERYTHING HERE ORGANISES PUBLIC INFORMATION FOR RESEARCH AND EDUCATION. DO YOUR OWN DUE DILIGENCE.</span>
+      <span>NOT FINANCIAL ADVICE · DO YOUR OWN DUE DILIGENCE</span>
     </div>
-
-  </div>
+  </main>
 </div>
 
-<button class="menu-btn" onclick="openSb()">☰</button>
 <script src="/private/sectors-data.js"></script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/private/sw.js')</script>
+<script src="/assets/js/brief-data.js"></script>
+<script src="/assets/js/heatmap.js"></script>
+<script src="/assets/js/theme.js" defer></script>
 <script>
-function openSb(){document.getElementById('sb').classList.add('open');document.getElementById('overlay').style.display='block'}
-function closeSb(){document.getElementById('sb').classList.remove('open');document.getElementById('overlay').style.display='none'}
-document.getElementById('sb').addEventListener('click',function(e){if(window.innerWidth<=768&&e.target.tagName==='A')closeSb()});
-
-(function tick(){
-  const n=new Date(),D=['SUN','MON','TUE','WED','THU','FRI','SAT'],M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-  const h=String(n.getHours()).padStart(2,'0'),m=String(n.getMinutes()).padStart(2,'0');
-  const el=document.getElementById('ts');
-  if(el)el.textContent=`LIVE · ${D[n.getDay()]} ${n.getDate()} ${M[n.getMonth()]} ${n.getFullYear()} · ${h}:${m}`;
-  // Last brief date: most recent Monday
-  const hd=document.getElementById('hub-date');
-  if(hd){const d=new Date(n);d.setDate(n.getDate()-((n.getDay()+6)%7));hd.textContent=`${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}`;}
-  setTimeout(tick,60000);
-})();
-
-const $=id=>document.getElementById(id);
-const fP=n=>n>=1000?'$'+n.toLocaleString(undefined,{maximumFractionDigits:0}):'$'+n.toFixed(2);
-const fC=n=>(n>=0?'+':'')+n.toFixed(1)+'%';
-
-fetch('/api/cg?path=%2Fsimple%2Fprice&ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true')
-  .then(r=>r.json()).then(d=>{
-    const b=d.bitcoin,e=d.ethereum;
-    if(b){$('btc-p').textContent=fP(b.usd);const c=$('btc-c');c.textContent=fC(b.usd_24h_change)+' 24H';c.className='mkt-chg'+(b.usd_24h_change>=0?' pos':'');}
-    if(e){$('eth-p').textContent=fP(e.usd);const c=$('eth-c');c.textContent=fC(e.usd_24h_change)+' 24H';c.className='mkt-chg'+(e.usd_24h_change>=0?' pos':'');}
-  }).catch(()=>{});
-
-fetch('/api/cg?path=%2Fcoins%2Fbitcoin%2Fmarket_chart&vs_currency=usd&days=180&interval=weekly')
-  .then(r=>r.json()).then(d=>{
-    if(d.prices&&d.prices.length>=2){const f=d.prices[0][1],l=d.prices[d.prices.length-1][1],p=((l-f)/f*100);const el=$('btc-6m');if(el)el.textContent=(p>=0?'+':'')+p.toFixed(1)+'%';}
-  }).catch(()=>{});
-
-fetch('https://api.alternative.me/fng/').then(r=>r.json()).then(d=>{
-  const v=parseInt(d.data[0].value);if($('fg-v'))$('fg-v').textContent=v;
-}).catch(()=>{});
-
-const sectors=[
-  {n:'Critical Minerals',p:28.4,w:100,top:true},{n:'Nuclear & SMRs',p:21.0,w:74,top:true},
-  {n:'Defense Tech',p:16.5,w:58,top:true},{n:'AI & Compute',p:12.4,w:44},
-  {n:'Robotics',p:9.3,w:33},{n:'Space Economy',p:6.8,w:24},
-  {n:'Quantum',p:4.1,w:15},{n:'Energy Storage',p:2.4,w:9},{n:'AI Biotech',p:-1.6,w:5}
-];
-const mr=$('mom-rows');
-if(mr)mr.innerHTML=sectors.map(s=>`<div class="mom-row"><span class="mom-name">${s.n}</span><div class="mom-track"><div class="mom-bar" style="width:${s.w}%;background:${s.top?'#ff5a1f':'#605d5d'}"></div></div><span class="mom-val">${s.p>=0?'+':''}${s.p}%</span></div>`).join('');
-
-// Inject momentum dots into sidebar sector links from FYN_BRIEF data
 (function(){
-  var order=['ai','robotics','defense','nuclear','minerals','space','storage','biotech','quantum'];
-  var links=document.querySelectorAll('.sb-group a[href]');
-  links.forEach(function(a){
-    var href=a.getAttribute('href')||'';
-    var match=href.match(/\/private\/(\w+)\.html$/);
-    if(!match)return;
-    var id=match[1];
-    if(order.indexOf(id)<0)return;
-    var dot=document.createElement('span');
-    dot.className='sb-sector-dot';
-    var color='#bab6b6';
-    if(window.FYN_BRIEF&&window.FYN_BRIEF.sect){
-      var s=window.FYN_BRIEF.sect.find(function(x){return x[0]===id;});
-      if(s){
-        var tag=(s[2]||'').toLowerCase();
-        if(tag==='constructive')color='#201e1d';
-        else if(tag==='extreme spec')color='#ff5a1f';
-        else if(tag==='bifurcated'||tag==='crosscurrents')color='#bab6b6';
-        else color='#eae7e7';
-      }
-    } else if(window.FYN_SECTORS&&window.FYN_SECTORS[id]){
-      var m=(window.FYN_SECTORS[id].momentum||'').toLowerCase();
-      if(m==='constructive')color='#201e1d';
-      else if(m==='extreme spec')color='#ff5a1f';
-      else color='#bab6b6';
-    }
-    dot.style.background=color;
-    a.appendChild(dot);
-  });
+  var NAV=[
+    {n:'01',name:'AI & Compute',href:'/private/ai.html'},
+    {n:'02',name:'Robotics',href:'/private/robotics.html'},
+    {n:'03',name:'Defense Tech',href:'/private/defense.html'},
+    {n:'04',name:'Nuclear & SMRs',href:'/private/nuclear.html'},
+    {n:'05',name:'Critical Minerals',href:'/private/minerals.html'},
+    {n:'06',name:'Space Economy',href:'/private/space.html'},
+    {n:'07',name:'Energy Storage',href:'/private/storage.html'},
+    {n:'08',name:'AI Biotech & Multiomics',href:'/private/biotech.html'},
+    {n:'09',name:'Quantum',href:'/private/quantum.html'},
+    {n:'10',name:'Power & Grid Infrastructure',href:'/private/power.html'},
+    {n:'11',name:'Cybersecurity & AI Security',href:'/private/cyber.html'},
+    {n:'12',name:'Data Centres & Networking',href:'/private/datacenters.html'},
+    {n:'13',name:'Digital Assets & Tokenisation',href:'/private/digital.html'},
+    {n:'14',name:'Autonomous Mobility',href:'/private/mobility.html'}
+  ];
+  var OTHER=[
+    {group:'Markets',items:[['Live Watchlist','/private/watchlist.html'],['Catalyst Calendar','/private/markets.html'],['Macro','/private/macro.html'],['ETF Compare','/private/etfs.html']]},
+    {group:'Crypto',items:[['Crypto Lab','/crypto-scanner/']]},
+    {group:'Track record',items:[['Calibration','/private/calibration.html'],['Decision Journal','/private/journal.html']]}
+  ];
+  function x(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  document.getElementById('hub-nav').innerHTML=
+    '<div class="hub-nav-group-label">This week</div>'
+    +'<a class="hub-nav-item active" href="/private/"><span class="hub-nav-num"></span><span>Hub home</span><span></span></a>'
+    +'<a class="hub-nav-item" href="/private/daily-brief/"><span class="hub-nav-num"></span><span>Daily Brief</span><span></span></a>'
+    +'<a class="hub-nav-item" href="/private/overview.html"><span class="hub-nav-num"></span><span>Weekly Brief</span><span></span></a>'
+    +'<a class="hub-nav-item" href="/private/markets.html"><span class="hub-nav-num"></span><span>Catalyst Calendar</span><span></span></a>'
+    +'<div class="hub-nav-group-label">Sectors</div>'
+    +NAV.map(function(s){return '<a class="hub-nav-item" href="'+s.href+'"><span class="hub-nav-num">'+s.n+'</span><span>'+x(s.name)+'</span><span></span></a>';}).join('')
+    +OTHER.map(function(g){
+      return '<div class="hub-nav-group-label">'+g.group+'</div>'+g.items.map(function(it){
+        return '<a class="hub-nav-item" href="'+it[1]+'"><span class="hub-nav-num"></span><span>'+x(it[0])+'</span><span></span></a>';
+      }).join('');
+    }).join('');
+
+  var menu=document.getElementById('hh-menu');
+  var sidebar=document.getElementById('hub-sidebar');
+  if(menu&&sidebar){
+    menu.addEventListener('click',function(){
+      var open=sidebar.classList.toggle('nav-open');
+      menu.setAttribute('aria-expanded',open?'true':'false');
+      menu.textContent=open?'Close menu':'Menu';
+    });
+  }
+
+  function fail(){
+    document.getElementById('hh-date').textContent='Brief unavailable';
+    document.getElementById('hh-summary').textContent='';
+    document.getElementById('hh-fallback').hidden=false;
+    document.getElementById('hh-movers').innerHTML='<p class="hh-fallback"><a href="/private/daily-brief/">See today\'s brief</a></p>';
+    document.getElementById('hh-catalysts').innerHTML='<p class="hh-fallback"><a href="/private/daily-brief/">See today\'s brief</a></p>';
+  }
+
+  var D=window.FYNBriefData;
+  if(!D){fail();return;}
+  D.loadHistory().then(function(history){
+    var brief=history.brief;
+    document.getElementById('hh-date').textContent=D.formatAsOf(brief, history.index);
+    document.getElementById('hh-summary').textContent=brief.summary||D.headline(brief);
+    var movers=D.topMovers(brief,5);
+    document.getElementById('hh-movers').innerHTML=movers.map(function(t){
+      var cls=t.changePct>0?'up':t.changePct<0?'dn':'';
+      return '<div class="hh-row"><span>'+x(t.ticker)+'</span><span class="'+cls+'">'+D.formatPct(t.changePct)+'</span></div>';
+    }).join('')||'<p class="hh-muted">No movers in this scan.</p>';
+    var cats=D.catalysts(brief,6,7);
+    document.getElementById('hh-catalysts').innerHTML=cats.map(function(c){
+      return '<div class="hh-row"><span>'+x(c.title)+'<div class="hh-muted">'+x(c.when)+'</div></span></div>';
+    }).join('')||'<p class="hh-muted">No catalysts in the next 7 days.</p>';
+  }).catch(fail);
+
+  if(window.FYNHeatmap){
+    window.FYNHeatmap.mount(document.getElementById('hh-heatmap'),{window:'1D',toggle:true,shortNames:true,fallback:true});
+  }
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('/private/sw.js');
 })();
 </script>
 </body>
