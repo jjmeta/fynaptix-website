@@ -1,0 +1,248 @@
+{
+  "sector": "digital",
+  "title": "Fynaptix · Digital Assets & Tokenisation Research",
+  "heading": "Digital Assets & Tokenisation Intelligence",
+  "subheading": "Stablecoins, tokenised stocks and the listed brokers and issuers around ARK’s Blockchain & Fintech theme.",
+  "kicker": "ON-CHAIN FINANCE // DEC 2026",
+  "generated": "Dec 30, 2026",
+  "disclaimer": "Not financial advice. This page organizes public information for research purposes only — not a recommendation to buy or sell any security.",
+  "footnote": "Figures approximate, from public reporting as of Dec 30, 2026. Always confirm independently. Refreshed weekly (Mondays).",
+  "kpis": [
+    {
+      "value": "~$45–48K",
+      "sub": "BITCOIN, LATE DECEMBER",
+      "highlight": true,
+      "label": "Strategy’s Dec 21 buy averaged $45,551; the Dec 29 daily brief marked BTC at $48,030. Well below Strategy’s $75,340 average cost."
+    },
+    {
+      "value": "$73.9B",
+      "sub": "USDC IN CIRCULATION, SEP 30",
+      "highlight": false,
+      "label": "Flat year on year. Q3 reserve income $657.6M (−7.5%) as the reserve yield sat at 3.5%."
+    },
+    {
+      "value": "$11B+ volume",
+      "sub": "COINBASE TOKENISED STOCKS",
+      "highlight": false,
+      "label": "More than 200 stocks on Base since the August launch; Dec 16 added tokens referencing 11 iShares ETFs."
+    },
+    {
+      "value": "855,000",
+      "sub": "STRATEGY BTC HOLDINGS",
+      "highlight": false,
+      "label": "As of Dec 27, bought for $64.42B. No coins bought Dec 21–27; $242.6M spent that week buying back STRC."
+    }
+  ],
+  "themes": [
+    {
+      "tag": "DEC 28",
+      "title": "Strategy pauses bitcoin buys, spends $242.6M on STRC",
+      "description": "Holdings unchanged at 855,000 BTC. ATM sales funded the preferred buyback."
+    },
+    {
+      "tag": "DEC 16",
+      "title": "Coinbase adds 11 iShares ETF tokens on Base",
+      "description": "Tokenised stocks: 200+ names and $11B+ cumulative volume since August."
+    },
+    {
+      "tag": "DEC 15",
+      "title": "Circle and tZERO plan USDC settlement for tokenised securities",
+      "description": "Arc chain and USDC as the default settlement asset, subject to definitive agreements."
+    },
+    {
+      "tag": "DEC 7–21",
+      "title": "Strategy buys 2,500 BTC across three weeks",
+      "description": "Then paused. Average cost remains $75,340."
+    },
+    {
+      "tag": "OCT 27–29",
+      "title": "Robinhood and Coinbase Q3",
+      "description": "HOOD revenue $1.42B but EPS miss; COIN transaction revenue −44% with record USDC balances."
+    },
+    {
+      "tag": "UPCOMING",
+      "title": "Q4 prints for COIN, HOOD and CRCL",
+      "description": "Watch crypto transaction revenue, USDC balances and whether tokenised-stock volume is still growing into year-end."
+    }
+  ],
+  "tiers": [
+    {
+      "tier": "TIER 1",
+      "label": "Brokers & issuers",
+      "note": "Tiered by maturity and role — not a ranked buy list.",
+      "columns": [
+        "Ticker",
+        "Company",
+        "Angle",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "ticker": "COIN",
+          "company": "Coinbase",
+          "angle": "Q3: adjusted EBITDA $333M (+60% QoQ), 15th straight positive quarter. Transaction revenue −44% to $590.2M. Average USDC held on platform a record $22B. Tokenised stocks passed $11B cumulative volume; prediction markets above $200M annualised revenue.",
+          "watch for": "Trading revenue is still cyclical. Stablecoin revenue after USDC rewards fell year on year even as balances hit a record. Watch Q4 rewards costs, including Hyperliquid."
+        },
+        {
+          "ticker": "HOOD",
+          "company": "Robinhood",
+          "angle": "Q3 revenue a record $1.42B (+12%), but diluted EPS $0.51 missed the $0.56 consensus. Crypto revenue −55% to $120M; event contracts +6× to $173M. Robinhood Chain mainnet live since Jul 1, with 200+ Stock Tokens in 120+ countries.",
+          "watch for": "Crypto volumes can fall while the rest of the platform grows. Gold subscribers 5.2M and platform assets $396B are the offset to watch."
+        },
+        {
+          "ticker": "CRCL",
+          "company": "Circle",
+          "angle": "Q3 revenue $865M (+17%), helped by a $182M ARC token presale. Reserve income $657.6M. USDC $73.9B at Sep 30. Dec 15: planned USDC settlement with tZERO for tokenised securities, still subject to definitive agreements.",
+          "watch for": "Reserve income falls when yields fall, even if balances hold. Each 100 bp move is worth about $368M of net reserve income over 12 months, per the Q3 10-Q. A Dec 29 secondary mark put USDC near $69.2B — not confirmed on Circle’s own site for this edition."
+        }
+      ]
+    },
+    {
+      "tier": "TIER 2",
+      "label": "Treasury & high beta",
+      "note": "Tiered by maturity and role — not a ranked buy list.",
+      "columns": [
+        "Ticker",
+        "Company",
+        "Angle",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "ticker": "MSTR",
+          "company": "Strategy",
+          "angle": "Holds 855,000 BTC at a $75,340 average cost, so the treasury is underwater with bitcoin near $45–48K. December cash went mainly to STRC buybacks (~$1.17B over four weeks) rather than coins.",
+          "watch for": "Equity issuance funds both the preferred buybacks and any future bitcoin buys. A further drop in BTC widens the gap between coins held and dollars paid."
+        }
+      ]
+    }
+  ],
+  "private_watchlist": [
+    {
+      "name": "Tether",
+      "value": "Private · USDT issuer",
+      "note": "No fresh primary circulation figure verified for this edition. Left without a number rather than estimated."
+    },
+    {
+      "name": "tZERO",
+      "value": "Private · Tokenised securities ATS",
+      "note": "Announced a planned Circle collaboration on Dec 15 to use USDC and Circle’s Arc chain for settlement. Not yet a definitive agreement."
+    }
+  ],
+  "bear_case": [
+    {
+      "title": "Tokenisation volume is not issuer profit",
+      "description": "Coinbase reports $11B+ of tokenised-stock volume, and Delphi put on-chain stocks near $3.9B, up from ~$500M at the start of 2026. Only ~6% of those tokens were being used in DeFi. Counter: Robinhood Chain and Coinbase’s Base listings are live products, not slideware."
+    },
+    {
+      "title": "Stablecoin economics follow rates",
+      "description": "Circle’s Q3 reserve yield was 3.5% versus 4.2% a year earlier, and reserve income fell even though average USDC rose 8%. Counter: USDC remains the settlement asset brokers and tokenised-stock venues are building around."
+    },
+    {
+      "title": "Crypto trading is in a drawdown",
+      "description": "Coinbase transaction revenue −44% and Robinhood crypto revenue −55% in Q3, while both companies grew other lines. Counter: Subscription, USDC balances and event contracts are carrying the prints."
+    },
+    {
+      "title": "Treasury companies amplify the coin",
+      "description": "Strategy’s 855,000 BTC cost $64.42B and were worth far less with bitcoin near $45K in late December. STRC has traded below its $100 stated amount. Counter: The company still holds $4.8B of USD assets and kept buying small amounts of BTC until the Dec 21–27 pause."
+    }
+  ],
+  "catalysts": [
+    {
+      "date": "Dec 28",
+      "title": "Strategy pauses bitcoin buys, spends $242.6M on STRC",
+      "description": "Holdings unchanged at 855,000 BTC. ATM sales funded the preferred buyback."
+    },
+    {
+      "date": "Dec 16",
+      "title": "Coinbase adds 11 iShares ETF tokens on Base",
+      "description": "Tokenised stocks: 200+ names and $11B+ cumulative volume since August."
+    },
+    {
+      "date": "Dec 15",
+      "title": "Circle and tZERO plan USDC settlement for tokenised securities",
+      "description": "Arc chain and USDC as the default settlement asset, subject to definitive agreements."
+    },
+    {
+      "date": "Dec 7–21",
+      "title": "Strategy buys 2,500 BTC across three weeks",
+      "description": "Then paused. Average cost remains $75,340."
+    },
+    {
+      "date": "Oct 27–29",
+      "title": "Robinhood and Coinbase Q3",
+      "description": "HOOD revenue $1.42B but EPS miss; COIN transaction revenue −44% with record USDC balances."
+    },
+    {
+      "date": "Upcoming",
+      "title": "Q4 prints for COIN, HOOD and CRCL",
+      "description": "Watch crypto transaction revenue, USDC balances and whether tokenised-stock volume is still growing into year-end."
+    }
+  ],
+  "etfs": [
+    {
+      "ticker": "IBIT",
+      "name": "iShares Bitcoin Trust",
+      "note": "Spot bitcoin exposure · return not re-verified for this edition",
+      "return": null
+    },
+    {
+      "ticker": "ARKF",
+      "name": "ARK Fintech Innovation",
+      "note": "ARK Blockchain & Fintech sleeve · return not re-verified",
+      "return": null
+    }
+  ],
+  "sources": [
+    "Coinbase IR",
+    "Coinbase blog",
+    "Robinhood IR",
+    "Robinhood newsroom",
+    "Circle Q3 via SEC analysis",
+    "tZERO",
+    "Strategy 8-K via Nasdaq",
+    "Decrypt",
+    "Bitcoin Magazine",
+    "Delphi via Analyst Markets",
+    "Fynaptix Daily Brief",
+    "ARK Big Ideas 2026"
+  ],
+  "stance": {
+    "as_of": "Dec 30, 2026",
+    "basis": "Weights are a share of a hypothetical 100% sleeve for THIS SECTOR only — not a share of your portfolio. Core and Speculative names carry the weight; Watch and Avoid carry 0%.",
+    "positions": [
+      {
+        "ticker": "COIN",
+        "name": "Coinbase",
+        "stance": "core",
+        "weight": 35.0,
+        "note": "Q3: adjusted EBITDA $333M (+60% QoQ), 15th straight positive quarter. Transaction revenue −44% to $590.2M. Average USDC held on platform a record $22B. Tokenised stocks passed $11B cumulative volume; prediction markets above $200M annualised revenue.",
+        "change": "new"
+      },
+      {
+        "ticker": "HOOD",
+        "name": "Robinhood",
+        "stance": "watch",
+        "weight": 0,
+        "note": "Q3 revenue a record $1.42B (+12%), but diluted EPS $0.51 missed the $0.56 consensus. Crypto revenue −55% to $120M; event contracts +6× to $173M. Robinhood Chain mainnet live since Jul 1, with 200+ Stock Tokens in 120+ countries.",
+        "change": "new"
+      },
+      {
+        "ticker": "CRCL",
+        "name": "Circle",
+        "stance": "core",
+        "weight": 35.0,
+        "note": "Q3 revenue $865M (+17%), helped by a $182M ARC token presale. Reserve income $657.6M. USDC $73.9B at Sep 30. Dec 15: planned USDC settlement with tZERO for tokenised securities, still subject to definitive agreements.",
+        "change": "new"
+      },
+      {
+        "ticker": "MSTR",
+        "name": "Strategy",
+        "stance": "watch",
+        "weight": 0,
+        "note": "Holds 855,000 BTC at a $75,340 average cost, so the treasury is underwater with bitcoin near $45–48K. December cash went mainly to STRC buybacks (~$1.17B over four weeks) rather than coins.",
+        "change": "new"
+      }
+    ]
+  }
+}

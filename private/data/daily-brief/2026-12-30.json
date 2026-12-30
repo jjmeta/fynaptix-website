@@ -3,7 +3,7 @@
   "scanDate": "Wednesday, 30 Dec 2026 (AEST)",
   "usSession": "US Session: Tue 29 Dec 2026",
   "timezone": "AEST",
-  "summary": "U.S. stocks fell for a second day Tuesday (SPY -0.31% to $736.27, QQQ -0.58% to $674.72, VIX +0.78% to 15.55) as the 10-year yield rose to 5.068% and chip stocks slid ahead of the Jan 1 China chip export law; the S&P 500's 50-day average also crossed below its 200-day for the first time since April 2025. Quantum led the nine Fynaptix sleeves (+3.00% avg; IONQ +8.39% on S&P MidCap 400 inclusion) and AI Biotech was the only other green sleeve (+0.85%; RXRX +5.94%). AI & Compute was weakest (-1.75%; SOXL -6.16%), while rare earths stayed bid (USAR +5.00%, MP +1.62%) even as Critical Minerals fell overall (-1.18%).",
+  "summary": "U.S. stocks fell for a second day Tuesday (SPY -0.31% to $736.27, QQQ -0.58% to $674.72, VIX +0.78% to 15.55) as the 10-year yield rose to 5.068% and chip stocks slid ahead of the Jan 1 China chip export law; the S&P 500's 50-day average also crossed below its 200-day for the first time since April 2025. Quantum led the nine Fynaptix sleeves (+3.00% avg; IONQ +8.39% on S&P MidCap 400 inclusion) and AI Biotech & Multiomics was the only other green sleeve (+0.85%; RXRX +5.94%). AI & Compute was weakest (-1.75%; SOXL -6.16%), while rare earths stayed bid (USAR +5.00%, MP +1.62%) even as Critical Minerals fell overall (-1.18%).",
   "macro": [
     {
       "id": "SPY",
@@ -100,9 +100,9 @@
       "tone": "warning"
     },
     {
-      "lead": "AI Biotech",
+      "lead": "AI Biotech & Multiomics",
       "title": "AI drug discovery bid: RXRX +5.94%, SDGR +2.97% as healthcare outperforms",
-      "detail": "AI Biotech (+0.85% avg) was one of only two green sleeves, with healthcare (XLV +0.20%) among the few S&P sectors higher. Eli Lilly rose +0.31% to $1,350.39.",
+      "detail": "AI Biotech & Multiomics (+0.85% avg) was one of only two green sleeves, with healthcare (XLV +0.20%) among the few S&P sectors higher. Eli Lilly rose +0.31% to $1,350.39.",
       "status": "Positive",
       "tone": "success"
     }
@@ -389,62 +389,62 @@
       ]
     },
     {
-      "name": "AI Biotech",
+      "name": "AI Biotech & Multiomics",
       "tag": "Positive",
       "catalyst": "The only other green sleeve (+0.85% avg), led by AI drug-discovery names Recursion (RXRX +5.94%) and Schrödinger (SDGR +2.97%), with Eli Lilly (+0.31%) steady. Healthcare (XLV +0.20%) was one of the few S&P sectors higher; Tempus AI (-1.44%) and XBI (-0.37%) lagged.",
       "tickers": [
         {
           "ticker": "LLY",
-          "sector": "AI Biotech",
+          "sector": "AI Biotech & Multiomics",
           "price": "$1,350.39",
           "changePct": 0.31,
           "note": "+1.32% 1W"
         },
         {
           "ticker": "RXRX",
-          "sector": "AI Biotech",
+          "sector": "AI Biotech & Multiomics",
           "price": "$3.03",
           "changePct": 5.94,
-          "note": "Leads AI Biotech, up for the day on above-average volume (-1.46% 1W)"
+          "note": "Leads AI Biotech & Multiomics, up for the day on above-average volume (-1.46% 1W)"
         },
         {
           "ticker": "SDGR",
-          "sector": "AI Biotech",
+          "sector": "AI Biotech & Multiomics",
           "price": "$24.96",
           "changePct": 2.97,
-          "note": "Second-best AI Biotech name (-4.99% 1W)"
+          "note": "Second-best AI Biotech & Multiomics name (-4.99% 1W)"
         },
         {
           "ticker": "GH",
-          "sector": "AI Biotech",
+          "sector": "AI Biotech & Multiomics",
           "price": "$173.54",
           "changePct": -0.96,
           "note": "-1.39% 1W"
         },
         {
           "ticker": "ILMN",
-          "sector": "AI Biotech",
+          "sector": "AI Biotech & Multiomics",
           "price": "$234.54",
           "changePct": 0.15,
           "note": "-0.14% 1W"
         },
         {
           "ticker": "XBI",
-          "sector": "AI Biotech",
+          "sector": "AI Biotech & Multiomics",
           "price": "$154.72",
           "changePct": -0.37,
           "note": "-2.20% 1W"
         },
         {
           "ticker": "RLAY",
-          "sector": "AI Biotech",
+          "sector": "AI Biotech & Multiomics",
           "price": "$25.25",
           "changePct": 0.16,
           "note": "+0.44% 1W"
         },
         {
           "ticker": "TEM",
-          "sector": "AI Biotech",
+          "sector": "AI Biotech & Multiomics",
           "price": "$64.84",
           "changePct": -1.44,
           "note": "-6.97% 1W"

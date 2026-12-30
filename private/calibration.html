@@ -61,8 +61,13 @@
       <a class="nav-item" href="/private/minerals.html">Critical Minerals</a>
       <a class="nav-item" href="/private/space.html">Space Economy</a>
       <a class="nav-item" href="/private/storage.html">Energy Storage</a>
-      <a class="nav-item" href="/private/biotech.html">AI Biotech</a>
+      <a class="nav-item" href="/private/biotech.html">AI Biotech &amp; Multiomics</a>
       <a class="nav-item" href="/private/quantum.html">Quantum</a>
+      <a class="nav-item" href="/private/power.html">Power &amp; Grid Infrastructure</a>
+      <a class="nav-item" href="/private/cyber.html">Cybersecurity &amp; AI Security</a>
+      <a class="nav-item" href="/private/datacenters.html">Data Centres &amp; Networking</a>
+      <a class="nav-item" href="/private/digital.html">Digital Assets &amp; Tokenisation</a>
+      <a class="nav-item" href="/private/mobility.html">Autonomous Mobility</a>
       <div class="sidebar-section" style="margin-top:.5rem">Fund Watch</div>
       <a class="nav-item" href="/private/ark.html">ARK Invest</a>
       <a class="nav-item" href="/private/bailliegifford.html">Baillie Gifford</a>
@@ -154,7 +159,7 @@
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/private/sw.js')}</script>
 <script>
 const JKEY='fynaptix-journal-v1', CKEY='fynaptix-calibration-v1';
-const SECTORS=['AI & Compute','Robotics','Defense Tech','Nuclear & SMRs','Critical Minerals','Space Economy','Energy Storage','AI Biotech','Quantum','ETF / Broad','Crypto','Other'];
+const SECTORS=['AI & Compute','Robotics','Defense Tech','Nuclear & SMRs','Critical Minerals','Space Economy','Energy Storage','AI Biotech & Multiomics','Quantum','Power & Grid Infrastructure','Cybersecurity & AI Security','Data Centres & Networking','Digital Assets & Tokenisation','Autonomous Mobility','ETF / Broad','Crypto','Other'];
 const esc=s=>(s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jload=()=>{try{return JSON.parse(localStorage.getItem(JKEY)||'[]')}catch(e){return[]}};
 const cload=()=>{try{return JSON.parse(localStorage.getItem(CKEY)||'{}')}catch(e){return{}}};

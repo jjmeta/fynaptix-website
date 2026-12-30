@@ -7,14 +7,14 @@
     {
       "id": "daily_brief",
       "name": "Daily Brief",
-      "description": "Daily nine-sector market scan: summary, macro snapshot, sector catalysts, ticker movers, themes and upcoming catalysts. Index lists every published day.",
+      "description": "Daily sector market scan: summary, macro snapshot, sector catalysts, ticker movers, themes and upcoming catalysts. Index lists every published day.",
       "url": "https://fynaptix.com/private/data/daily-brief/index.json",
       "source_page": "https://fynaptix.com/private/daily-brief/"
     },
     {
       "id": "weekly_brief",
       "name": "Weekly Brief",
-      "description": "Cross-sector scoreboard, themes, news, risk gauge and week-ahead catalysts synthesizing all 9 sector dashboards.",
+      "description": "Cross-sector scoreboard, themes, news, risk gauge and week-ahead catalysts synthesizing the sector dashboards.",
       "url": "https://fynaptix.com/private/data/overview.json",
       "source_page": "https://fynaptix.com/private/overview.html"
     },
@@ -69,8 +69,8 @@
     },
     {
       "id": "biotech",
-      "name": "AI Biotech",
-      "description": "AI Biotech sector dashboard: market KPIs, sub-sector map, tiered public watchlist, private/VC watchlist, bear case, catalysts, and ETFs.",
+      "name": "AI Biotech & Multiomics",
+      "description": "AI Biotech & Multiomics sector dashboard: market KPIs, sub-sector map, tiered public watchlist, private/VC watchlist, bear case, catalysts, and ETFs.",
       "url": "https://fynaptix.com/private/data/biotech.json",
       "source_page": "https://fynaptix.com/private/biotech.html"
     },
@@ -80,6 +80,41 @@
       "description": "Quantum sector dashboard: market KPIs, sub-sector map, tiered public watchlist, private/VC watchlist, bear case, catalysts, and ETFs.",
       "url": "https://fynaptix.com/private/data/quantum.json",
       "source_page": "https://fynaptix.com/private/quantum.html"
+    },
+    {
+      "id": "power",
+      "name": "Power & Grid Infrastructure",
+      "description": "Power & Grid Infrastructure sector dashboard: market KPIs, sub-sector map, tiered public watchlist, private/VC watchlist, bear case, catalysts, and ETFs.",
+      "url": "https://fynaptix.com/private/data/power.json",
+      "source_page": "https://fynaptix.com/private/power.html"
+    },
+    {
+      "id": "cyber",
+      "name": "Cybersecurity & AI Security",
+      "description": "Cybersecurity & AI Security sector dashboard: market KPIs, sub-sector map, tiered public watchlist, private/VC watchlist, bear case, catalysts, and ETFs.",
+      "url": "https://fynaptix.com/private/data/cyber.json",
+      "source_page": "https://fynaptix.com/private/cyber.html"
+    },
+    {
+      "id": "datacenters",
+      "name": "Data Centres & Networking",
+      "description": "Data Centres & Networking sector dashboard: market KPIs, sub-sector map, tiered public watchlist, private/VC watchlist, bear case, catalysts, and ETFs.",
+      "url": "https://fynaptix.com/private/data/datacenters.json",
+      "source_page": "https://fynaptix.com/private/datacenters.html"
+    },
+    {
+      "id": "digital",
+      "name": "Digital Assets & Tokenisation",
+      "description": "Digital Assets & Tokenisation sector dashboard: market KPIs, sub-sector map, tiered public watchlist, private/VC watchlist, bear case, catalysts, and ETFs.",
+      "url": "https://fynaptix.com/private/data/digital.json",
+      "source_page": "https://fynaptix.com/private/digital.html"
+    },
+    {
+      "id": "mobility",
+      "name": "Autonomous Mobility",
+      "description": "Autonomous Mobility sector dashboard: market KPIs, sub-sector map, tiered public watchlist, private/VC watchlist, bear case, catalysts, and ETFs.",
+      "url": "https://fynaptix.com/private/data/mobility.json",
+      "source_page": "https://fynaptix.com/private/mobility.html"
     }
   ]
 }

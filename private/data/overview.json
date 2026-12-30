@@ -2,7 +2,7 @@
   "sector": "weekly_brief",
   "title": "Fynaptix · Weekly Brief",
   "heading": "Emerging Tech Weekly",
-  "subheading": "Nine sectors · one view · Refreshes Mondays ~12:30pm",
+  "subheading": "Fourteen sectors · one view · Refreshes Mondays ~12:30pm",
   "kicker": "★ Weekly brief",
   "week_of": "November 9, 2026",
   "disclaimer": "Not financial advice · do your own due diligence",
@@ -57,7 +57,7 @@
       "fundamentals_check": "Fluence replaced its CEO and CFO on Nov 2 and sits near its 52-week low; Stem pushed Q3 to Nov 16 amid an NYSE notice and a strategic-alternatives headline. Energy Vault reports Nov 10, Fluence ~Nov 23, and China's battery export tax rebate ends Jan 1."
     },
     {
-      "sector": "AI Biotech",
+      "sector": "AI Biotech & Multiomics",
       "sector_url": "/private/biotech.html",
       "momentum": "Crosscurrents",
       "story": "Two upgrades: Tempus AI moves from Watch to Speculative after revenue +23% to $411.5M, its first clearly positive adjusted EBITDA ($25.6M) and a raised $1.60B guide; Guardant moves from Avoid to Watch on revenue +36% and Shield at 83K tests, though its cash-burn guidance widened to $205–220M.",
@@ -69,6 +69,41 @@
       "momentum": "Extreme spec",
       "story": "No stance changes. The group snapped back on Nov 6 after Q3 prints: IonQ +23.4% to $32.62 on a record $173.8M quarter and a guide of $505–515M, Quantinuum +26% to $37.57 on revenue +233% and a raised guide, Rigetti +19.3%. IBM brought a 120-qubit System Two online on Nov 7.",
       "fundamentals_check": "About half of IonQ's revenue is SkyWater foundry business, its GAAP operating loss was $433M and the headline profit was a non-cash warrant gain. Rigetti and D-Wave trade near 290–350x trailing sales and report Nov 10 after the close."
+    },
+    {
+      "sector": "Power & Grid Infrastructure",
+      "sector_url": "/private/power.html",
+      "momentum": "Bifurcated",
+      "story": "New sleeve as of Dec 30, 2026. Equipment backlogs are still records — GE Vernova $197B, Quanta $63.7B, Vertiv Q3 sales +61% — but December brought a peak-orders warning and a Vertiv selloff after Nvidia flagged neocloud financing delays.",
+      "fundamentals_check": "PJM’s December auction cleared at the cap and still missed reliability by 16,313 MW. Next equipment prints test whether orders have peaked."
+    },
+    {
+      "sector": "Cybersecurity & AI Security",
+      "sector_url": "/private/cyber.html",
+      "momentum": "Constructive",
+      "story": "New sleeve as of Dec 30, 2026. HACK is up 94.6% in 2026 after the NSA’s Dec 2 post-quantum warning. CrowdStrike agreed to buy Zscaler for ~$43.9B; Palo Alto raised its FY27 revenue guide to ~$14.5B.",
+      "fundamentals_check": "Operating prints are strong. Open questions are the Zscaler close and whether a record ETF year leaves room if AI-security budgets pause."
+    },
+    {
+      "sector": "Data Centres & Networking",
+      "sector_url": "/private/datacenters.html",
+      "momentum": "Mixed",
+      "story": "New sleeve as of Dec 30, 2026. Credo revenue +101.5%, Coherent datacentre +79.1%, Arista +58.5%, while SRVR is only +3.3% YTD. IREN pushed its >$4B ARR target into early 2027 after a Microsoft network redesign.",
+      "fundamentals_check": "Contracted megawatts are not recognised revenue. Watch IREN commissioning and Equinix Fabric One."
+    },
+    {
+      "sector": "Digital Assets & Tokenisation",
+      "sector_url": "/private/digital.html",
+      "momentum": "Crosscurrents",
+      "story": "New sleeve as of Dec 30, 2026. Coinbase tokenised stocks passed $11B of volume, while Q3 crypto trading revenue fell 44% at Coinbase and 55% at Robinhood. Bitcoin is near $45–48K, below Strategy’s $75,340 average cost.",
+      "fundamentals_check": "USDC was $73.9B at Sep 30. Q4 prints for COIN, HOOD and CRCL are the next read."
+    },
+    {
+      "sector": "Autonomous Mobility",
+      "sector_url": "/private/mobility.html",
+      "momentum": "Bifurcated",
+      "story": "New sleeve as of Dec 30, 2026. Waymo is above 7,000 vehicles and 925,000 weekly rides. Kodiak started daily driverless IKEA freight on Dec 14. Joby and Archer certificates still do not allow paid US passenger flights.",
+      "fundamentals_check": "Pony.ai’s 3,500-vehicle year-end target is due Dec 31. eVTOL passenger service is a 2027 FAA story."
     }
   ],
   "cross_cutting_themes": [
@@ -182,12 +217,32 @@
       "valuation_heat": 5.0
     },
     {
-      "sector": "AI Biotech",
+      "sector": "AI Biotech & Multiomics",
       "valuation_heat": 5.5
     },
     {
       "sector": "Quantum",
       "valuation_heat": 8.0
+    },
+    {
+      "sector": "Power & Grid Infrastructure",
+      "valuation_heat": 7.0
+    },
+    {
+      "sector": "Cybersecurity & AI Security",
+      "valuation_heat": 8.5
+    },
+    {
+      "sector": "Data Centres & Networking",
+      "valuation_heat": 6.5
+    },
+    {
+      "sector": "Digital Assets & Tokenisation",
+      "valuation_heat": 6.0
+    },
+    {
+      "sector": "Autonomous Mobility",
+      "valuation_heat": 7.5
     }
   ],
   "stance_changes": [
@@ -218,7 +273,7 @@
     {
       "ticker": "TEM",
       "name": "Tempus AI",
-      "sector": "AI Biotech",
+      "sector": "AI Biotech & Multiomics",
       "from": "Watch",
       "to": "Speculative",
       "why": "Q3 revenue $411.5M (+23%), first clearly positive adjusted EBITDA ($25.6M) and a raised $1.60B guide justify upgrading from Watch, but growth is slowing from +50% and it still trades on a ~$13B cap with a GAAP loss."
@@ -226,7 +281,7 @@
     {
       "ticker": "GH",
       "name": "Guardant Health",
-      "sector": "AI Biotech",
+      "sector": "AI Biotech & Multiomics",
       "from": "Avoid",
       "to": "Watch",
       "why": "Q3 revenue +36% to ~$361M, Shield at 83K tests and a third raise show a real business, but cash-burn guidance widened to $205-220M and the TwinStrand appeal is open; moved up from Avoid."
