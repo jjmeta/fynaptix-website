@@ -38,10 +38,16 @@
   }
 
   function isVisible(el) {
-    if (!el) return false;
-    if (el.closest('[hidden]')) return false;
-    var style = window.getComputedStyle(el);
-    return style.display !== 'none' && style.visibility !== 'hidden';
+    if (!el || el.nodeType !== 1) return false;
+    var node = el;
+    while (node && node.nodeType === 1) {
+      if (node.hasAttribute('hidden')) return false;
+      var style = window.getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') return false;
+      node = node.parentElement;
+    }
+    var rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
   }
 
   function place(parent, before) {
@@ -116,11 +122,28 @@
   }
 
   function mountToggle() {
+    var lpHeader = document.querySelector('.lp-header');
+    if (lpHeader && !lpHeader.querySelector(':scope > .fx-theme-toggle')) {
+      var headerBtn = makeButton();
+      var burger = lpHeader.querySelector('.lp-burger');
+      if (burger) lpHeader.insertBefore(headerBtn, burger);
+      else lpHeader.appendChild(headerBtn);
+    }
+
     var lpNav = document.querySelector('.lp-nav');
     if (lpNav) place(lpNav, lpNav.querySelector('.lp-nav-subscribe'));
 
     var mobile = document.querySelector('.lp-mobile-nav');
     if (mobile) place(mobile);
+
+    document.querySelectorAll('.hub-sidebar-inner').forEach(function (side) {
+      if (side.querySelector(':scope > .fx-hub-theme-toggle')) return;
+      var btn = makeButton();
+      btn.classList.add('fx-hub-theme-toggle');
+      var anchor = side.querySelector('.fx-home-link') || side.querySelector('.hub-brand');
+      if (anchor) side.insertBefore(btn, anchor.nextSibling);
+      else side.insertBefore(btn, side.firstChild);
+    });
 
     document.querySelectorAll('.hub-sidebar-footer, .sidebar-footer, .sb-footer, .tn-sb-footer').forEach(function (el) {
       place(el);
@@ -168,7 +191,7 @@
   else mount();
 
   var scheduled = false;
-  var obs = new MutationObserver(function () {
+  function scheduleMount() {
     if (scheduled) return;
     scheduled = true;
     setTimeout(function () {
@@ -177,6 +200,13 @@
       mountToggle();
       apply(current());
     }, 50);
+  }
+  var obs = new MutationObserver(scheduleMount);
+  obs.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class', 'style', 'hidden']
   });
-  obs.observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('resize', scheduleMount);
 })();

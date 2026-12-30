@@ -26,6 +26,7 @@ body.landing{
   border:1px solid var(--fx-text);padding:8px 14px;color:var(--fx-text)!important;
 }
 .lp-nav-subscribe:hover{border-color:var(--fx-accent);color:var(--fx-accent)!important}
+.lp-header > .fx-theme-toggle{display:none}
 .lp-burger{display:none;flex-direction:column;justify-content:space-between;width:22px;height:16px;background:none;border:none;cursor:pointer;padding:0}
 .lp-burger span{display:block;width:100%;height:1.5px;background:var(--fx-text)}
 .lp-mobile-nav{display:none}
@@ -115,7 +116,8 @@ html[data-theme="light"] .landing .lp-hero-art img.lp-hero-art-light{display:blo
 @media(max-width:900px){
   .lp-header{padding:18px 20px}
   .lp-nav{display:none}
-  .lp-burger{display:flex}
+  .lp-header > .fx-theme-toggle{display:inline-flex;margin-left:auto}
+  .lp-burger{display:flex;margin-left:12px}
   .lp-mobile-nav.open{display:flex}
   .lp-mobile-nav{
     flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:min(280px,80vw);
