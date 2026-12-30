@@ -20,8 +20,8 @@ var NAV_SECTORS=[
 ];
 var OTHER_NAV=[
   {group:'Markets',items:[{l:'Live Watchlist',h:'/private/watchlist.html'},{l:'Catalyst Calendar',h:'/private/markets.html'},{l:'IPO Pipeline',h:'/private/markets.html#ipo'},{l:'ETF Compare',h:'/private/etfs.html'},{l:'Macro',h:'/private/macro.html'}]},
-  {group:'Crypto',items:[{l:'Crypto Scanner',h:'/crypto-scanner/'},{l:'Bithumb Wake-Up',h:'/crypto-scanner/bithumb/'},{l:'Trading Bots',h:'/aibot/'}]},
-  {group:'Track record',items:[{l:'Research Archive',h:'/private/archive.html'},{l:'Calibration',h:'/private/calibration.html'}]},
+  {group:'Crypto',items:[{l:'Crypto Scanner',h:'/crypto-scanner/'},{l:'Trading Bots',h:'/aibot/'}]},
+  {group:'Track record',items:[{l:'Calibration',h:'/private/calibration.html'}]},
   {group:'Strategy',items:[{l:'Portfolio Strategy',h:'/private/strategy.html'},{l:'Decision Journal',h:'/private/journal.html'},{l:'Paper Portfolio',h:'/private/paper.html'}]},
   {group:'Fund watch',items:[{l:'ARK Invest',h:'/private/ark.html'},{l:'Baillie Gifford',h:'/private/bailliegifford.html'},{l:'Investor Voices',h:'/private/investors.html'}]}
 ];
@@ -72,15 +72,16 @@ function sidebar(activeId){
       }).join('');
   }).join('');
   return '<aside class="hub-sidebar"><div class="hub-sidebar-inner">'
-    +'<a href="/" class="hub-brand" style="display:block;color:inherit;text-decoration:none;"><div class="hub-brand-kicker"><span class="hub-brand-kicker-dot"></span>Fynaptix · Private</div>'
-    +'<div class="hub-brand-name">Research<br>Hub</div></a>'
+    +'<a href="/" class="hub-brand" aria-label="Fynaptix home" style="display:block;color:inherit;text-decoration:none;"><div class="hub-brand-name fx-wordmark">FYNAPTIX</div>'
+    +'<div class="hub-brand-kicker"><span class="hub-brand-kicker-dot"></span>Research Hub</div></a>'
+    +'<a href="/" class="fx-home-link" style="padding:0 20px 8px;">← Home</a>'
     +'<div class="hub-nav-groups">'
     +'<div class="hub-nav-group-label">Research</div>'
     +'<a class="hub-nav-item" href="/private/"><span class="hub-nav-num"></span><span>Home</span><span></span></a>'
     +'<a class="hub-nav-item" href="/private/daily-brief/"><span class="hub-nav-num">●</span><span>Daily Brief</span><span></span></a>'
     +'<a class="hub-nav-item" href="/private/overview.html"><span class="hub-nav-num">★</span><span>Weekly Brief</span><span></span></a>'
     +sItems+oGroups+'</div>'
-    +'<div class="hub-sidebar-footer"><a href="https://fynaptix.com/">← Public site</a></div>'
+    +'<div class="hub-sidebar-footer"><a href="/">← Home</a></div>'
     +'</div></aside>';
 }
 

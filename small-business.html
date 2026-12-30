@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Claude for Small Business — Fynaptix</title>
@@ -146,6 +148,7 @@ nav#main-nav{position:sticky;top:0;z-index:500;padding:0 48px;height:72px;displa
 .back-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--fd);font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:12px 0;transition:color .2s}
 .back-link:hover{color:var(--text)}
 </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 <div id="app">
@@ -323,5 +326,6 @@ function closeMobile() {
   document.body.style.overflow = '';
 }
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

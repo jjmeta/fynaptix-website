@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Bot Setup</title>
@@ -121,6 +123,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14
 .exchange-name{font-size:12px;font-weight:800;letter-spacing:.02em;}
 .exchange-type{font-size:10px;color:var(--n500);margin-top:2px;}
 </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 
@@ -129,9 +132,12 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14
 
   <div class="page-header">
     <div class="page-nav">
+      <a href="/" class="nav-back" aria-label="Fynaptix home">FYNAPTIX</a>
+      <span class="nav-sep">/</span>
       <a class="nav-back" href="/bots/">← Dashboard</a>
       <span class="nav-sep">/</span>
       <span class="nav-current">Setup</span>
+      <a href="/" class="fx-home-link">← Home</a>
     </div>
     <div class="page-kicker">Fynaptix · Bot Configuration</div>
     <div class="page-title">Your Bot Setup</div>
@@ -437,5 +443,6 @@ async function saveConfig() {
   btn.disabled = false; btn.textContent = 'Save Configuration →';
 }
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

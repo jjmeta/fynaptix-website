@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../favicon.png">
 
@@ -106,6 +108,7 @@
   .post-cta-inner{padding:32px 20px}
 }
 </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 
@@ -117,7 +120,6 @@
     <li><a href="/#how">How It Works</a></li>
     <li><a href="/#services">Services</a></li>
     <li><a href="/#usecases">Use Cases</a></li>
-    <li><a href="/blog">Blog</a></li>
     <li><a href="/assessment.html" style="color:#ff5f1f;font-weight:600">Free Assessment</a></li>
     <li><a class="nav-cta" href="/#contact">Get Started</a></li>
   </ul>
@@ -255,7 +257,6 @@
     <div class="fc"><h4>Company</h4><ul>
       <li><a href="/#why">About</a></li>
       <li><a href="/#how">How It Works</a></li>
-      <li><a href="/blog">Blog</a></li>
       <li><a href="/#contact">Contact</a></li>
     </ul></div>
     <div class="fc"><h4>Connect</h4><ul>
@@ -286,5 +287,6 @@
     reveals.forEach(el => io.observe(el))
   }
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

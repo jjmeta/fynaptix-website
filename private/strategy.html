@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../favicon.png">
 <meta charset="UTF-8"/>
@@ -15,12 +17,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <link rel="stylesheet" href="/private/research.css"/>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 <div class="layout">
 
   <aside class="sidebar">
     <a class="sidebar-logo" href="/"><div class="logo-mark">∞</div>Fynaptix Research</a>
+    <a class="fx-home-link" href="/" style="margin:8px 1.25rem 0;">← Home</a>
     <div style="flex:1;overflow-y:auto;padding:.5rem 0">
       <div class="sidebar-section">Research</div>
       <a class="nav-item" href="/private/">Home</a>
@@ -181,5 +185,6 @@
     }
   });
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

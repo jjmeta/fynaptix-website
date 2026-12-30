@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Fynaptix · AI Trading Bot</title>
@@ -215,6 +217,7 @@
   .page-footer{padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #ececef;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:#a1a1aa;flex-wrap:wrap}
   @media(max-width:768px){.page-footer{padding:16px}}
   </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 
@@ -246,7 +249,7 @@
 <div class="topbar">
   <div class="topbar-inner">
     <div class="topbar-left">
-      <a href="/private/" class="topbar-logo">
+      <a href="/" class="topbar-logo" aria-label="Fynaptix home">
         <svg viewBox="0 0 40 24" style="height:20px;width:auto;display:block;overflow:visible">
           <circle cx="13" cy="12" r="9.2" fill="none" stroke="#71717a" stroke-width="2.6"/>
           <circle cx="27" cy="12" r="9.2" fill="none" stroke="#a1a1aa" stroke-width="2.6"/>
@@ -979,5 +982,6 @@ fetch('/api/cg?path=%2Fsimple%2Fprice&ids=bitcoin,ethereum,solana,chainlink,inje
   requestAnimationFrame(step);
 })();
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

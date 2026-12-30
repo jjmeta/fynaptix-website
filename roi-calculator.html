@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
 <meta charset="UTF-8"/>
@@ -1485,6 +1487,7 @@ function downloadReport() {
   .footer{margin-top:40px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12px;color:#9ca3af;text-align:center}
   @media print{body{padding:16px}}
 </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head><body>
 <div class="header">
   <div>
@@ -1563,5 +1566,6 @@ function init() {
 
 init();
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

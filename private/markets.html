@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("fyn-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Fynaptix · Markets</title>
@@ -77,6 +79,7 @@
       .mk-watch-sector,.mk-watch-note{display:none;}
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
 </head>
 <body>
 <div id="hub" class="hub-layout">
@@ -84,10 +87,11 @@
   <!-- Sidebar -->
   <aside class="hub-sidebar">
     <div class="hub-sidebar-inner">
-      <a href="/" class="hub-brand">
-        <div class="hub-brand-kicker"><span class="hub-brand-kicker-dot"></span>Fynaptix · Private</div>
-        <div class="hub-brand-name">Markets</div>
+      <a href="/" class="hub-brand" aria-label="Fynaptix home">
+        <div class="hub-brand-name fx-wordmark">FYNAPTIX</div>
+        <div class="hub-brand-kicker"><span class="hub-brand-kicker-dot"></span>Markets</div>
       </a>
+      <a href="/" class="fx-home-link" style="padding:0 20px 8px;">← Home</a>
       <nav class="hub-nav-groups">
         <div class="hub-nav-group-label">Markets</div>
         <button class="mk-tab active" id="tab-cal" onclick="switchTab('cal')">
@@ -604,5 +608,6 @@ if(hash==='ipo') switchTab('ipo');
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/private/sw.js');}
 </script>
+<script src="/assets/js/theme.js" defer></script>
 </body>
 </html>
