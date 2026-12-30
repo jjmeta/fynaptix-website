@@ -48,7 +48,7 @@ a.hub-brand:hover{background:var(--n200);}
 .hub-strip-val{font-size:14px;font-weight:800;}
 .hub-strip-chg{font-size:11px;font-weight:600;}
 .flash-up{color:var(--color-text)!important;}
-.flash-dn{color:var(--color-accent)!important;}
+.flash-dn{color:var(--fx-loss, #B7B3AB)!important;}
 
 /* ── Content wrap ── */
 .hub-content{padding:0 32px 64px;flex:1;background:var(--n100);}

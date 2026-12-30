@@ -18,7 +18,7 @@
 .hh-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--fx-border);font-size:16px}
 .hh-row:first-of-type{border-top:none;padding-top:0}
 .hh-row .up{color:var(--fx-gain)}
-.hh-row .dn{color:var(--fx-loss-muted)}
+.hh-row .dn{color:var(--fx-loss)}
 .hh-muted{color:var(--fx-text-2);font-size:15px;line-height:1.55}
 .hh-links{display:flex;flex-wrap:wrap;gap:10px}
 .hh-links a{

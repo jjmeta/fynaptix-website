@@ -11,7 +11,7 @@
 .db-macro-detail{font-size:12px;font-weight:600;line-height:1.35;}
 
 .db-up{color:var(--fx-gain, #FF5A1F);}
-.db-dn{color:var(--fx-loss-muted, #D08078);}
+.db-dn{color:var(--fx-loss, #B7B3AB);}
 .db-flat{color:var(--n700);}
 
 .db-bars{display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--color-text);padding-top:16px;}
@@ -26,7 +26,7 @@
 .db-bar-meta{font-size:12px;text-align:right;color:var(--n800);}
 .db-bar-meta strong{font-size:13px;margin-right:6px;}
 .db-bar-meta strong.db-up{color:var(--fx-gain, #FF5A1F);}
-.db-bar-meta strong.db-dn{color:var(--fx-loss-muted, #D08078);}
+.db-bar-meta strong.db-dn{color:var(--fx-loss, #B7B3AB);}
 .db-bar-meta strong.db-flat{color:var(--n700);}
 
 .db-read-section{display:block;}
