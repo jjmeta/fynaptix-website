@@ -10,8 +10,13 @@ var NAV_SECTORS=[
   {id:'minerals',n:'05',name:'Critical Minerals',href:'/private/minerals.html'},
   {id:'space',   n:'06',name:'Space Economy',href:'/private/space.html'},
   {id:'storage', n:'07',name:'Energy Storage',href:'/private/storage.html'},
-  {id:'biotech', n:'08',name:'AI Biotech',   href:'/private/biotech.html'},
-  {id:'quantum', n:'09',name:'Quantum',      href:'/private/quantum.html'}
+  {id:'biotech', n:'08',name:'AI Biotech & Multiomics', href:'/private/biotech.html'},
+  {id:'quantum', n:'09',name:'Quantum',      href:'/private/quantum.html'},
+  {id:'power',   n:'10',name:'Power & Grid Infrastructure', href:'/private/power.html'},
+  {id:'cyber',   n:'11',name:'Cybersecurity & AI Security', href:'/private/cyber.html'},
+  {id:'datacenters',n:'12',name:'Data Centres & Networking', href:'/private/datacenters.html'},
+  {id:'digital', n:'13',name:'Digital Assets & Tokenisation', href:'/private/digital.html'},
+  {id:'mobility',n:'14',name:'Autonomous Mobility', href:'/private/mobility.html'}
 ];
 var OTHER_NAV=[
   {group:'Markets',items:[{l:'Live Watchlist',h:'/private/watchlist.html'},{l:'Catalyst Calendar',h:'/private/markets.html'},{l:'IPO Pipeline',h:'/private/markets.html#ipo'},{l:'ETF Compare',h:'/private/etfs.html'},{l:'Macro',h:'/private/macro.html'}]},
@@ -176,7 +181,7 @@ function renderTable(brief){
   $('db-count').textContent='Showing '+shown.length+' of '+tickers.length+' tracked tickers';
   var filter=$('db-sector-filter');
   if(!filter.options.length){
-    filter.innerHTML='<option value="All">All 9 sectors</option>'
+    filter.innerHTML='<option value="All">All '+(brief.sectors||[]).length+' sectors</option>'
       +(brief.sectors||[]).map(function(s){return '<option value="'+x(s.name)+'">'+x(s.name)+'</option>';}).join('');
   }
   filter.value=state.sector;

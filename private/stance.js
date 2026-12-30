@@ -22,7 +22,10 @@
   var SECTORS = [
     ['ai', 'AI &amp; Compute'], ['robotics', 'Robotics'], ['defense', 'Defense Tech'],
     ['nuclear', 'Nuclear &amp; SMRs'], ['minerals', 'Critical Minerals'], ['space', 'Space Economy'],
-    ['storage', 'Energy Storage'], ['biotech', 'AI Biotech'], ['quantum', 'Quantum']
+    ['storage', 'Energy Storage'], ['biotech', 'AI Biotech &amp; Multiomics'], ['quantum', 'Quantum'],
+    ['power', 'Power &amp; Grid Infrastructure'], ['cyber', 'Cybersecurity &amp; AI Security'],
+    ['datacenters', 'Data Centres &amp; Networking'], ['digital', 'Digital Assets &amp; Tokenisation'],
+    ['mobility', 'Autonomous Mobility']
   ];
 
   function esc(s) {

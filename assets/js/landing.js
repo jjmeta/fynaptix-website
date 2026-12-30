@@ -18,7 +18,7 @@
   const wraps = Array.from(document.querySelectorAll('.lp-stat-wrap'));
   if (!wraps.length) return;
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const IDS = ['ai', 'robotics', 'defense', 'nuclear', 'minerals', 'space', 'storage', 'biotech', 'quantum'];
+  const IDS = ['ai', 'robotics', 'defense', 'nuclear', 'minerals', 'space', 'storage', 'biotech', 'quantum', 'power', 'cyber', 'datacenters', 'digital', 'mobility'];
   const cache = {};
   const getJSON = url => cache[url] || (cache[url] = fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
   const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -30,7 +30,7 @@
       document.querySelectorAll('[data-mom]').forEach(el => { if (m[el.dataset.mom]) el.textContent = m[el.dataset.mom]; });
     }),
     tickers: () => Promise.all(IDS.map(id => getJSON('/private/data/' + id + '.json').then(d => ({ id, pos: (d.stance && d.stance.positions) || [] })))).then(list => {
-      const NAMES = { ai: 'AI & Compute', robotics: 'Robotics', defense: 'Defense Tech', nuclear: 'Nuclear & SMRs', minerals: 'Critical Minerals', space: 'Space Economy', storage: 'Energy Storage', biotech: 'AI Biotech', quantum: 'Quantum' };
+      const NAMES = { ai: 'AI & Compute', robotics: 'Robotics', defense: 'Defense Tech', nuclear: 'Nuclear & SMRs', minerals: 'Critical Minerals', space: 'Space Economy', storage: 'Energy Storage', biotech: 'AI Biotech & Multiomics', quantum: 'Quantum', power: 'Power & Grid Infrastructure', cyber: 'Cybersecurity & AI Security', datacenters: 'Data Centres & Networking', digital: 'Digital Assets & Tokenisation', mobility: 'Autonomous Mobility' };
       const ORDER = { core: 0, spec: 1, watch: 2, avoid: 3 }, LABEL = { core: 'Core', spec: 'Speculative', watch: 'Watch', avoid: 'Avoid' };
       const uniq = new Set(), by = { core: 0, spec: 0, watch: 0, avoid: 0 }; let total = 0;
       const body = document.getElementById('lp-dd-tk-body');

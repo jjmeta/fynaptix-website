@@ -11,6 +11,10 @@ The private Research Hub publishes Jeremy's weekday/Saturday market scan at [`/p
 
 Schema, field notes, and a tiny example live in [`private/data/daily-brief/README.md`](private/data/daily-brief/README.md). Seeded day: `2026-12-29` (US session Mon 28 Dec 2026). Archive URLs use `/private/daily-brief/?date=YYYY-MM-DD`.
 
+## Weekly sector refresh
+
+The Research Hub sector dashboards refresh on Mondays. Which files change, and which fields move week to week, is documented in [`private/SECTOR-UPDATES.md`](private/SECTOR-UPDATES.md). That note is for a future automation; it is not itself a scheduled job.
+
 # Fynaptix Claude Enterprise Edition
 
 Updated enterprise positioning focused on:

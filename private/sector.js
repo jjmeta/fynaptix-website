@@ -10,8 +10,13 @@ var NAV_SECTORS=[
   {id:'minerals',n:'05',name:'Critical Minerals',href:'/private/minerals.html'},
   {id:'space',   n:'06',name:'Space Economy',href:'/private/space.html'},
   {id:'storage', n:'07',name:'Energy Storage',href:'/private/storage.html'},
-  {id:'biotech', n:'08',name:'AI Biotech',   href:'/private/biotech.html'},
-  {id:'quantum', n:'09',name:'Quantum',      href:'/private/quantum.html'}
+  {id:'biotech', n:'08',name:'AI Biotech & Multiomics', href:'/private/biotech.html'},
+  {id:'quantum', n:'09',name:'Quantum',      href:'/private/quantum.html'},
+  {id:'power',   n:'10',name:'Power & Grid Infrastructure', href:'/private/power.html'},
+  {id:'cyber',   n:'11',name:'Cybersecurity & AI Security', href:'/private/cyber.html'},
+  {id:'datacenters',n:'12',name:'Data Centres & Networking', href:'/private/datacenters.html'},
+  {id:'digital', n:'13',name:'Digital Assets & Tokenisation', href:'/private/digital.html'},
+  {id:'mobility',n:'14',name:'Autonomous Mobility', href:'/private/mobility.html'}
 ];
 var OTHER_NAV=[
   {group:'Markets',items:[{l:'Live Watchlist',h:'/private/watchlist.html'},{l:'Catalyst Calendar',h:'/private/markets.html'},{l:'IPO Pipeline',h:'/private/markets.html#ipo'},{l:'ETF Compare',h:'/private/etfs.html'},{l:'Macro',h:'/private/macro.html'}]},
@@ -42,7 +47,7 @@ function fmtAsOf(D,fallback){
   var d=new Date(D.asOf+'T12:00:00Z');if(isNaN(d))return fallback;
   var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()];
   var w=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()];
-  return {short:m+' '+d.getUTCDate()+' · '+w,long:m+' '+d.getUTCDate()+', '+d.getUTCFullYear()};
+  return {short:m+' '+d.getUTCDate()+' · '+w,long:m+' '+d.getUTCDate()+', '+d.getUTCFullYear(),month:m+' '+d.getUTCFullYear()};
 }
 function stanceStyle(s){
   if(s==='Core')return 'background:var(--color-text);color:var(--color-bg);box-shadow:inset 0 0 0 1px var(--color-text);';
@@ -224,7 +229,7 @@ function buildMain(D){
     +strip()
     +'<div class="hub-content">'
     +'<div class="hub-page-header">'
-    +'<div><div class="hub-kicker">'+x(D.n)+' · '+x(D.kicker)+' · Sep 2026</div>'
+    +'<div><div class="hub-kicker">'+x(D.n)+' · '+x(D.kicker)+' · '+(D.asOf?fmtAsOf(D).month:'Sep 2026')+'</div>'
     +'<h1 class="hub-h1">'+x(D.title)+'</h1>'
     +'<p style="margin:14px 0 0;font-size:16px;max-width:560px;color:var(--n800);text-wrap:pretty;">'+x(D.sub)+'</p></div>'
     +'<div class="hub-readout">'
