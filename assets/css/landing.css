@@ -64,7 +64,10 @@ body.landing{
 }
 .landing .lp-hero-art img.lp-hero-art-light{display:none}
 html[data-theme="light"] .landing .lp-hero-art img.lp-hero-art-dark{display:none}
-html[data-theme="light"] .landing .lp-hero-art img.lp-hero-art-light{display:block}
+html[data-theme="light"] .landing .lp-hero-art img.lp-hero-art-light{
+  display:block;
+  background:var(--fx-bg,#F6F4F0);
+}
 
 .lp-brief-row{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
