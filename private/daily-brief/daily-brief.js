@@ -143,11 +143,12 @@ function renderSectors(brief){
     var pills=(s.tickers||[]).map(function(t){
       return '<span class="db-pill '+chgClass(t.changePct)+'">'+x(t.ticker)+' '+formatPct(t.changePct)+'</span>';
     }).join('');
-    return '<article class="db-sector-card">'
-      +'<div class="db-sector-head"><h3 class="db-sector-name">'+x(s.name)+'</h3>'
-      +'<span class="db-sector-avg '+chgClass(row.avg)+'">'+formatPct(row.avg)+'</span></div>'
-      +(s.tag?'<span class="tag tag-accent">'+x(s.tag)+'</span>':'')
-      +'<p class="db-sector-catalyst">'+x(s.catalyst)+'</p>'
+    return '<article class="db-read-row">'
+      +'<div class="db-read-head"><h3 class="db-read-title">'+x(s.name)+'</h3>'
+      +'<span class="db-read-avg '+chgClass(row.avg)+'">'+formatPct(row.avg)+'</span>'
+      +(s.tag?'<span class="db-read-tag">'+x(s.tag)+'</span>':'')
+      +'</div>'
+      +'<p class="db-read-body">'+x(s.catalyst)+'</p>'
       +'<div class="db-pills">'+pills+'</div>'
       +'</article>';
   }).join('');
@@ -194,17 +195,14 @@ function renderTable(brief){
 function renderThemes(brief){
   $('db-themes').innerHTML=(brief.themes||[]).map(function(th,i){
     var n=String(i+1).padStart(2,'0');
-    return '<div class="hub-theme-cell">'
-      +'<div style="display:flex;gap:10px;align-items:baseline;justify-content:space-between;">'
-      +'<div style="display:flex;gap:10px;align-items:baseline;">'
-      +'<span class="hub-theme-num">'+n+'</span>'
-      +'<span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--n700);">'+x(th.lead)+'</span>'
+    return '<article class="db-read-row">'
+      +'<div class="db-read-head">'
+      +'<span class="db-read-kicker">'+x(n)+' · '+x(th.lead||'')+'</span>'
+      +(th.status?'<span class="db-read-tag '+x(th.tone||'')+'">'+x(th.status)+'</span>':'')
       +'</div>'
-      +(th.status?'<span class="db-theme-status '+x(th.tone||'')+'">'+x(th.status)+'</span>':'')
-      +'</div>'
-      +'<b style="font-size:18px;line-height:1.2;letter-spacing:-.01em;text-wrap:pretty;">'+x(th.title)+'</b>'
-      +'<p style="margin:0;font-size:13px;line-height:1.5;color:var(--n800);text-wrap:pretty;">'+x(th.detail)+'</p>'
-      +'</div>';
+      +'<h3 class="db-read-title">'+x(th.title)+'</h3>'
+      +'<p class="db-read-body">'+x(th.detail)+'</p>'
+      +'</article>';
   }).join('');
 }
 
@@ -218,11 +216,11 @@ function renderUpcoming(brief){
     note.innerHTML='';
   }
   $('db-upcoming').innerHTML=(brief.upcoming||[]).map(function(item){
-    return '<div class="hub-ahead-cell">'
-      +'<span class="hub-ahead-date">'+x(item.when)+'</span>'
-      +'<b style="font-size:14px;line-height:1.25;text-wrap:pretty;">'+x(item.title)+'</b>'
-      +'<span style="font-size:12px;line-height:1.45;color:var(--n800);text-wrap:pretty;">'+x(item.detail)+'</span>'
-      +'</div>';
+    return '<article class="db-read-row">'
+      +'<p class="db-read-kicker">'+x(item.when)+'</p>'
+      +'<h3 class="db-read-title">'+x(item.title)+'</h3>'
+      +'<p class="db-read-body">'+x(item.detail)+'</p>'
+      +'</article>';
   }).join('');
 }
 
