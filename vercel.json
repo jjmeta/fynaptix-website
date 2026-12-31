@@ -1,4 +1,9 @@
 {
   "buildCommand": "npm install && node blog/build.js",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "git": {
+    "deploymentEnabled": {
+      "bot-data": false
+    }
+  }
 }
