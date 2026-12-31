@@ -1,0 +1,45 @@
+{
+  "note": "Old Claude Scout / CoinGecko bots. Configs and original dashboard code are retained. Set visible to true to show a bot again; the live /bots/ page never loads hidden bots and never calls CoinGecko.",
+  "bots": [
+    {
+      "id": "gecko-perps",
+      "name": "Gecko Perps",
+      "market": "Gate.io Perps",
+      "visible": false,
+      "archived": true,
+      "reason": "Turned off because CoinGecko API costs were too high.",
+      "supabase_table": "gecko_trades",
+      "archive_page": "/bots/archive/gecko-scout-dashboard.html"
+    },
+    {
+      "id": "gecko-spot",
+      "name": "Gecko Spot",
+      "market": "Gate.io Spot",
+      "visible": false,
+      "archived": true,
+      "reason": "Turned off because CoinGecko API costs were too high.",
+      "supabase_table": "gecko_spot_trades",
+      "archive_page": "/bots/archive/gecko-scout-dashboard.html"
+    },
+    {
+      "id": "gecko-spot-fast",
+      "name": "Gecko Spot Fast",
+      "market": "Gate.io Spot",
+      "visible": false,
+      "archived": true,
+      "reason": "Turned off because CoinGecko API costs were too high.",
+      "supabase_table": "gecko_spot_fast_trades",
+      "archive_page": "/bots/archive/gecko-scout-dashboard.html"
+    },
+    {
+      "id": "finora",
+      "name": "FinoraBot",
+      "market": "Telegram Signals",
+      "visible": false,
+      "archived": true,
+      "reason": "Turned off with the Claude Scout stack because CoinGecko API costs were too high.",
+      "supabase_table": "finora_trades",
+      "archive_page": "/bots/archive/gecko-scout-dashboard.html"
+    }
+  ]
+}

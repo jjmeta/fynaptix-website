@@ -1,5 +1,9 @@
 # Fynaptix
 
+## Paper-trading bots
+
+The private dashboard at [`/bots/`](https://fynaptix.com/bots/) tracks paper books from a JSON snapshot on the `bot-data` branch. Schema, fallback sample, and the hidden legacy CoinGecko bots are documented in [`bots/README.md`](bots/README.md).
+
 ## Daily Brief (Research Hub)
 
 The private Research Hub publishes Jeremy's weekday/Saturday market scan at [`/private/daily-brief/`](https://fynaptix.com/private/daily-brief/). The page is static and data-driven: a new day is published by writing JSON only.
