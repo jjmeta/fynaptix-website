@@ -385,7 +385,7 @@
     const ys = [];
     curve.forEach(function (p) {
       ys.push(p.equity);
-      if (p.control != null) ys.push(p.control);
+      if (!mini && p.control != null) ys.push(p.control);
     });
     let min = Math.min.apply(null, ys);
     let max = Math.max.apply(null, ys);
@@ -1054,6 +1054,7 @@
   document.addEventListener("click", function (event) {
     const link = event.target.closest && event.target.closest("a.board-row, a.back-btn");
     if (!link) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const href = link.getAttribute("href") || "";
     if (href.indexOf("/bots/") !== 0) return;
     event.preventDefault();
