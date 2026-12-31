@@ -4,7 +4,7 @@
 :root{
   --font:var(--fx-font,"Archivo",system-ui,sans-serif);
   --mono:var(--fx-mono,"IBM Plex Mono",ui-monospace,monospace);
-  --gain:#3DDC97;
+  --gain:var(--fx-gain-green,#3DDC97);
   --loss:#E07A6A;
   --pad:16px;
 }
@@ -17,7 +17,7 @@ body.bots-page a{color:inherit;text-decoration:none}
 body.bots-page button,body.bots-page input{font-family:inherit}
 
 .paper-banner{
-  position:sticky;top:0;z-index:10000;
+  position:sticky;top:0;z-index:30;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   padding:10px 16px;text-align:center;
   background:#3A2218;color:#F2F0EB;border-bottom:1px solid #FF5A1F;
@@ -29,6 +29,9 @@ html[data-theme="light"] .paper-banner span{color:#9A3412}
 
 .bots-page .lp-header{border-bottom:1px solid var(--fx-border);padding:16px var(--pad)}
 .bots-page .lp-nav a[aria-current="page"]{color:var(--fx-accent)}
+.bots-page .lp-mobile-nav{z-index:60}
+.bots-page .lp-scrim{z-index:55}
+html[data-theme="light"] .bots-page{--loss:#9B3A32}
 
 #auth-wall{
   min-height:calc(100vh - 140px);background:var(--fx-bg);

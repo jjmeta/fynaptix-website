@@ -420,10 +420,17 @@
       });
       if (current.length) segments.push(current);
       return segments
-        .filter(function (seg) {
-          return seg.length >= 2;
-        })
         .map(function (seg) {
+          if (seg.length === 1) {
+            const xy = seg[0].split(",");
+            return (
+              '<circle cx="' +
+              xy[0] +
+              '" cy="' +
+              xy[1] +
+              '" r="3.2" fill="var(--fx-muted)"/>'
+            );
+          }
           return (
             '<polyline fill="none" stroke="var(--fx-muted)" stroke-width="1.6" points="' +
             seg.join(" ") +
@@ -668,14 +675,22 @@
           "</div>"
         : "") +
       '<div class="tabs" role="tablist">' +
-      '<button class="tab" type="button" role="tab" aria-selected="true" data-pane="pos">Positions</button>' +
-      '<button class="tab" type="button" role="tab" aria-selected="false" data-pane="trd">Recent trades</button>' +
+      '<button class="tab" type="button" role="tab" aria-selected="' +
+      (detailTab === "trd" ? "false" : "true") +
+      '" data-pane="pos">Positions</button>' +
+      '<button class="tab" type="button" role="tab" aria-selected="' +
+      (detailTab === "trd" ? "true" : "false") +
+      '" data-pane="trd">Recent trades</button>' +
       "</div>" +
       '<div class="tables-split">' +
-      '<div class="pane on" data-pane="pos"><div class="empty" style="padding-bottom:0">Open positions</div>' +
+      '<div class="pane' +
+      (detailTab === "trd" ? "" : " on") +
+      '" data-pane="pos"><div class="empty" style="padding-bottom:0">Open positions</div>' +
       positionsTable(book.open_positions) +
       "</div>" +
-      '<div class="pane" data-pane="trd"><div class="empty" style="padding-bottom:0">Recent trades</div>' +
+      '<div class="pane' +
+      (detailTab === "trd" ? " on" : "") +
+      '" data-pane="trd"><div class="empty" style="padding-bottom:0">Recent trades</div>' +
       tradesTable(book.recent_trades) +
       "</div></div>" +
       '<div class="book-foot">Last update ' +
@@ -765,11 +780,16 @@
     if (el) el.hidden = !on;
   }
 
+  let detailTab = "pos";
+  let detailTabBook = "";
+
   function bindTabs(root) {
     root.querySelectorAll(".book").forEach(function (card) {
       card.querySelectorAll(".tab").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const pane = btn.getAttribute("data-pane");
+          detailTab = pane;
+          detailTabBook = card.getAttribute("data-book") || "";
           card.querySelectorAll(".tab").forEach(function (t) {
             t.setAttribute("aria-selected", t === btn ? "true" : "false");
           });
@@ -852,6 +872,10 @@
     const overview = $("view-overview");
     const hero = $("hero");
     if (id) {
+      if (detailTabBook && detailTabBook !== id) {
+        detailTab = "pos";
+        detailTabBook = id;
+      }
       overview.hidden = true;
       hero.hidden = true;
       detail.hidden = false;
@@ -922,6 +946,11 @@
     if (stale) {
       notices.push(
         '<div class="notice stale">Snapshot is stale — last update is older than 45 minutes.</div>'
+      );
+    }
+    if (snapshot.paper_only === false) {
+      notices.push(
+        '<div class="notice stale">Snapshot is not marked paper-only. Treat figures with caution.</div>'
       );
     }
     $("notices").innerHTML = notices.join("");
