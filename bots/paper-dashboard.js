@@ -101,30 +101,37 @@
     if (!value) return null;
     if (value instanceof Date && !isNaN(value)) return value;
     const s = String(value).trim();
+    const hasZone = /Z$|[+-]\d{2}:?\d{2}$/i.test(s);
     const iso = Date.parse(s);
-    if (!isNaN(iso) && /\d{4}-\d{2}-\d{2}/.test(s)) return new Date(iso);
+    if (!isNaN(iso) && /\d{4}-\d{2}-\d{2}/.test(s) && hasZone) return new Date(iso);
 
     let m = s.match(
-      /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)\s*(AEST|AEDT|UTC|Z)?$/i
+      /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?)\s*(AEST|AEDT|UTC|Z)?$/i
     );
     if (m) {
       const tz = (m[3] || "UTC").toUpperCase();
       const offset = tz === "AEST" ? "+10:00" : tz === "AEDT" ? "+11:00" : "Z";
-      const stamp =
-        m[1] + "T" + (m[2].length === 5 ? m[2] + ":00" : m[2]) + offset;
-      const d = new Date(stamp);
+      const time = m[2].length === 5 ? m[2] + ":00" : m[2];
+      const d = new Date(m[1] + "T" + time + offset);
       return isNaN(d) ? null : d;
     }
 
     m = s.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{1,2}):(\d{2})$/);
     if (m && MONTHS[m[2]] != null) {
-      const year = new Date().getUTCFullYear();
-      const d = new Date(
+      const now = new Date();
+      let year = now.getUTCFullYear();
+      let d = new Date(
         Date.UTC(year, MONTHS[m[2]], Number(m[1]), Number(m[3]) - 10, Number(m[4]))
       );
+      if (d.getTime() - now.getTime() > 180 * 24 * 60 * 60 * 1000) {
+        year -= 1;
+        d = new Date(
+          Date.UTC(year, MONTHS[m[2]], Number(m[1]), Number(m[3]) - 10, Number(m[4]))
+        );
+      }
       return isNaN(d) ? null : d;
     }
-    return isNaN(iso) ? null : new Date(iso);
+    return null;
   }
 
   function fmtTime(value) {
@@ -381,11 +388,36 @@
     function line(key) {
       return curve
         .map(function (p, i) {
-          const v = key === "control" ? (p.control != null ? p.control : p.equity) : p.equity;
-          const pt = xy(i, v);
+          const pt = xy(i, p.equity);
           return pt[0].toFixed(1) + "," + pt[1].toFixed(1);
         })
         .join(" ");
+    }
+    function controlLines() {
+      const segments = [];
+      let current = [];
+      curve.forEach(function (p, i) {
+        if (p.control == null) {
+          if (current.length) segments.push(current);
+          current = [];
+          return;
+        }
+        const pt = xy(i, p.control);
+        current.push(pt[0].toFixed(1) + "," + pt[1].toFixed(1));
+      });
+      if (current.length) segments.push(current);
+      return segments
+        .filter(function (seg) {
+          return seg.length >= 2;
+        })
+        .map(function (seg) {
+          return (
+            '<polyline fill="none" stroke="var(--fx-muted)" stroke-width="1.6" points="' +
+            seg.join(" ") +
+            '"/>'
+          );
+        })
+        .join("");
     }
     const eqPts = curve.map(function (p, i) {
       return xy(i, p.equity);
@@ -424,11 +456,7 @@
       '" fill="' +
       fill +
       '"></path>' +
-      (hasControl
-        ? '<polyline fill="none" stroke="var(--fx-muted)" stroke-width="1.6" points="' +
-          line("control") +
-          '"/>'
-        : "") +
+      (hasControl ? controlLines() : "") +
       '<polyline fill="none" stroke="' +
       stroke +
       '" stroke-width="2.4" points="' +
@@ -652,7 +680,10 @@
       fees = 0,
       funding = 0;
     let eqN = 0,
-      startN = 0;
+      startN = 0,
+      pairedN = 0,
+      pairedEquity = 0,
+      pairedStart = 0;
     active.forEach(function (b) {
       if (b.equity != null) {
         equity += b.equity;
@@ -662,13 +693,18 @@
         start += b.start_equity;
         startN++;
       }
+      if (b.equity != null && b.start_equity != null) {
+        pairedEquity += b.equity;
+        pairedStart += b.start_equity;
+        pairedN++;
+      }
       open += b.open_positions.length;
       if (b.status === "running") running++;
       if (b.fees != null) fees += b.fees;
       if (b.funding != null) funding += b.funding;
     });
-    const pnl = eqN && startN ? equity - start : null;
-    const pnlPct = pnl != null && start ? (pnl / start) * 100 : null;
+    const pnl = pairedN ? pairedEquity - pairedStart : null;
+    const pnlPct = pnl != null && pairedStart ? (pnl / pairedStart) * 100 : null;
     return {
       equity: eqN ? equity : null,
       start: startN ? start : null,
