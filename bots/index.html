@@ -74,7 +74,7 @@
 </div>
 
 <main id="app-root" hidden>
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="hero-copy">
       <p class="kicker">Paper trading desk</p>
       <h1>Total paper equity</h1>
@@ -96,33 +96,39 @@
   <div class="wrap">
     <div id="notices"></div>
 
-    <section class="block">
-      <div class="block-head">
-        <h2>Active books</h2>
-        <p>Running paper strategies. Retired and experimental books sit below.</p>
+    <div id="view-overview">
+      <section class="block">
+        <div class="block-head">
+          <h2>Active</h2>
+          <p>Tap a book for the full curve, positions, and trades.</p>
+        </div>
+        <div class="board" id="active-books"></div>
+      </section>
+
+      <section class="block" id="exp-section" hidden>
+        <div class="block-head">
+          <h2>Experimental</h2>
+          <p>Shown when the snapshot includes these books.</p>
+        </div>
+        <div class="board" id="exp-books"></div>
+      </section>
+
+      <section class="block" id="retired-section" hidden>
+        <div class="block-head">
+          <h2>Retired</h2>
+          <p id="retired-sub"></p>
+        </div>
+        <div class="board retired-board" id="retired-books"></div>
+      </section>
+    </div>
+
+    <div id="view-detail" hidden>
+      <div class="detail-bar">
+        <a class="back-btn" id="back-btn" href="/bots/">← All books</a>
+        <span class="muted" id="detail-kicker"></span>
       </div>
-      <div class="book-stack" id="active-books"></div>
-    </section>
-
-    <section class="block" id="retired-section" hidden>
-      <details class="fold">
-        <summary>
-          <span>Retired</span>
-          <span class="muted" id="retired-sub"></span>
-        </summary>
-        <div class="book-stack" id="retired-books"></div>
-      </details>
-    </section>
-
-    <section class="block" id="exp-section" hidden>
-      <details class="fold">
-        <summary>
-          <span>Other / experimental</span>
-          <span class="muted">Shown when the snapshot includes these books</span>
-        </summary>
-        <div class="book-stack" id="exp-books"></div>
-      </details>
-    </section>
+      <div id="detail-root"></div>
+    </div>
   </div>
 </main>
 

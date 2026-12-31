@@ -150,6 +150,19 @@
     );
   }
 
+  function fmtBoardTime(value) {
+    const d = parseTime(value);
+    if (!d) return value ? String(value) : "—";
+    return d.toLocaleString("en-AU", {
+      timeZone: "Australia/Brisbane",
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+  }
+
   function statusLabel(status) {
     if (status === "running") return "Running";
     if (status === "retired") return "Retired";
@@ -361,14 +374,14 @@
     };
   }
 
-  function sparkline(curve) {
+  function sparkline(curve, mini) {
     if (!curve || curve.length < 2) {
-      return '<div class="chart-empty">No equity curve yet</div>';
+      return '<div class="chart-empty">' + (mini ? "—" : "No equity curve yet") + "</div>";
     }
-    const w = 640;
-    const h = 168;
-    const padX = 8;
-    const padY = 12;
+    const w = mini ? 160 : 640;
+    const h = mini ? 36 : 168;
+    const padX = mini ? 2 : 8;
+    const padY = mini ? 3 : 12;
     const ys = [];
     curve.forEach(function (p) {
       ys.push(p.equity);
@@ -441,7 +454,11 @@
     const last = curve[curve.length - 1].equity;
     const first = curve[0].equity;
     const stroke = last >= first ? "var(--gain)" : "var(--loss)";
-    const fill = last >= first ? "rgba(61,220,151,.12)" : "rgba(224,122,106,.12)";
+    const fill = mini
+      ? "none"
+      : last >= first
+        ? "rgba(61,220,151,.12)"
+        : "rgba(224,122,106,.12)";
     const hasControl = curve.some(function (p) {
       return p.control != null;
     });
@@ -451,12 +468,10 @@
       " " +
       h +
       '" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path d="' +
-      area +
-      '" fill="' +
-      fill +
-      '"></path>' +
-      (hasControl ? controlLines() : "") +
+      (mini
+        ? ""
+        : '<path d="' + area + '" fill="' + fill + '"></path>') +
+      (hasControl && !mini ? controlLines() : "") +
       '<polyline fill="none" stroke="' +
       stroke +
       '" stroke-width="2.4" points="' +
@@ -766,7 +781,97 @@
     });
   }
 
+  let lastSnapshot = null;
+  let lastMeta = { sample: true };
+
+  function botHref(id) {
+    return "/bots/?bot=" + encodeURIComponent(id);
+  }
+
+  function requestedBotId() {
+    try {
+      return new URLSearchParams(window.location.search).get("bot") || "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function renderBoardRow(book) {
+    return (
+      '<a class="board-row" href="' +
+      botHref(book.id) +
+      '" data-book="' +
+      esc(book.id) +
+      '">' +
+      '<div class="board-id"><div class="board-name">' +
+      esc(book.name) +
+      '</div><div class="board-mkt">' +
+      esc(book.market || "Paper book") +
+      "</div></div>" +
+      '<span class="pill ' +
+      esc(book.status) +
+      '">' +
+      esc(statusLabel(book.status)) +
+      "</span>" +
+      '<div class="board-nums">' +
+      '<div><div class="board-k">Equity</div><div class="board-v">' +
+      fmtUsd(book.equity) +
+      "</div></div>" +
+      '<div><div class="board-k">P&amp;L</div><div class="board-v ' +
+      tone(book.pnl) +
+      '">' +
+      fmtPnl(book.pnl) +
+      " · " +
+      fmtPct(book.pnl_pct) +
+      "</div></div>" +
+      '<div><div class="board-k">Drawdown</div><div class="board-v ' +
+      tone(book.drawdown_pct) +
+      '">' +
+      fmtPct(book.drawdown_pct, false) +
+      "</div></div>" +
+      "</div>" +
+      '<div class="board-spark">' +
+      sparkline(book.curve, true) +
+      "</div>" +
+      '<div class="board-updated">' +
+      esc(fmtBoardTime(book.last_update)) +
+      "</div></a>"
+    );
+  }
+
+  function showRoute() {
+    if (!lastSnapshot) return;
+    const books = lastSnapshot.books || [];
+    const id = requestedBotId();
+    const book = id
+      ? books.filter(function (b) {
+          return b.id === id;
+        })[0]
+      : null;
+    const detail = $("view-detail");
+    const overview = $("view-overview");
+    const hero = $("hero");
+    if (id) {
+      overview.hidden = true;
+      hero.hidden = true;
+      detail.hidden = false;
+      $("detail-kicker").textContent = book ? book.name : "Unknown book";
+      $("detail-root").innerHTML = book
+        ? renderBook(book)
+        : '<div class="empty">No book named ' + esc(id) + " in this snapshot.</div>";
+      bindTabs(document);
+      document.title = (book ? book.name : "Book") + " · Fynaptix bots";
+    } else {
+      detail.hidden = true;
+      overview.hidden = false;
+      hero.hidden = false;
+      document.title = "Fynaptix · Paper trading bots";
+    }
+  }
+
   function render(snapshot, meta) {
+    lastSnapshot = snapshot;
+    lastMeta = meta || lastMeta;
     const books = snapshot.books || [];
     const active = books.filter(function (b) {
       return b.section === "active";
@@ -780,11 +885,11 @@
 
     renderOverview(overviewFrom(books));
     $("active-books").innerHTML =
-      active.map(renderBook).join("") ||
+      active.map(renderBoardRow).join("") ||
       '<div class="empty">No active books in this snapshot.</div>';
 
     $("retired-section").hidden = !retired.length;
-    $("retired-books").innerHTML = retired.map(renderBook).join("");
+    $("retired-books").innerHTML = retired.map(renderBoardRow).join("");
     $("retired-sub").textContent = retired
       .map(function (b) {
         return b.name;
@@ -792,9 +897,9 @@
       .join(", ");
 
     $("exp-section").hidden = !experimental.length;
-    $("exp-books").innerHTML = experimental.map(renderBook).join("");
+    $("exp-books").innerHTML = experimental.map(renderBoardRow).join("");
 
-    bindTabs(document);
+    showRoute();
 
     const updatedDate = parseTime(snapshot.updated);
     const ageMs = updatedDate ? Date.now() - updatedDate.getTime() : null;
@@ -916,6 +1021,17 @@
   }
 
   bindNav();
+  window.addEventListener("popstate", showRoute);
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest && event.target.closest("a.board-row, a.back-btn");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    if (href.indexOf("/bots/") !== 0) return;
+    event.preventDefault();
+    history.pushState({}, "", href);
+    showRoute();
+    window.scrollTo(0, 0);
+  });
 
   if (_sb) {
     _sb.auth.onAuthStateChange(function (event, session) {

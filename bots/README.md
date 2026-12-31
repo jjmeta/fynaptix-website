@@ -2,6 +2,8 @@
 
 The live page is [`/bots/`](https://fynaptix.com/bots/). It shows Jeremy’s paper books only. No real money is traded from this page.
 
+The overview lists every book in Active, Experimental, and Retired groups. Open a book at `/bots/?bot=<id>` (for example `/bots/?bot=xsmom_p`) for the full curve, stats, positions, and trades. The back button returns to the overview.
+
 ## Data source
 
 The paper books run on a separate Linux box with no inbound access. That box publishes one JSON file:

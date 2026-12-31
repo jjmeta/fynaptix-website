@@ -81,6 +81,37 @@ html[data-theme="light"] .paper-banner span{color:#9A3412}
 .block-head h2{margin:0;font-size:22px;letter-spacing:-.03em}
 .block-head p,.muted{margin:4px 0 0;color:var(--fx-muted);font-size:13px}
 
+.board{display:flex;flex-direction:column;gap:8px}
+.board-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px 12px;
+  padding:12px;
+  background:var(--fx-surface);
+  border:1px solid var(--fx-border);
+  color:inherit;
+}
+.board-row:hover,.board-row:focus-visible{border-color:var(--fx-accent);outline:none}
+.retired-board .board-row{opacity:.88}
+.board-id{min-width:0}
+.board-name{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.board-mkt{margin-top:2px;color:var(--fx-muted);font-size:12px}
+.board-nums{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;grid-column:1/-1}
+.board-k{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--fx-muted)}
+.board-v{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.board-spark{grid-column:1/-1;height:36px}
+.board-spark svg{display:block;width:100%;height:36px}
+.board-spark .chart-empty{height:36px;font-size:11px}
+.board-updated{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:var(--fx-muted)}
+
+.detail-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 14px}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--fx-border);padding:8px 12px;
+  font-size:13px;font-weight:700;
+}
+.back-btn:hover,.back-btn:focus-visible{border-color:var(--fx-accent);color:var(--fx-accent);outline:none}
+
 .book-stack{display:flex;flex-direction:column;gap:16px}
 .book{
   background:var(--fx-surface);border:1px solid var(--fx-border);
@@ -184,6 +215,16 @@ details.fold .book-stack{padding:16px}
   .paper-banner{flex-direction:row;gap:12px}
   .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);align-items:end;padding-top:36px}
   .hero-metrics{grid-template-columns:1fr 1fr}
+  .board-row{
+    grid-template-columns:minmax(160px,1.3fr) 110px 120px 88px 120px minmax(90px,.8fr) 150px;
+    align-items:center;
+    gap:12px;
+    padding:10px 14px;
+  }
+  .board-nums{display:contents}
+  .board-spark{grid-column:auto;height:32px}
+  .board-spark svg,.board-spark .chart-empty{height:32px}
+  .board-updated{grid-column:auto;text-align:right;white-space:nowrap}
   .stats{grid-template-columns:repeat(4,1fr)}
   .stat:nth-child(odd){border-right:1px solid var(--fx-border)}
   .stat:nth-child(4n){border-right:none}
