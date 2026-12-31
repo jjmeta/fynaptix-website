@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-31T12:59:59Z",
+ "updated_utc": "2026-12-31T13:00:35Z",
  "paper_only": true,
  "books": [
   {
@@ -8018,6 +8018,71 @@
    "notes": "Paper only. Fynaptix sector rotation, variant C: monthly, equal weight 1/14 across the Fynaptix sector ETFs whose close is above their 200-day average, the rest in SHY. Signal at the month-end close, traded at the next open; 10 bps per side. Not yet allocated: holds $10,000 cash until the first rebalance, at the open of the first trading day after the 31 Dec 2026 close (expected Mon 4 Jan 2027, as 1 Jan is a holiday). Now holds: CASH $10,000. Latest close 2026-12-30: 3/14 sectors above their 200-day MA (ITA, XBI, HACK). Control: random sectors, same count, fixed seed. Review after about 6 rebalances; rules frozen.",
    "cadence": "monthly",
    "section": "active"
+  },
+  {
+   "id": "soxl_ema_us",
+   "name": "SOXL 15m EMA (US hours, perp 1x)",
+   "market": "Gate SOXL_USDT perpetual, 15m, US hours",
+   "status": "running",
+   "started": "2026-12-31T13:00:06Z",
+   "last_update": "2026-12-31T13:00:32Z",
+   "start_equity": 10000.0,
+   "equity": 10000.0,
+   "pnl": 0.0,
+   "pnl_pct": 0.0,
+   "peak_equity": 10000.0,
+   "drawdown_pct": 0.0,
+   "open_positions": [
+    {
+     "symbol": "CASH",
+     "side": "cash",
+     "qty": null,
+     "price": null,
+     "notional": 10000.0,
+     "pnl": null,
+     "pnl_pct": null
+    }
+   ],
+   "closed_trades": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "fees": 0.0,
+   "funding": 0.0,
+   "control": {
+    "start_equity": 10000.0,
+    "equity": 10000.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0,
+    "peak_equity": 10000.0,
+    "drawdown_pct": 0.0,
+    "open_positions": [
+     {
+      "symbol": "CASH",
+      "side": "cash",
+      "qty": null,
+      "price": null,
+      "notional": 10000.0,
+      "pnl": null,
+      "pnl_pct": null
+     }
+    ],
+    "closed_trades": 0,
+    "wins": 0,
+    "win_rate_pct": null,
+    "fees": 0.0,
+    "funding": 0.0
+   },
+   "curve": [
+    {
+     "t": "2026-12-31T13:00:06Z",
+     "equity": 10000.0,
+     "control": 10000.0
+    }
+   ],
+   "recent_trades": [],
+   "notes": "Paper only. Rule (d) from the 31 Dec 2026 SOXL 15m EMA test (rated MARGINAL): EMA9/21 cross on the Gate SOXL_USDT perpetual 15m chart, long while EMA9 > EMA21 and short while EMA9 < EMA21, traded only in US regular hours and flat by the close. Signal at the bar close, filled at the next 15m open; 9 bps per side plus actual Gate funding; 1x, $10,000. No 5L/5S tokens. Now flat. Control: random entries in the same US-hours window, matched on trades per session and holding time, fixed seed. Backtest caveat: holdout +28.4% but it depended on a few trades and failed the longer hourly checks. Rules frozen.",
+   "cadence": "intraday",
+   "section": "experimental"
   },
   {
    "id": "etf_a4",
