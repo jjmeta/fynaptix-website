@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-31T02:49:03Z",
+ "updated_utc": "2026-12-31T03:04:11Z",
  "paper_only": true,
  "books": [
   {
@@ -8,20 +8,20 @@
    "market": "Gate.io perps",
    "status": "running",
    "started": "2026-12-01T01:11:48Z",
-   "last_update": "2026-12-31T02:37:47Z",
+   "last_update": "2026-12-31T02:52:48Z",
    "start_equity": 3000.0,
-   "equity": 4039.99,
-   "pnl": 1039.99,
-   "pnl_pct": 34.67,
+   "equity": 4048.68,
+   "pnl": 1048.68,
+   "pnl_pct": 34.96,
    "peak_equity": 4417.17,
-   "drawdown_pct": -8.54,
+   "drawdown_pct": -8.34,
    "open_positions": [
     {
      "symbol": "MAGMA",
      "side": "long",
      "qty": 89.6008,
-     "price": 4.3868,
-     "notional": 393.06,
+     "price": 4.6115,
+     "notional": 413.19,
      "pnl": null,
      "pnl_pct": null
     },
@@ -29,8 +29,8 @@
      "symbol": "STRK",
      "side": "long",
      "qty": 4361.38,
-     "price": 0.07856,
-     "notional": 342.63,
+     "price": 0.08095,
+     "notional": 353.05,
      "pnl": null,
      "pnl_pct": null
     },
@@ -38,8 +38,8 @@
      "symbol": "PUMP",
      "side": "long",
      "qty": 92299.9,
-     "price": 0.003705,
-     "notional": 341.97,
+     "price": 0.003721,
+     "notional": 343.45,
      "pnl": null,
      "pnl_pct": null
     },
@@ -47,8 +47,8 @@
      "symbol": "ALGO",
      "side": "long",
      "qty": 2718.21,
-     "price": 0.12145,
-     "notional": 330.13,
+     "price": 0.12185,
+     "notional": 331.21,
      "pnl": null,
      "pnl_pct": null
     },
@@ -56,8 +56,8 @@
      "symbol": "ZEC",
      "side": "long",
      "qty": 0.330126,
-     "price": 998.88,
-     "notional": 329.76,
+     "price": 997.14,
+     "notional": 329.18,
      "pnl": null,
      "pnl_pct": null
     },
@@ -65,8 +65,8 @@
      "symbol": "VVV",
      "side": "long",
      "qty": 8.77865,
-     "price": 36.776,
-     "notional": 322.84,
+     "price": 36.601,
+     "notional": 321.31,
      "pnl": null,
      "pnl_pct": null
     },
@@ -74,8 +74,8 @@
      "symbol": "RIVER",
      "side": "long",
      "qty": 197.712,
-     "price": 1.617,
-     "notional": 319.7,
+     "price": 1.597,
+     "notional": 315.75,
      "pnl": null,
      "pnl_pct": null
     },
@@ -83,8 +83,8 @@
      "symbol": "HOME",
      "side": "long",
      "qty": 23944.3,
-     "price": 0.013126,
-     "notional": 314.29,
+     "price": 0.013047,
+     "notional": 312.4,
      "pnl": null,
      "pnl_pct": null
     },
@@ -92,8 +92,8 @@
      "symbol": "ZRO",
      "side": "short",
      "qty": 562.986,
-     "price": 0.59,
-     "notional": 332.16,
+     "price": 0.594,
+     "notional": 334.41,
      "pnl": null,
      "pnl_pct": null
     },
@@ -101,8 +101,8 @@
      "symbol": "ARB",
      "side": "short",
      "qty": 3287.85,
-     "price": 0.09997,
-     "notional": 328.69,
+     "price": 0.10067,
+     "notional": 330.99,
      "pnl": null,
      "pnl_pct": null
     },
@@ -110,8 +110,8 @@
      "symbol": "FET",
      "side": "short",
      "qty": 4404.63,
-     "price": 0.0742,
-     "notional": 326.82,
+     "price": 0.0748,
+     "notional": 329.47,
      "pnl": null,
      "pnl_pct": null
     },
@@ -120,7 +120,7 @@
      "side": "short",
      "qty": 105606000.0,
      "price": 3e-06,
-     "notional": 326.22,
+     "notional": 327.59,
      "pnl": null,
      "pnl_pct": null
     },
@@ -128,8 +128,8 @@
      "symbol": "DOGE",
      "side": "short",
      "qty": 6808.09,
-     "price": 0.04771,
-     "notional": 324.81,
+     "price": 0.04796,
+     "notional": 326.52,
      "pnl": null,
      "pnl_pct": null
     },
@@ -137,8 +137,8 @@
      "symbol": "O",
      "side": "short",
      "qty": 2141.11,
-     "price": 0.1501,
-     "notional": 321.38,
+     "price": 0.1504,
+     "notional": 322.02,
      "pnl": null,
      "pnl_pct": null
     },
@@ -146,8 +146,8 @@
      "symbol": "ONDO",
      "side": "short",
      "qty": 2170.14,
-     "price": 0.1472,
-     "notional": 319.44,
+     "price": 0.1483,
+     "notional": 321.83,
      "pnl": null,
      "pnl_pct": null
     },
@@ -155,8 +155,8 @@
      "symbol": "BTW",
      "side": "short",
      "qty": 878.13,
-     "price": 0.353637,
-     "notional": 310.54,
+     "price": 0.35725,
+     "notional": 313.71,
      "pnl": null,
      "pnl_pct": null
     }
@@ -1954,6 +1954,10 @@
     {
      "t": "2026-12-31T02:37:47Z",
      "equity": 4039.99
+    },
+    {
+     "t": "2026-12-31T02:52:48Z",
+     "equity": 4048.68
     }
    ],
    "recent_trades": [
@@ -2297,20 +2301,20 @@
    "market": "Gate.io perps",
    "status": "running",
    "started": "2026-12-01T01:28:54Z",
-   "last_update": "2026-12-31T02:37:47Z",
+   "last_update": "2026-12-31T02:52:48Z",
    "start_equity": 3000.0,
-   "equity": 3255.01,
-   "pnl": 255.01,
-   "pnl_pct": 8.5,
+   "equity": 3250.65,
+   "pnl": 250.65,
+   "pnl_pct": 8.35,
    "peak_equity": 3810.83,
-   "drawdown_pct": -14.59,
+   "drawdown_pct": -14.7,
    "open_positions": [
     {
      "symbol": "STRK",
      "side": "long",
      "qty": 3660.56,
-     "price": 0.07856,
-     "notional": 287.57,
+     "price": 0.08095,
+     "notional": 296.32,
      "pnl": null,
      "pnl_pct": null
     },
@@ -2318,17 +2322,8 @@
      "symbol": "POWER",
      "side": "long",
      "qty": 2295.74,
-     "price": 0.11903,
-     "notional": 273.26,
-     "pnl": null,
-     "pnl_pct": null
-    },
-    {
-     "symbol": "RIVER",
-     "side": "long",
-     "qty": 165.731,
-     "price": 1.617,
-     "notional": 267.99,
+     "price": 0.11907,
+     "notional": 273.35,
      "pnl": null,
      "pnl_pct": null
     },
@@ -2336,26 +2331,17 @@
      "symbol": "FIGHT",
      "side": "long",
      "qty": 15799.3,
-     "price": 0.016962,
-     "notional": 267.99,
+     "price": 0.016819,
+     "notional": 265.73,
      "pnl": null,
      "pnl_pct": null
     },
     {
-     "symbol": "HOME",
+     "symbol": "RIVER",
      "side": "long",
-     "qty": 20074.2,
-     "price": 0.013126,
-     "notional": 263.49,
-     "pnl": null,
-     "pnl_pct": null
-    },
-    {
-     "symbol": "SKYAI",
-     "side": "long",
-     "qty": 15467.4,
-     "price": 0.01699,
-     "notional": 262.79,
+     "qty": 165.731,
+     "price": 1.597,
+     "notional": 264.67,
      "pnl": null,
      "pnl_pct": null
     },
@@ -2363,8 +2349,26 @@
      "symbol": "BTW",
      "side": "long",
      "qty": 735.119,
-     "price": 0.353637,
-     "notional": 259.97,
+     "price": 0.35725,
+     "notional": 262.62,
+     "pnl": null,
+     "pnl_pct": null
+    },
+    {
+     "symbol": "HOME",
+     "side": "long",
+     "qty": 20074.2,
+     "price": 0.013047,
+     "notional": 261.91,
+     "pnl": null,
+     "pnl_pct": null
+    },
+    {
+     "symbol": "SKYAI",
+     "side": "long",
+     "qty": 15467.4,
+     "price": 0.01689,
+     "notional": 261.25,
      "pnl": null,
      "pnl_pct": null
     },
@@ -2372,8 +2376,8 @@
      "symbol": "INIT",
      "side": "long",
      "qty": 1349.49,
-     "price": 0.17885,
-     "notional": 241.36,
+     "price": 0.17785,
+     "notional": 240.01,
      "pnl": null,
      "pnl_pct": null
     },
@@ -2381,8 +2385,8 @@
      "symbol": "ZRO",
      "side": "short",
      "qty": 471.091,
-     "price": 0.59,
-     "notional": 277.94,
+     "price": 0.594,
+     "notional": 279.83,
      "pnl": null,
      "pnl_pct": null
     },
@@ -2390,8 +2394,8 @@
      "symbol": "AKE",
      "side": "short",
      "qty": 737545.0,
-     "price": 0.000372,
-     "notional": 274.15,
+     "price": 0.000371,
+     "notional": 273.78,
      "pnl": null,
      "pnl_pct": null
     },
@@ -2405,20 +2409,20 @@
      "pnl_pct": null
     },
     {
-     "symbol": "H",
+     "symbol": "EVAA",
      "side": "short",
-     "qty": 64590.5,
-     "price": 0.0042,
-     "notional": 271.28,
+     "qty": 636.096,
+     "price": 0.4276,
+     "notional": 271.99,
      "pnl": null,
      "pnl_pct": null
     },
     {
-     "symbol": "EVAA",
+     "symbol": "H",
      "side": "short",
-     "qty": 636.096,
-     "price": 0.4251,
-     "notional": 270.4,
+     "qty": 64590.5,
+     "price": 0.00421,
+     "notional": 271.93,
      "pnl": null,
      "pnl_pct": null
     },
@@ -2426,8 +2430,8 @@
      "symbol": "O",
      "side": "short",
      "qty": 1790.59,
-     "price": 0.1501,
-     "notional": 268.77,
+     "price": 0.1504,
+     "notional": 269.3,
      "pnl": null,
      "pnl_pct": null
     },
@@ -2435,8 +2439,8 @@
      "symbol": "ONDO",
      "side": "short",
      "qty": 1814.83,
-     "price": 0.1472,
-     "notional": 267.14,
+     "price": 0.1483,
+     "notional": 269.14,
      "pnl": null,
      "pnl_pct": null
     },
@@ -2444,8 +2448,8 @@
      "symbol": "BEAT",
      "side": "short",
      "qty": 4843.3,
-     "price": 0.055,
-     "notional": 266.38,
+     "price": 0.0549,
+     "notional": 265.9,
      "pnl": null,
      "pnl_pct": null
     }
@@ -4239,6 +4243,10 @@
     {
      "t": "2026-12-31T02:37:47Z",
      "equity": 3255.01
+    },
+    {
+     "t": "2026-12-31T02:52:48Z",
+     "equity": 3250.65
     }
    ],
    "recent_trades": [
@@ -4582,7 +4590,7 @@
    "market": "Bybit USDT perps",
    "status": "running",
    "started": "2026-12-29T23:40:45Z",
-   "last_update": "2026-12-31T02:29:25Z",
+   "last_update": "2026-12-31T02:59:24Z",
    "start_equity": 10000.0,
    "equity": 10000.0,
    "pnl": 0.0,
@@ -4817,6 +4825,11 @@
     },
     {
      "t": "2026-12-31T02:29:25Z",
+     "equity": 10000.0,
+     "control": 10000.0
+    },
+    {
+     "t": "2026-12-31T02:59:24Z",
      "equity": 10000.0,
      "control": 10000.0
     }
@@ -7607,7 +7620,7 @@
    "market": "US sector ETFs (monthly)",
    "status": "running",
    "started": "2026-12-31T01:47:52Z",
-   "last_update": "2026-12-31T02:26:25Z",
+   "last_update": "2026-12-31T02:56:24Z",
    "start_equity": 10000.0,
    "equity": 10000.0,
    "pnl": 0.0,
@@ -9708,7 +9721,7 @@
    "market": "Solana memecoins",
    "status": "running",
    "started": "2026-11-30T04:49:03Z",
-   "last_update": "2026-12-31T02:48:32Z",
+   "last_update": "2026-12-31T03:03:36Z",
    "start_equity": null,
    "equity": null,
    "pnl": -35.4,
