@@ -7,26 +7,56 @@
   <title>Fynaptix · Paper trading bots</title>
   <meta name="robots" content="noindex,nofollow"/>
   <meta name="theme-color" content="#0E0E0E"/>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/assets/css/theme.css"/>
+  <link rel="stylesheet" href="/assets/css/landing.css"/>
   <link rel="stylesheet" href="/bots/paper-dashboard.css"/>
 </head>
-<body>
+<body class="landing bots-page">
 
 <div class="paper-banner" role="status">
-  PAPER TRADING — no real money
+  <strong>PAPER TRADING — no real money</strong>
   <span>Simulated books only. Figures are not live brokerage balances.</span>
 </div>
+
+<header class="lp-header">
+  <a class="lp-brand" href="/">
+    <span class="lp-brand-name">FYNAPTIX</span>
+  </a>
+  <nav class="lp-nav" aria-label="Primary">
+    <a href="/private/">Research Hub</a>
+    <a href="/private/daily-brief/">Daily Brief</a>
+    <a href="/#sectors">Sectors</a>
+    <a href="/private/overview.html">Weekly Brief</a>
+    <a href="/crypto-scanner/">Crypto Lab</a>
+    <a href="/bots/" aria-current="page">Bots</a>
+  </nav>
+  <button class="lp-burger" id="lp-burger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="lp-scrim" id="lp-scrim"></div>
+<nav class="lp-mobile-nav" id="lp-mobile-nav" aria-label="Mobile">
+  <button class="lp-mobile-close" id="lp-mobile-close" aria-label="Close menu">&times;</button>
+  <a href="/private/">Research Hub</a>
+  <a href="/private/daily-brief/">Daily Brief</a>
+  <a href="/#sectors">Sectors</a>
+  <a href="/private/overview.html">Weekly Brief</a>
+  <a href="/crypto-scanner/">Crypto Lab</a>
+  <a href="/bots/" aria-current="page">Bots</a>
+  <a href="/rwa/">RWA</a>
+  <a href="/tech-news/">Tech News</a>
+</nav>
 
 <div id="auth-wall">
   <div class="auth-box">
     <div class="auth-hdr">
-      <a href="/" class="auth-kicker" aria-label="Fynaptix home">FYNAPTIX</a>
-      <a href="/" class="fx-home-link">← Home</a>
-      <div class="auth-title">Bots Dashboard</div>
+      <div class="auth-kicker">FYNAPTIX</div>
+      <div class="auth-title">Paper books</div>
     </div>
     <div class="auth-body">
       <div class="auth-lbl">Email</div>
@@ -43,69 +73,58 @@
   </div>
 </div>
 
-<div id="app-root" hidden>
-  <div class="page-header">
-    <div class="ph-inner">
-      <div class="ph-eyebrow">
-        <a href="/" class="ph-brand" aria-label="Fynaptix home">FYNAPTIX</a>
-        <a href="/" class="fx-home-link">← Home</a>
-        <span class="chip live" id="chip-source"><span class="dot"></span>Snapshot</span>
-        <span class="chip stale" id="chip-stale" hidden>Stale</span>
-        <span class="chip sample" id="chip-sample" hidden>Sample data</span>
+<main id="app-root" hidden>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Paper trading desk</p>
+      <h1>Total paper equity</h1>
+      <div class="hero-equity" id="hero-equity">—</div>
+      <div class="hero-pnl">
+        <span id="hero-pnl" class="hero-pnl-val">—</span>
+        <span id="hero-pnl-pct" class="hero-pnl-pct">—</span>
       </div>
-      <div class="ph-top">
-        <div>
-          <div class="ph-title">Paper books</div>
-          <div class="ph-desc">Jeremy’s paper-trading books, marked from a published snapshot. Old CoinGecko Scout bots stay archived and hidden.</div>
-          <div class="meta-row">
-            <span id="meta-updated">Updated —</span>
-            <span id="meta-refresh">Refresh every 5 min</span>
-            <span id="meta-source">Source —</span>
-          </div>
-        </div>
-        <div class="overview" id="overview"></div>
+      <p class="hero-meta" id="hero-meta">Waiting for snapshot…</p>
+      <div class="chip-row">
+        <span class="chip" id="chip-source">Snapshot</span>
+        <span class="chip sample" id="chip-sample" hidden>Sample data</span>
+        <span class="chip stale" id="chip-stale" hidden>Stale · older than 45 min</span>
       </div>
     </div>
-  </div>
+    <div class="hero-metrics" id="overview"></div>
+  </section>
 
-  <div class="content">
+  <div class="wrap">
     <div id="notices"></div>
 
-    <section class="section">
-      <div class="section-head">
-        <div class="section-title">Active books</div>
-        <div class="section-sub" id="active-sub">Running and stopped paper books</div>
+    <section class="block">
+      <div class="block-head">
+        <h2>Active books</h2>
+        <p>Running paper strategies. Retired and experimental books sit below.</p>
       </div>
-      <div class="book-grid" id="active-books"></div>
-      <div id="active-details"></div>
+      <div class="book-stack" id="active-books"></div>
     </section>
 
-    <section class="section" id="retired-section" hidden>
+    <section class="block" id="retired-section" hidden>
       <details class="fold">
         <summary>
           <span>Retired</span>
-          <span class="section-sub" id="retired-sub"></span>
+          <span class="muted" id="retired-sub"></span>
         </summary>
-        <div class="fold-body">
-          <div class="book-grid" id="retired-books"></div>
-          <div id="retired-details"></div>
-        </div>
+        <div class="book-stack" id="retired-books"></div>
       </details>
     </section>
 
-    <section class="section" id="exp-section" hidden>
+    <section class="block" id="exp-section" hidden>
       <details class="fold">
         <summary>
           <span>Other / experimental</span>
-          <span class="section-sub">Shown only when the snapshot includes these books</span>
+          <span class="muted">Shown when the snapshot includes these books</span>
         </summary>
-        <div class="fold-body">
-          <div class="book-grid" id="exp-books"></div>
-        </div>
+        <div class="book-stack" id="exp-books"></div>
       </details>
     </section>
   </div>
-</div>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/bots/paper-dashboard.js"></script>

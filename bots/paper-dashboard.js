@@ -15,7 +15,6 @@
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1zbnpxa3Bmem5vbXZ5a3Fqdmx3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2NDE4NjIsImV4cCI6MjEwNjIxNzg2Mn0.Xt8wRZv-p5lkSFm7dNg6wNwokQ8yxAx5u9doRcuSRzk";
   const _sb = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON);
 
-  let refreshTimer = null;
   let started = false;
 
   function $(id) {
@@ -47,26 +46,35 @@
     if (n == null) return "—";
     const d = digits == null ? 2 : digits;
     const sign = n < 0 ? "−" : "";
-    return sign + "$" + Math.abs(n).toLocaleString("en-US", {
-      minimumFractionDigits: d,
-      maximumFractionDigits: d,
-    });
+    return (
+      sign +
+      "$" +
+      Math.abs(n).toLocaleString("en-US", {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d,
+      })
+    );
   }
 
   function fmtPnl(v) {
     const n = num(v);
     if (n == null) return "—";
     const sign = n > 0 ? "+" : n < 0 ? "−" : "";
-    return sign + "$" + Math.abs(n).toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
+    return (
+      sign +
+      "$" +
+      Math.abs(n).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })
+    );
   }
 
   function fmtPct(v, signed) {
     const n = num(v);
     if (n == null) return "—";
-    const sign = signed === false ? (n < 0 ? "−" : "") : n > 0 ? "+" : n < 0 ? "−" : "";
+    const sign =
+      signed === false ? (n < 0 ? "−" : "") : n > 0 ? "+" : n < 0 ? "−" : "";
     return sign + Math.abs(n).toFixed(2) + "%";
   }
 
@@ -78,10 +86,10 @@
     });
   }
 
-  function pnlClass(v) {
+  function tone(v) {
     const n = num(v);
     if (n == null || n === 0) return "flat";
-    return n > 0 ? "pos" : "neg";
+    return n > 0 ? "gain" : "loss";
   }
 
   const MONTHS = {
@@ -102,7 +110,8 @@
     if (m) {
       const tz = (m[3] || "UTC").toUpperCase();
       const offset = tz === "AEST" ? "+10:00" : tz === "AEDT" ? "+11:00" : "Z";
-      const stamp = m[1] + "T" + (m[2].length === 5 ? m[2] + ":00" : m[2]) + offset;
+      const stamp =
+        m[1] + "T" + (m[2].length === 5 ? m[2] + ":00" : m[2]) + offset;
       const d = new Date(stamp);
       return isNaN(d) ? null : d;
     }
@@ -110,7 +119,9 @@
     m = s.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{1,2}):(\d{2})$/);
     if (m && MONTHS[m[2]] != null) {
       const year = new Date().getUTCFullYear();
-      const d = new Date(Date.UTC(year, MONTHS[m[2]], Number(m[1]), Number(m[3]) - 10, Number(m[4])));
+      const d = new Date(
+        Date.UTC(year, MONTHS[m[2]], Number(m[1]), Number(m[3]) - 10, Number(m[4]))
+      );
       return isNaN(d) ? null : d;
     }
     return isNaN(iso) ? null : new Date(iso);
@@ -119,15 +130,23 @@
   function fmtTime(value) {
     const d = parseTime(value);
     if (!d) return value ? String(value) : "—";
-    return d.toLocaleString("en-AU", {
-      timeZone: "Australia/Brisbane",
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    }) + " AEST";
+    return (
+      d.toLocaleString("en-AU", {
+        timeZone: "Australia/Brisbane",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }) + " AEST"
+    );
+  }
+
+  function statusLabel(status) {
+    if (status === "running") return "Running";
+    if (status === "retired") return "Retired";
+    return "Stopped";
   }
 
   function bookSection(book) {
@@ -186,7 +205,9 @@
       pnl_pct: num(c.pnl_pct),
       peak_equity: num(c.peak_equity),
       drawdown_pct: num(c.drawdown_pct),
-      open_positions: (c.open_positions || c.positions || []).map(normPosition).filter(Boolean),
+      open_positions: (c.open_positions || c.positions || [])
+        .map(normPosition)
+        .filter(Boolean),
       closed_trades: num(c.closed_trades != null ? c.closed_trades : c.closed),
       wins: num(c.wins),
       win_rate_pct: num(c.win_rate_pct),
@@ -207,7 +228,8 @@
 
   function normBook(raw, detail) {
     const src = Object.assign({}, detail || {}, raw || {});
-    const positions = src.open_positions || src.positions || src.strategy_positions || [];
+    const positions =
+      src.open_positions || src.positions || src.strategy_positions || [];
     const trades = Array.isArray(src.recent_trades)
       ? src.recent_trades
       : Array.isArray(src.closed_trades)
@@ -227,14 +249,21 @@
       market: src.market || "",
       status: status,
       started: src.started || src.started_utc || src.started_aest || "",
-      last_update: src.last_update || src.last_update_utc || src.last_update_aest || src.last_tick_aest || "",
+      last_update:
+        src.last_update ||
+        src.last_update_utc ||
+        src.last_update_aest ||
+        src.last_tick_aest ||
+        "",
       start_equity: num(src.start_equity),
       equity: num(src.equity),
       pnl: num(src.pnl),
       pnl_pct: num(src.pnl_pct),
       peak_equity: num(src.peak_equity),
       drawdown_pct: num(src.drawdown_pct),
-      open_positions: (Array.isArray(positions) ? positions : []).map(normPosition).filter(Boolean),
+      open_positions: (Array.isArray(positions) ? positions : [])
+        .map(normPosition)
+        .filter(Boolean),
       closed_trades: closedCount(src),
       wins: num(src.wins),
       win_rate_pct: num(src.win_rate_pct),
@@ -329,9 +358,10 @@
     if (!curve || curve.length < 2) {
       return '<div class="chart-empty">No equity curve yet</div>';
     }
-    const w = 320;
-    const h = 88;
-    const pad = 6;
+    const w = 640;
+    const h = 168;
+    const padX = 8;
+    const padY = 12;
     const ys = [];
     curve.forEach(function (p) {
       ys.push(p.equity);
@@ -344,28 +374,66 @@
       max += 1;
     }
     function xy(i, v) {
-      const x = pad + (i / (curve.length - 1)) * (w - pad * 2);
-      const y = pad + (1 - (v - min) / (max - min)) * (h - pad * 2);
-      return x.toFixed(1) + "," + y.toFixed(1);
+      const x = padX + (i / (curve.length - 1)) * (w - padX * 2);
+      const y = padY + (1 - (v - min) / (max - min)) * (h - padY * 2);
+      return [x, y];
     }
-    const eq = curve.map(function (p, i) { return xy(i, p.equity); }).join(" ");
-    const hasControl = curve.some(function (p) { return p.control != null; });
-    const ctrl = hasControl
-      ? curve
-          .map(function (p, i) {
-            return xy(i, p.control != null ? p.control : p.equity);
-          })
-          .join(" ")
-      : "";
+    function line(key) {
+      return curve
+        .map(function (p, i) {
+          const v = key === "control" ? (p.control != null ? p.control : p.equity) : p.equity;
+          const pt = xy(i, v);
+          return pt[0].toFixed(1) + "," + pt[1].toFixed(1);
+        })
+        .join(" ");
+    }
+    const eqPts = curve.map(function (p, i) {
+      return xy(i, p.equity);
+    });
+    const area =
+      "M" +
+      eqPts[0][0].toFixed(1) +
+      "," +
+      (h - 2) +
+      " L" +
+      eqPts
+        .map(function (pt) {
+          return pt[0].toFixed(1) + "," + pt[1].toFixed(1);
+        })
+        .join(" L") +
+      " L" +
+      eqPts[eqPts.length - 1][0].toFixed(1) +
+      "," +
+      (h - 2) +
+      " Z";
     const last = curve[curve.length - 1].equity;
     const first = curve[0].equity;
     const stroke = last >= first ? "var(--gain)" : "var(--loss)";
+    const fill = last >= first ? "rgba(61,220,151,.12)" : "rgba(224,122,106,.12)";
+    const hasControl = curve.some(function (p) {
+      return p.control != null;
+    });
     return (
-      '<svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<svg viewBox="0 0 ' +
+      w +
+      " " +
+      h +
+      '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="' +
+      area +
+      '" fill="' +
+      fill +
+      '"></path>' +
       (hasControl
-        ? '<polyline fill="none" stroke="var(--fx-muted)" stroke-width="1.4" points="' + ctrl + '"/>'
+        ? '<polyline fill="none" stroke="var(--fx-muted)" stroke-width="1.6" points="' +
+          line("control") +
+          '"/>'
         : "") +
-      '<polyline fill="none" stroke="' + stroke + '" stroke-width="2" points="' + eq + '"/>' +
+      '<polyline fill="none" stroke="' +
+      stroke +
+      '" stroke-width="2.4" points="' +
+      line("equity") +
+      '"/>' +
       "</svg>"
     );
   }
@@ -375,10 +443,21 @@
     const body = rows
       .map(function (p) {
         return (
-          "<tr><td>" + esc(p.symbol) + "</td><td>" + esc(p.side || "—") +
-          "</td><td>" + fmtNum(p.qty, 4) + "</td><td>" + fmtUsd(p.price, p.price != null && p.price < 1 ? 6 : 2) +
-          "</td><td>" + fmtUsd(p.notional) + "</td><td class=\"" + pnlClass(p.pnl) + "\">" +
-          (p.pnl == null ? "—" : fmtPnl(p.pnl)) + "</td></tr>"
+          "<tr><td>" +
+          esc(p.symbol) +
+          "</td><td>" +
+          esc(p.side || "—") +
+          "</td><td>" +
+          fmtNum(p.qty, 4) +
+          "</td><td>" +
+          fmtUsd(p.price, p.price != null && p.price < 1 ? 6 : 2) +
+          "</td><td>" +
+          fmtUsd(p.notional) +
+          '</td><td class="' +
+          tone(p.pnl) +
+          '">' +
+          (p.pnl == null ? "—" : fmtPnl(p.pnl)) +
+          "</td></tr>"
         );
       })
       .join("");
@@ -395,12 +474,21 @@
       .slice(0, 20)
       .map(function (t) {
         return (
-          "<tr><td>" + esc(fmtTime(t.t)) + "</td><td>" + esc(t.symbol) +
-          "</td><td>" + esc(t.side || "—") + "</td><td>" +
+          "<tr><td>" +
+          esc(fmtTime(t.t)) +
+          "</td><td>" +
+          esc(t.symbol) +
+          "</td><td>" +
+          esc(t.side || "—") +
+          "</td><td>" +
           (t.price == null ? "—" : fmtUsd(t.price, t.price < 1 ? 6 : 2)) +
-          "</td><td class=\"" + pnlClass(t.pnl) + "\">" +
+          '</td><td class="' +
+          tone(t.pnl) +
+          '">' +
           (t.pnl == null ? "—" : fmtPnl(t.pnl)) +
-          "</td><td>" + esc(t.reason || "—") + "</td></tr>"
+          "</td><td>" +
+          esc(t.reason || "—") +
+          "</td></tr>"
         );
       })
       .join("");
@@ -411,84 +499,169 @@
     );
   }
 
-  function renderBookCard(book) {
-    const openCount = book.open_positions.length;
-    const wr =
-      book.win_rate_pct != null
-        ? fmtPct(book.win_rate_pct).replace("+", "")
-        : "—";
-    const control = book.control
-      ? '<div class="control-box">Control equity <strong>' +
-        fmtUsd(book.control.equity) +
-        '</strong> · P&amp;L <span class="' +
-        pnlClass(book.control.pnl) +
-        '">' +
-        fmtPnl(book.control.pnl) +
-        " (" +
-        fmtPct(book.control.pnl_pct) +
-        ")</span></div>"
-      : "";
-    const legend = book.control || (book.curve || []).some(function (p) { return p.control != null; })
-      ? '<div class="legend"><span><i style="background:var(--gain)"></i>Strategy</span><span><i style="background:var(--fx-muted)"></i>Control</span></div>'
-      : "";
+  function compareBlock(book) {
+    if (!book.control) return "";
+    const delta =
+      book.equity != null && book.control.equity != null
+        ? book.equity - book.control.equity
+        : null;
     return (
-      '<article class="book-card ' + esc(book.section) + '" data-book="' + esc(book.id) + '">' +
-      '<div class="book-hdr"><div><div class="book-name">' + esc(book.name) +
-      '</div><div class="book-mkt">' + esc(book.market || "Paper book") +
-      (book.started ? " · started " + esc(fmtTime(book.started)) : "") +
-      '</div></div><span class="status ' + esc(book.status) + '">' + esc(book.status) +
-      "</span></div>" +
-      '<div class="book-eq"><div class="eq-val">' + fmtUsd(book.equity) +
-      '</div><div class="eq-pnl"><div class="big ' + pnlClass(book.pnl) + '">' +
-      fmtPnl(book.pnl) + '</div><div class="' + pnlClass(book.pnl_pct) + '">' +
-      fmtPct(book.pnl_pct) + "</div></div></div>" +
-      '<div class="chart-wrap">' + sparkline(book.curve) + "</div>" +
-      legend +
-      control +
-      '<div class="stats">' +
-      '<div class="stat"><div class="stat-lbl">Drawdown</div><div class="stat-val ' +
-      pnlClass(book.drawdown_pct) + '">' + fmtPct(book.drawdown_pct, false) + "</div></div>" +
-      '<div class="stat"><div class="stat-lbl">Open</div><div class="stat-val">' +
-      (openCount || (book.open_positions ? openCount : "—")) + "</div></div>" +
-      '<div class="stat"><div class="stat-lbl">Closed</div><div class="stat-val">' +
-      (book.closed_trades == null ? "—" : book.closed_trades) + "</div></div>" +
-      '<div class="stat"><div class="stat-lbl">Win rate</div><div class="stat-val">' + wr + "</div></div>" +
-      '<div class="stat"><div class="stat-lbl">Fees</div><div class="stat-val">' + fmtUsd(book.fees) + "</div></div>" +
-      '<div class="stat"><div class="stat-lbl">Funding</div><div class="stat-val ' +
-      pnlClass(book.funding) + '">' + (book.funding == null ? "—" : fmtPnl(book.funding)) + "</div></div>" +
-      '<div class="stat"><div class="stat-lbl">Peak</div><div class="stat-val">' + fmtUsd(book.peak_equity) + "</div></div>" +
-      '<div class="stat"><div class="stat-lbl">Start</div><div class="stat-val">' + fmtUsd(book.start_equity) + "</div></div>" +
-      "</div>" +
-      (book.notes || book.holdings
-        ? '<div class="book-notes">' + esc(book.notes || "") +
-          (book.holdings ? " Holdings: " + esc(book.holdings) : "") + "</div>"
-        : "") +
-      '<div class="book-foot">Last update ' + esc(fmtTime(book.last_update)) + "</div>" +
-      "</article>"
+      '<div class="compare">' +
+      '<div class="compare-col"><div class="compare-kicker">Strategy</div>' +
+      '<div class="compare-eq">' +
+      fmtUsd(book.equity) +
+      '</div><div class="compare-line ' +
+      tone(book.pnl) +
+      '">' +
+      fmtPnl(book.pnl) +
+      " · " +
+      fmtPct(book.pnl_pct) +
+      '</div><div class="compare-line">DD ' +
+      fmtPct(book.drawdown_pct, false) +
+      " · WR " +
+      (book.win_rate_pct == null ? "—" : fmtPct(book.win_rate_pct, false)) +
+      "</div></div>" +
+      '<div class="compare-col"><div class="compare-kicker">Random control</div>' +
+      '<div class="compare-eq">' +
+      fmtUsd(book.control.equity) +
+      '</div><div class="compare-line ' +
+      tone(book.control.pnl) +
+      '">' +
+      fmtPnl(book.control.pnl) +
+      " · " +
+      fmtPct(book.control.pnl_pct) +
+      '</div><div class="compare-line">DD ' +
+      fmtPct(book.control.drawdown_pct, false) +
+      " · WR " +
+      (book.control.win_rate_pct == null
+        ? "—"
+        : fmtPct(book.control.win_rate_pct, false)) +
+      "</div></div>" +
+      '<div class="compare-delta">Strategy minus control: <span class="' +
+      tone(delta) +
+      '">' +
+      fmtPnl(delta) +
+      "</span></div></div>"
     );
   }
 
-  function renderDetail(book) {
+  function renderBook(book) {
+    const wr =
+      book.win_rate_pct != null ? fmtPct(book.win_rate_pct, false) : "—";
+    const hasControl =
+      book.control ||
+      (book.curve || []).some(function (p) {
+        return p.control != null;
+      });
+    const legend = hasControl
+      ? '<div class="legend"><span><i style="background:var(--gain)"></i>Strategy</span><span><i style="background:var(--fx-muted)"></i>Random control</span></div>'
+      : "";
     return (
-      '<div class="detail" id="detail-' + esc(book.id) + '">' +
-      '<div class="detail-hdr"><div class="detail-title">' + esc(book.name) +
-      '</div><div class="section-sub">' + book.open_positions.length +
-      " open · " + (book.recent_trades.length || 0) + " recent trades</div></div>" +
-      '<div class="tables"><div class="table-pane"><div class="pane-lbl">Open positions</div>' +
+      '<article class="book ' +
+      esc(book.section) +
+      '" data-book="' +
+      esc(book.id) +
+      '">' +
+      '<div class="book-top"><div><h3 class="book-name">' +
+      esc(book.name) +
+      '</h3><p class="book-mkt">' +
+      esc(book.market || "Paper book") +
+      (book.started ? " · started " + esc(fmtTime(book.started)) : "") +
+      '</p></div><span class="pill ' +
+      esc(book.status) +
+      '">' +
+      esc(statusLabel(book.status)) +
+      "</span></div>" +
+      '<div class="book-hero"><div class="book-eq">' +
+      fmtUsd(book.equity) +
+      '</div><div class="book-pnl"><div class="big ' +
+      tone(book.pnl) +
+      '">' +
+      fmtPnl(book.pnl) +
+      '</div><div class="small ' +
+      tone(book.pnl_pct) +
+      '">' +
+      fmtPct(book.pnl_pct) +
+      "</div></div></div>" +
+      '<div class="book-layout"><div><div class="chart">' +
+      sparkline(book.curve) +
+      "</div>" +
+      legend +
+      compareBlock(book) +
+      '</div><div class="stats">' +
+      '<div class="stat"><div class="stat-lbl">Drawdown</div><div class="stat-val ' +
+      tone(book.drawdown_pct) +
+      '">' +
+      fmtPct(book.drawdown_pct, false) +
+      "</div></div>" +
+      '<div class="stat"><div class="stat-lbl">Open</div><div class="stat-val">' +
+      book.open_positions.length +
+      "</div></div>" +
+      '<div class="stat"><div class="stat-lbl">Closed</div><div class="stat-val">' +
+      (book.closed_trades == null ? "—" : book.closed_trades) +
+      "</div></div>" +
+      '<div class="stat"><div class="stat-lbl">Win rate</div><div class="stat-val">' +
+      wr +
+      "</div></div>" +
+      '<div class="stat"><div class="stat-lbl">Fees</div><div class="stat-val">' +
+      fmtUsd(book.fees) +
+      "</div></div>" +
+      '<div class="stat"><div class="stat-lbl">Funding</div><div class="stat-val ' +
+      tone(book.funding) +
+      '">' +
+      (book.funding == null ? "—" : fmtPnl(book.funding)) +
+      "</div></div>" +
+      '<div class="stat"><div class="stat-lbl">Peak</div><div class="stat-val">' +
+      fmtUsd(book.peak_equity) +
+      "</div></div>" +
+      '<div class="stat"><div class="stat-lbl">Start</div><div class="stat-val">' +
+      fmtUsd(book.start_equity) +
+      "</div></div>" +
+      "</div></div>" +
+      (book.notes || book.holdings
+        ? '<div class="book-notes">' +
+          esc(book.notes || "") +
+          (book.holdings ? " Holdings: " + esc(book.holdings) : "") +
+          "</div>"
+        : "") +
+      '<div class="tabs" role="tablist">' +
+      '<button class="tab" type="button" role="tab" aria-selected="true" data-pane="pos">Positions</button>' +
+      '<button class="tab" type="button" role="tab" aria-selected="false" data-pane="trd">Recent trades</button>' +
+      "</div>" +
+      '<div class="tables-split">' +
+      '<div class="pane on" data-pane="pos"><div class="empty" style="padding-bottom:0">Open positions</div>' +
       positionsTable(book.open_positions) +
-      '</div><div class="table-pane"><div class="pane-lbl">Recent trades</div>' +
+      "</div>" +
+      '<div class="pane" data-pane="trd"><div class="empty" style="padding-bottom:0">Recent trades</div>' +
       tradesTable(book.recent_trades) +
-      "</div></div></div>"
+      "</div></div>" +
+      '<div class="book-foot">Last update ' +
+      esc(fmtTime(book.last_update)) +
+      "</div></article>"
     );
   }
 
   function overviewFrom(books) {
-    const active = books.filter(function (b) { return b.section === "active"; });
-    let equity = 0, start = 0, open = 0, running = 0, fees = 0, funding = 0;
-    let eqN = 0, startN = 0;
+    const active = books.filter(function (b) {
+      return b.section === "active";
+    });
+    let equity = 0,
+      start = 0,
+      open = 0,
+      running = 0,
+      fees = 0,
+      funding = 0;
+    let eqN = 0,
+      startN = 0;
     active.forEach(function (b) {
-      if (b.equity != null) { equity += b.equity; eqN++; }
-      if (b.start_equity != null) { start += b.start_equity; startN++; }
+      if (b.equity != null) {
+        equity += b.equity;
+        eqN++;
+      }
+      if (b.start_equity != null) {
+        start += b.start_equity;
+        startN++;
+      }
       open += b.open_positions.length;
       if (b.status === "running") running++;
       if (b.fees != null) fees += b.fees;
@@ -496,20 +669,44 @@
     });
     const pnl = eqN && startN ? equity - start : null;
     const pnlPct = pnl != null && start ? (pnl / start) * 100 : null;
-    return { equity: eqN ? equity : null, start: startN ? start : null, pnl: pnl, pnlPct: pnlPct, open: open, running: running, books: active.length, fees: fees, funding: funding };
+    return {
+      equity: eqN ? equity : null,
+      start: startN ? start : null,
+      pnl: pnl,
+      pnlPct: pnlPct,
+      open: open,
+      running: running,
+      books: active.length,
+      fees: fees,
+      funding: funding,
+    };
   }
 
   function renderOverview(ov) {
+    $("hero-equity").textContent = fmtUsd(ov.equity);
+    $("hero-pnl").textContent = fmtPnl(ov.pnl);
+    $("hero-pnl").className = "hero-pnl-val " + tone(ov.pnl);
+    $("hero-pnl-pct").textContent = fmtPct(ov.pnlPct);
+    $("hero-pnl-pct").className = "hero-pnl-pct " + tone(ov.pnlPct);
     $("overview").innerHTML =
-      '<div class="ov-card"><div class="ov-lbl">Equity</div><div class="ov-val">' +
-      fmtUsd(ov.equity) + '</div><div class="ov-sub">Start ' + fmtUsd(ov.start) + "</div></div>" +
-      '<div class="ov-card"><div class="ov-lbl">P&amp;L</div><div class="ov-val ' +
-      pnlClass(ov.pnl) + '">' + fmtPnl(ov.pnl) + '</div><div class="ov-sub ' +
-      pnlClass(ov.pnlPct) + '">' + fmtPct(ov.pnlPct) + "</div></div>" +
-      '<div class="ov-card"><div class="ov-lbl">Open positions</div><div class="ov-val">' +
-      ov.open + '</div><div class="ov-sub">' + ov.running + " running / " + ov.books + " books</div></div>" +
-      '<div class="ov-card"><div class="ov-lbl">Fees / funding</div><div class="ov-val">' +
-      fmtUsd(ov.fees) + '</div><div class="ov-sub">Funding ' + fmtPnl(ov.funding) + "</div></div>";
+      '<div class="metric"><div class="metric-lbl">Start equity</div><div class="metric-val">' +
+      fmtUsd(ov.start) +
+      '</div><div class="metric-sub">' +
+      ov.books +
+      " active books</div></div>" +
+      '<div class="metric"><div class="metric-lbl">Open positions</div><div class="metric-val">' +
+      ov.open +
+      '</div><div class="metric-sub">' +
+      ov.running +
+      " running</div></div>" +
+      '<div class="metric"><div class="metric-lbl">Fees</div><div class="metric-val">' +
+      fmtUsd(ov.fees) +
+      '</div><div class="metric-sub">Active books</div></div>' +
+      '<div class="metric"><div class="metric-lbl">Funding</div><div class="metric-val ' +
+      tone(ov.funding) +
+      '">' +
+      fmtPnl(ov.funding) +
+      '</div><div class="metric-sub">Active books</div></div>';
   }
 
   function setChip(id, on) {
@@ -517,46 +714,74 @@
     if (el) el.hidden = !on;
   }
 
+  function bindTabs(root) {
+    root.querySelectorAll(".book").forEach(function (card) {
+      card.querySelectorAll(".tab").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const pane = btn.getAttribute("data-pane");
+          card.querySelectorAll(".tab").forEach(function (t) {
+            t.setAttribute("aria-selected", t === btn ? "true" : "false");
+          });
+          card.querySelectorAll(".pane").forEach(function (p) {
+            p.classList.toggle("on", p.getAttribute("data-pane") === pane);
+          });
+        });
+      });
+    });
+  }
+
   function render(snapshot, meta) {
     const books = snapshot.books || [];
-    const active = books.filter(function (b) { return b.section === "active"; });
-    const retired = books.filter(function (b) { return b.section === "retired"; });
-    const experimental = books.filter(function (b) { return b.section === "experimental"; });
+    const active = books.filter(function (b) {
+      return b.section === "active";
+    });
+    const retired = books.filter(function (b) {
+      return b.section === "retired";
+    });
+    const experimental = books.filter(function (b) {
+      return b.section === "experimental";
+    });
 
     renderOverview(overviewFrom(books));
-    $("active-books").innerHTML = active.map(renderBookCard).join("") || '<div class="empty">No active books in this snapshot.</div>';
-    $("active-details").innerHTML = active.map(renderDetail).join("");
+    $("active-books").innerHTML =
+      active.map(renderBook).join("") ||
+      '<div class="empty">No active books in this snapshot.</div>';
 
     $("retired-section").hidden = !retired.length;
-    $("retired-books").innerHTML = retired.map(renderBookCard).join("");
-    $("retired-details").innerHTML = retired.map(renderDetail).join("");
-    $("retired-sub").textContent = retired.length
-      ? retired.map(function (b) { return b.name; }).join(", ")
-      : "";
+    $("retired-books").innerHTML = retired.map(renderBook).join("");
+    $("retired-sub").textContent = retired
+      .map(function (b) {
+        return b.name;
+      })
+      .join(", ");
 
     $("exp-section").hidden = !experimental.length;
-    $("exp-books").innerHTML = experimental.map(renderBookCard).join("");
+    $("exp-books").innerHTML = experimental.map(renderBook).join("");
+
+    bindTabs(document);
 
     const updatedDate = parseTime(snapshot.updated);
     const ageMs = updatedDate ? Date.now() - updatedDate.getTime() : null;
     const stale = ageMs != null && ageMs > STALE_MS;
-    $("meta-updated").textContent = "Updated " + fmtTime(snapshot.updated);
-    $("meta-source").textContent = meta.sample ? "Source sample snapshot" : "Source bot-data branch";
-    $("chip-source").innerHTML = meta.sample
-      ? '<span class="dot"></span>Sample'
-      : '<span class="dot"></span>Live snapshot';
+    $("hero-meta").textContent =
+      "Updated " +
+      fmtTime(snapshot.updated) +
+      " · refresh every 5 min · " +
+      (meta.sample ? "sample snapshot" : "bot-data branch");
+    $("chip-source").textContent = meta.sample ? "Sample" : "Live snapshot";
     setChip("chip-sample", !!meta.sample);
     setChip("chip-stale", !!stale);
 
     const notices = [];
     if (meta.sample) {
-      notices.push('<div class="notice sample">Showing <strong>sample data</strong>. The live <code>bot-data</code> snapshot could not be loaded yet.</div>');
+      notices.push(
+        '<div class="notice sample">Showing <strong>sample data</strong>. The live <code>bot-data</code> snapshot could not be loaded yet.</div>'
+      );
     }
     if (stale) {
-      notices.push('<div class="notice stale">Snapshot is stale — last update is older than 45 minutes.</div>');
-    }
-    if (snapshot.paper_only === false) {
-      notices.push('<div class="notice">Snapshot is not marked paper-only. Treat figures with caution.</div>');
+      notices.push(
+        '<div class="notice stale">Snapshot is stale — last update is older than 45 minutes.</div>'
+      );
     }
     $("notices").innerHTML = notices.join("");
   }
@@ -575,9 +800,10 @@
     } catch (err) {
       try {
         const raw = await fetchJson(SAMPLE_URL);
-        render(normalizeSnapshot(raw), { sample: true, error: String(err && err.message ? err.message : err) });
+        render(normalizeSnapshot(raw), { sample: true });
       } catch (err2) {
-        $("notices").innerHTML = '<div class="notice stale">Could not load snapshot or sample data.</div>';
+        $("notices").innerHTML =
+          '<div class="notice stale">Could not load snapshot or sample data.</div>';
       }
     }
   }
@@ -588,7 +814,7 @@
     if (!started) {
       started = true;
       loadSnapshot();
-      refreshTimer = setInterval(loadSnapshot, REFRESH_MS);
+      setInterval(loadSnapshot, REFRESH_MS);
     }
   }
 
@@ -607,7 +833,10 @@
     btn.textContent = "Signing in…";
     err.textContent = "";
     try {
-      const result = await _sb.auth.signInWithPassword({ email: email, password: password });
+      const result = await _sb.auth.signInWithPassword({
+        email: email,
+        password: password,
+      });
       if (result.error) {
         err.textContent = result.error.message;
         btn.disabled = false;
@@ -625,6 +854,32 @@
       btn.textContent = "Sign in";
     }
   };
+
+  function bindNav() {
+    const burger = $("lp-burger");
+    const mobileNav = $("lp-mobile-nav");
+    const scrim = $("lp-scrim");
+    const closeBtn = $("lp-mobile-close");
+    if (!burger || !mobileNav || !scrim) return;
+    const open = function () {
+      mobileNav.classList.add("open");
+      scrim.classList.add("open");
+      burger.setAttribute("aria-expanded", "true");
+    };
+    const close = function () {
+      mobileNav.classList.remove("open");
+      scrim.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    };
+    burger.addEventListener("click", open);
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    scrim.addEventListener("click", close);
+    mobileNav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", close);
+    });
+  }
+
+  bindNav();
 
   if (_sb) {
     _sb.auth.onAuthStateChange(function (event, session) {
