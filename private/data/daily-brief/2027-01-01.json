@@ -1,0 +1,871 @@
+{
+  "date": "2027-01-01",
+  "scanDate": "Friday, 1 Jan 2027 (AEST)",
+  "usSession": "US Session: Thu 31 Dec 2026",
+  "timezone": "AEST",
+  "summary": "U.S. stocks fell for a fourth straight day to close 2026 (SPY -0.85% to $723.41, QQQ -1.06%, VIX +5.17% to 17.69) as the 10-year yield jumped 14 bp to 5.20% and WTI rose +5.50% on reports Trump is weighing new Iran strikes. Critical Minerals led the 14 Fynaptix sleeves (+2.66% avg) as FCX surged +12.53% on a new 15% copper tariff, with Autonomous Mobility (+2.15%) and Digital Assets (+1.16%) also green. Quantum (-3.45%) was weakest, and all six ARK funds fell (ARKK -0.80%). U.S. markets are closed Fri 1 Jan for New Year's Day.",
+  "macro": [
+    {
+      "id": "SPY",
+      "label": "SPY",
+      "value": "$723.41",
+      "changePct": -0.85,
+      "detail": "-0.85% (-1.79% 1W)",
+      "tone": "danger"
+    },
+    {
+      "id": "QQQ",
+      "label": "QQQ",
+      "value": "$662.52",
+      "changePct": -1.06,
+      "detail": "-1.06% (-2.43% 1W)",
+      "tone": "danger"
+    },
+    {
+      "id": "VIX",
+      "label": "VIX",
+      "value": "17.69",
+      "changePct": 5.17,
+      "detail": "+5.17% (+12.82% 1W)",
+      "tone": "warning"
+    },
+    {
+      "id": "SOXL",
+      "label": "SOXL",
+      "value": "$33.70",
+      "changePct": -4.86,
+      "detail": "-4.86% (-14.58% 1W)",
+      "tone": "danger"
+    },
+    {
+      "id": "US10Y",
+      "label": "US 10Y Yield",
+      "value": "5.20%",
+      "changePct": 2.44,
+      "detail": "+2.44% (+3.65% 1W) · +14 bp on the day",
+      "tone": "warning"
+    },
+    {
+      "id": "WTI",
+      "label": "WTI Crude",
+      "value": "$80.56",
+      "changePct": 5.5,
+      "detail": "+5.50% (-0.76% 1W) · Iran strike risk",
+      "tone": null
+    },
+    {
+      "id": "BTC",
+      "label": "Bitcoin",
+      "value": "$49,389",
+      "changePct": -1.12,
+      "detail": "-1.12% (+5.08% 1W) · At scan time",
+      "tone": "danger"
+    },
+    {
+      "id": "GOLD",
+      "label": "Gold",
+      "value": "$3,579.83",
+      "changePct": 1.54,
+      "detail": "+1.54% (-1.26% 1W)",
+      "tone": "success"
+    },
+    {
+      "id": "ARKK",
+      "label": "ARKK (ARK gauge)",
+      "value": "$74.07",
+      "changePct": -0.8,
+      "detail": "-0.80% (-4.12% 1W) · ARK Innovation (flagship)",
+      "tone": "danger"
+    },
+    {
+      "id": "ARKQ",
+      "label": "ARKQ (ARK gauge)",
+      "value": "$103.54",
+      "changePct": -0.62,
+      "detail": "-0.62% (-3.59% 1W) · ARK Autonomous Tech & Robotics",
+      "tone": "danger"
+    },
+    {
+      "id": "ARKG",
+      "label": "ARKG (ARK gauge)",
+      "value": "$44.16",
+      "changePct": -1.06,
+      "detail": "-1.06% (-3.86% 1W) · ARK Genomic Revolution",
+      "tone": "danger"
+    },
+    {
+      "id": "ARKX",
+      "label": "ARKX (ARK gauge)",
+      "value": "$28.46",
+      "changePct": -0.56,
+      "detail": "-0.56% (-3.33% 1W) · ARK Space & Defense Innovation",
+      "tone": "danger"
+    },
+    {
+      "id": "ARKF",
+      "label": "ARKF (ARK gauge)",
+      "value": "$40.31",
+      "changePct": -0.32,
+      "detail": "-0.32% (-3.47% 1W) · ARK Fintech Innovation",
+      "tone": "danger"
+    },
+    {
+      "id": "ARKW",
+      "label": "ARKW (ARK gauge)",
+      "value": "$145.28",
+      "changePct": -0.51,
+      "detail": "-0.51% (-2.69% 1W) · ARK Next Generation Internet",
+      "tone": "danger"
+    }
+  ],
+  "themes": [
+    {
+      "lead": "Macro & Rates",
+      "title": "Fourth straight loss to close 2026: SPY -0.85%, QQQ -1.06% as the 10-year jumps 14 bp to 5.20%",
+      "detail": "The S&P 500 fell 0.90% to 7,265.61 and the Nasdaq 0.96%, leaving the Nasdaq 11.3% below its Oct 6 high; 10 of 11 S&P sectors fell, with industrials worst (Pulsafi). Rate-hike bets after Wednesday's Fed minutes kept pressure on tech. Initial jobless claims rose to 188K, below the 190K expected (StockAnalysis). VIX rose +5.17% to 17.69.",
+      "status": "Primary driver",
+      "tone": "warning"
+    },
+    {
+      "lead": "Oil & Geopolitics",
+      "title": "WTI +5.50% to $80.56 as Trump weighs new Iran strikes",
+      "detail": "The New York Times reported President Trump is weighing new major strikes on Iran but has not decided, and Yemen's Houthis claimed new attacks on Saudi energy sites (OilPrice.com). Gold rose +1.54%; airlines fell (UAL, DAL per Motley Fool)."
+    },
+    {
+      "lead": "Critical Minerals",
+      "title": "Copper tariff lifts the sleeve (+2.66% avg): FCX +12.53%, LAC +5.22%",
+      "detail": "A 15% U.S. tariff on refined copper imports starts Jan 1, 2027 and doubles to 30% in 2028, making Freeport the biggest domestic beneficiary (Investing.com). CRML (+2.89%) and REMX (+2.41%) also rose.",
+      "status": "Top sector",
+      "tone": "success"
+    },
+    {
+      "lead": "Mobility & Digital Assets",
+      "title": "Two other green sleeves: Autonomous Mobility +2.15% (PONY +5.97%), Digital Assets +1.16% (MSTR +2.69%)",
+      "detail": "Crypto equities rose even as Bitcoin slipped about 1.1% to about $49,400 on the year's last day."
+    },
+    {
+      "lead": "Quantum",
+      "title": "Weakest sleeve (-3.45% avg): RGTI -5.44%, IONQ -4.22%, QBTS -4.09%",
+      "detail": "Quantum stocks ended 2026 soft; 24/7 Wall St. puts QBTS down about 68% for the year, RGTI 55% and IONQ 27%. IONQ joins the S&P MidCap 400 on Jan 4.",
+      "status": "Weakest sector",
+      "tone": "danger"
+    },
+    {
+      "lead": "AI & Chips",
+      "title": "SOXL -4.86% (-14.58% on the week); all ten AI & Compute names fell",
+      "detail": "ORCL (-2.10%) and AVGO (-1.74%) led declines as yields rose; Power & Grid (-2.00%) and Data Centres (-2.02%) also fell, and all six ARK funds closed lower (ARKK -0.80%)."
+    }
+  ],
+  "sectors": [
+    {
+      "name": "AI & Compute",
+      "catalyst": "Every name fell as the 10-year yield jumped 14 bp to 5.20% and the Nasdaq slipped further into correction territory, 11.3% below its Oct 6 high (Pulsafi). SOXL fell -4.86% (-14.58% on the week) and ORCL -2.10%; GOOGL (-0.28%) and META (-0.29%) held up best. The Export Controls Modernization Act, including the Blackwell ban on China, takes effect Jan 1.",
+      "tickers": [
+        {
+          "ticker": "NVDA",
+          "sector": "AI & Compute",
+          "price": "$134.85",
+          "changePct": -1.33,
+          "note": "-3.69% 1W"
+        },
+        {
+          "ticker": "AVGO",
+          "sector": "AI & Compute",
+          "price": "$386.85",
+          "changePct": -1.74,
+          "note": "-3.29% 1W"
+        },
+        {
+          "ticker": "AMD",
+          "sector": "AI & Compute",
+          "price": "$466.37",
+          "changePct": -1.41,
+          "note": "-3.78% 1W"
+        },
+        {
+          "ticker": "TSM",
+          "sector": "AI & Compute",
+          "price": "$339.09",
+          "changePct": -0.67,
+          "note": "-3.08% 1W"
+        },
+        {
+          "ticker": "MSFT",
+          "sector": "AI & Compute",
+          "price": "$457.31",
+          "changePct": -1.05,
+          "note": "-1.71% 1W"
+        },
+        {
+          "ticker": "GOOGL",
+          "sector": "AI & Compute",
+          "price": "$281.25",
+          "changePct": -0.28,
+          "note": "-3.52% 1W"
+        },
+        {
+          "ticker": "AMZN",
+          "sector": "AI & Compute",
+          "price": "$270.02",
+          "changePct": -0.67,
+          "note": "-1.69% 1W"
+        },
+        {
+          "ticker": "META",
+          "sector": "AI & Compute",
+          "price": "$703.13",
+          "changePct": -0.29,
+          "note": "-3.91% 1W"
+        },
+        {
+          "ticker": "ORCL",
+          "sector": "AI & Compute",
+          "price": "$111.04",
+          "changePct": -2.1,
+          "note": "Weakest megacap AI name (-7.09% 1W)"
+        },
+        {
+          "ticker": "SOXL",
+          "sector": "AI & Compute",
+          "price": "$33.70",
+          "changePct": -4.86,
+          "note": "Chips extend slide (-14.58% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "Robotics",
+      "catalyst": "Industrials were the weakest S&P 500 sector (-1.49%, Pulsafi). SYM fell -4.39% and ROK -1.83%; TSLA (+0.63%) and ISRG (+0.16%) were the only gainers.",
+      "tickers": [
+        {
+          "ticker": "SYM",
+          "sector": "Robotics",
+          "price": "$30.72",
+          "changePct": -4.39,
+          "note": "Closed well below key moving averages (Traders Union) (-8.57% 1W)"
+        },
+        {
+          "ticker": "ISRG",
+          "sector": "Robotics",
+          "price": "$430.44",
+          "changePct": 0.16,
+          "note": "-1.60% 1W"
+        },
+        {
+          "ticker": "ROK",
+          "sector": "Robotics",
+          "price": "$390.72",
+          "changePct": -1.83,
+          "note": "-3.14% 1W"
+        },
+        {
+          "ticker": "TSLA",
+          "sector": "Robotics",
+          "price": "$389.99",
+          "changePct": 0.63,
+          "note": "-2.32% 1W"
+        },
+        {
+          "ticker": "TER",
+          "sector": "Robotics",
+          "price": "$215.25",
+          "changePct": -0.89,
+          "note": "-3.71% 1W"
+        }
+      ]
+    },
+    {
+      "name": "Defense Tech",
+      "catalyst": "All six names slipped modestly despite renewed Iran tension: the New York Times reported President Trump is weighing new major strikes on Iran but has not decided (OilPrice.com). KTOS fell -1.58% (-6.39% 1W); PLTR -1.12% but still +1.27% on the week.",
+      "tickers": [
+        {
+          "ticker": "ONDS",
+          "sector": "Defense Tech",
+          "price": "$4.83",
+          "changePct": -1.23,
+          "note": "-0.10% 1W"
+        },
+        {
+          "ticker": "RCAT",
+          "sector": "Defense Tech",
+          "price": "$2.22",
+          "changePct": -1.33,
+          "note": "-2.20% 1W"
+        },
+        {
+          "ticker": "PLTR",
+          "sector": "Defense Tech",
+          "price": "$210.54",
+          "changePct": -1.12,
+          "note": "+1.27% 1W"
+        },
+        {
+          "ticker": "LHX",
+          "sector": "Defense Tech",
+          "price": "$273.50",
+          "changePct": -0.87,
+          "note": "-0.18% 1W"
+        },
+        {
+          "ticker": "KTOS",
+          "sector": "Defense Tech",
+          "price": "$31.80",
+          "changePct": -1.58,
+          "note": "-6.39% 1W"
+        },
+        {
+          "ticker": "AVAV",
+          "sector": "Defense Tech",
+          "price": "$127.37",
+          "changePct": -1.01,
+          "note": "-7.47% 1W"
+        }
+      ]
+    },
+    {
+      "name": "Nuclear & SMRs",
+      "catalyst": "Mixed: fuel and reactor names CCJ (+0.66%), BWXT (+0.50%) and SMR (+0.35%) rose, while power producers VST (-2.67%) and CEG (-1.40%) fell as yields jumped.",
+      "tickers": [
+        {
+          "ticker": "SMR",
+          "sector": "Nuclear & SMRs",
+          "price": "$2.86",
+          "changePct": 0.35,
+          "note": "+1.78% 1W"
+        },
+        {
+          "ticker": "OKLO",
+          "sector": "Nuclear & SMRs",
+          "price": "$19.24",
+          "changePct": -1.08,
+          "note": "-4.37% 1W"
+        },
+        {
+          "ticker": "VST",
+          "sector": "Nuclear & SMRs",
+          "price": "$138.68",
+          "changePct": -2.67,
+          "note": "Rate-sensitive power names fell as yields jumped (-6.32% 1W)"
+        },
+        {
+          "ticker": "LEU",
+          "sector": "Nuclear & SMRs",
+          "price": "$75.80",
+          "changePct": -1.17,
+          "note": "-3.70% 1W"
+        },
+        {
+          "ticker": "CCJ",
+          "sector": "Nuclear & SMRs",
+          "price": "$65.91",
+          "changePct": 0.66,
+          "note": "-2.12% 1W"
+        },
+        {
+          "ticker": "GEV",
+          "sector": "Nuclear & SMRs",
+          "price": "$796.68",
+          "changePct": -1.28,
+          "note": "-1.89% 1W"
+        },
+        {
+          "ticker": "BWXT",
+          "sector": "Nuclear & SMRs",
+          "price": "$137.60",
+          "changePct": 0.5,
+          "note": "-2.30% 1W"
+        },
+        {
+          "ticker": "CEG",
+          "sector": "Nuclear & SMRs",
+          "price": "$267.20",
+          "changePct": -1.4,
+          "note": "-5.33% 1W"
+        }
+      ]
+    },
+    {
+      "name": "Critical Minerals",
+      "tag": "Top sector",
+      "catalyst": "FCX surged +12.53% after President Trump signed a proclamation imposing a 15% tariff on refined copper imports from Jan 1, 2027, doubling to 30% on Jan 1, 2028; LME copper jumped as much as 9% (Investing.com). LAC (+5.22%), CRML (+2.89%) and REMX (+2.41%) also rose. USAR (-2.71%) and UUUU (-1.20%) cooled but stay up on the week ahead of the Jan 1 Pentagon ban on Chinese magnets; China's pause of its 2025 rare-earth export rules runs to Jan 10 (Export.cn).",
+      "tickers": [
+        {
+          "ticker": "USAR",
+          "sector": "Critical Minerals",
+          "price": "$6.45",
+          "changePct": -2.71,
+          "note": "Cools after big week (+21.24% 1W)"
+        },
+        {
+          "ticker": "MP",
+          "sector": "Critical Minerals",
+          "price": "$42.14",
+          "changePct": 0.21,
+          "note": "+11.93% 1W"
+        },
+        {
+          "ticker": "LAC",
+          "sector": "Critical Minerals",
+          "price": "$1.21",
+          "changePct": 5.22,
+          "note": "Lithium bounce (+2.54% 1W)"
+        },
+        {
+          "ticker": "UUUU",
+          "sector": "Critical Minerals",
+          "price": "$6.56",
+          "changePct": -1.2,
+          "note": "+5.81% 1W"
+        },
+        {
+          "ticker": "ALB",
+          "sector": "Critical Minerals",
+          "price": "$81.12",
+          "changePct": 1.96,
+          "note": "-0.27% 1W"
+        },
+        {
+          "ticker": "REMX",
+          "sector": "Critical Minerals",
+          "price": "$48.38",
+          "changePct": 2.41,
+          "note": "+3.82% 1W"
+        },
+        {
+          "ticker": "FCX",
+          "sector": "Critical Minerals",
+          "price": "$56.30",
+          "changePct": 12.53,
+          "note": "Copper tariff winner: 15% tariff on refined copper imports from Jan 1 (+8.75% 1W)"
+        },
+        {
+          "ticker": "CRML",
+          "sector": "Critical Minerals",
+          "price": "$3.735",
+          "changePct": 2.89,
+          "note": "Still up sharply on the week (+40.41% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "Space Economy",
+      "catalyst": "All six fell, led by RKLB (-2.82%) and LUNR (-2.51%), capping one of the sleeve's weakest weeks (ASTS -12.94%, LUNR -10.69% 1W).",
+      "tickers": [
+        {
+          "ticker": "RDW",
+          "sector": "Space Economy",
+          "price": "$5.97",
+          "changePct": -1.65,
+          "note": "-4.02% 1W"
+        },
+        {
+          "ticker": "UFO",
+          "sector": "Space Economy",
+          "price": "$40.22",
+          "changePct": -0.4,
+          "note": "-3.71% 1W"
+        },
+        {
+          "ticker": "LUNR",
+          "sector": "Space Economy",
+          "price": "$8.94",
+          "changePct": -2.51,
+          "note": "-10.69% 1W"
+        },
+        {
+          "ticker": "RKLB",
+          "sector": "Space Economy",
+          "price": "$51.95",
+          "changePct": -2.82,
+          "note": "-8.92% 1W"
+        },
+        {
+          "ticker": "PL",
+          "sector": "Space Economy",
+          "price": "$11.53",
+          "changePct": -0.95,
+          "note": "-9.36% 1W"
+        },
+        {
+          "ticker": "ASTS",
+          "sector": "Space Economy",
+          "price": "$24.83",
+          "changePct": -1.43,
+          "note": "-12.94% 1W"
+        }
+      ]
+    },
+    {
+      "name": "Energy Storage",
+      "catalyst": "EOSE (-4.19%) and FLNC (-3.81%) led the losses; QS (+0.20%) was the lone gainer. EOSE is still +11.11% on the week.",
+      "tickers": [
+        {
+          "ticker": "EOSE",
+          "sector": "Energy Storage",
+          "price": "$1.60",
+          "changePct": -4.19,
+          "note": "Gives back part of weekly gain (+11.11% 1W)"
+        },
+        {
+          "ticker": "FLNC",
+          "sector": "Energy Storage",
+          "price": "$5.81",
+          "changePct": -3.81,
+          "note": "-7.48% 1W"
+        },
+        {
+          "ticker": "ENPH",
+          "sector": "Energy Storage",
+          "price": "$21.42",
+          "changePct": -0.97,
+          "note": "-0.19% 1W"
+        },
+        {
+          "ticker": "GRID",
+          "sector": "Energy Storage",
+          "price": "$157.80",
+          "changePct": -1.12,
+          "note": "-1.96% 1W"
+        },
+        {
+          "ticker": "QS",
+          "sector": "Energy Storage",
+          "price": "$2.535",
+          "changePct": 0.2,
+          "note": "-0.98% 1W"
+        }
+      ]
+    },
+    {
+      "name": "AI Biotech & Multiomics",
+      "catalyst": "Held up better than tech: GH (+0.35%) was the only gainer, LLY fell -0.93% and RXRX -1.88%; XBI slipped -0.41%.",
+      "tickers": [
+        {
+          "ticker": "LLY",
+          "sector": "AI Biotech & Multiomics",
+          "price": "$1,326.73",
+          "changePct": -0.93,
+          "note": "-0.54% 1W"
+        },
+        {
+          "ticker": "RXRX",
+          "sector": "AI Biotech & Multiomics",
+          "price": "$2.875",
+          "changePct": -1.88,
+          "note": "-0.86% 1W"
+        },
+        {
+          "ticker": "SDGR",
+          "sector": "AI Biotech & Multiomics",
+          "price": "$24.06",
+          "changePct": -1.27,
+          "note": "-0.25% 1W"
+        },
+        {
+          "ticker": "GH",
+          "sector": "AI Biotech & Multiomics",
+          "price": "$174.37",
+          "changePct": 0.35,
+          "note": "-0.85% 1W"
+        },
+        {
+          "ticker": "ILMN",
+          "sector": "AI Biotech & Multiomics",
+          "price": "$232.52",
+          "changePct": -0.32,
+          "note": "+0.12% 1W"
+        },
+        {
+          "ticker": "XBI",
+          "sector": "AI Biotech & Multiomics",
+          "price": "$152.01",
+          "changePct": -0.41,
+          "note": "-3.47% 1W"
+        },
+        {
+          "ticker": "RLAY",
+          "sector": "AI Biotech & Multiomics",
+          "price": "$24.72",
+          "changePct": -0.6,
+          "note": "-5.00% 1W"
+        },
+        {
+          "ticker": "TEM",
+          "sector": "AI Biotech & Multiomics",
+          "price": "$64.15",
+          "changePct": -0.93,
+          "note": "-4.75% 1W"
+        }
+      ]
+    },
+    {
+      "name": "Quantum",
+      "tag": "Weakest sector",
+      "catalyst": "Quantum stocks ended 2026 on a soft note: RGTI -5.44%, IONQ -4.22%, QBTS -4.09%. 24/7 Wall St. puts QBTS down about 68% in 2026, RGTI 55% and IONQ 27%. IONQ gave back part of its index lift ahead of joining the S&P MidCap 400 on Jan 4.",
+      "tickers": [
+        {
+          "ticker": "QBTS",
+          "sector": "Quantum",
+          "price": "$8.45",
+          "changePct": -4.09,
+          "note": "Down about 68% in 2026 (24/7 Wall St.) (-5.16% 1W)"
+        },
+        {
+          "ticker": "IBM",
+          "sector": "Quantum",
+          "price": "$279.22",
+          "changePct": -2.23,
+          "note": "-0.84% 1W"
+        },
+        {
+          "ticker": "RGTI",
+          "sector": "Quantum",
+          "price": "$9.90",
+          "changePct": -5.44,
+          "note": "Quantum names end 2026 soft (-7.13% 1W)"
+        },
+        {
+          "ticker": "QTUM",
+          "sector": "Quantum",
+          "price": "$124.41",
+          "changePct": -1.26,
+          "note": "-2.99% 1W"
+        },
+        {
+          "ticker": "IONQ",
+          "sector": "Quantum",
+          "price": "$32.49",
+          "changePct": -4.22,
+          "note": "Gives back part of S&P MidCap 400 lift (+3.85% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "Power & Grid Infrastructure",
+      "catalyst": "All four fell with industrials as higher yields weighed on capex-heavy names: VRT -2.46%, NVT -2.04%, ETN -2.01%, PWR -1.49%.",
+      "tickers": [
+        {
+          "ticker": "VRT",
+          "sector": "Power & Grid Infrastructure",
+          "price": "$176.13",
+          "changePct": -2.46,
+          "note": "-5.43% 1W"
+        },
+        {
+          "ticker": "ETN",
+          "sector": "Power & Grid Infrastructure",
+          "price": "$324.49",
+          "changePct": -2.01,
+          "note": "-3.23% 1W"
+        },
+        {
+          "ticker": "PWR",
+          "sector": "Power & Grid Infrastructure",
+          "price": "$659.30",
+          "changePct": -1.49,
+          "note": "-1.06% 1W"
+        },
+        {
+          "ticker": "NVT",
+          "sector": "Power & Grid Infrastructure",
+          "price": "$115.95",
+          "changePct": -2.04,
+          "note": "-4.51% 1W"
+        }
+      ]
+    },
+    {
+      "name": "Cybersecurity & AI Security",
+      "catalyst": "Gave back part of Wednesday's rally after the Google Gemini code theft: PANW -1.67%, NET -1.58%. Every name is still up 3–4% on the week (ZS +4.23%, CRWD +4.08% 1W).",
+      "tickers": [
+        {
+          "ticker": "CRWD",
+          "sector": "Cybersecurity & AI Security",
+          "price": "$269.57",
+          "changePct": -0.93,
+          "note": "+4.08% 1W"
+        },
+        {
+          "ticker": "PANW",
+          "sector": "Cybersecurity & AI Security",
+          "price": "$514.17",
+          "changePct": -1.67,
+          "note": "+3.27% 1W"
+        },
+        {
+          "ticker": "ZS",
+          "sector": "Cybersecurity & AI Security",
+          "price": "$301.12",
+          "changePct": -1.07,
+          "note": "+4.23% 1W"
+        },
+        {
+          "ticker": "NET",
+          "sector": "Cybersecurity & AI Security",
+          "price": "$410.41",
+          "changePct": -1.58,
+          "note": "+3.92% 1W"
+        },
+        {
+          "ticker": "CIBR",
+          "sector": "Cybersecurity & AI Security",
+          "price": "$122.77",
+          "changePct": -1.23,
+          "note": "+3.42% 1W"
+        }
+      ]
+    },
+    {
+      "name": "Data Centres & Networking",
+      "catalyst": "IREN (-3.14%), CIEN (-2.57%), ANET (-2.24%) and COHR (-2.07%) fell; optical names close a rough week (CRDO -8.02%, COHR -6.84% 1W).",
+      "tickers": [
+        {
+          "ticker": "ANET",
+          "sector": "Data Centres & Networking",
+          "price": "$228.02",
+          "changePct": -2.24,
+          "note": "-1.65% 1W"
+        },
+        {
+          "ticker": "EQIX",
+          "sector": "Data Centres & Networking",
+          "price": "$1,049.22",
+          "changePct": -1.47,
+          "note": "-1.20% 1W"
+        },
+        {
+          "ticker": "CRDO",
+          "sector": "Data Centres & Networking",
+          "price": "$87.68",
+          "changePct": -0.62,
+          "note": "-8.02% 1W"
+        },
+        {
+          "ticker": "COHR",
+          "sector": "Data Centres & Networking",
+          "price": "$239.46",
+          "changePct": -2.07,
+          "note": "-6.84% 1W"
+        },
+        {
+          "ticker": "CIEN",
+          "sector": "Data Centres & Networking",
+          "price": "$254.40",
+          "changePct": -2.57,
+          "note": "-6.47% 1W"
+        },
+        {
+          "ticker": "IREN",
+          "sector": "Data Centres & Networking",
+          "price": "$12.63",
+          "changePct": -3.14,
+          "note": "Neocloud weakness continues (+0.88% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "Digital Assets & Tokenisation",
+      "catalyst": "MSTR (+2.69%), COIN (+1.24%) and CRCL (+1.18%) rose even as Bitcoin slipped about 1.1% to about $49,400; Bitcoin ends 2026 down roughly 44% (Bitcoin Insider). HOOD fell -0.46%.",
+      "tickers": [
+        {
+          "ticker": "COIN",
+          "sector": "Digital Assets & Tokenisation",
+          "price": "$94.46",
+          "changePct": 1.24,
+          "note": "-6.66% 1W"
+        },
+        {
+          "ticker": "HOOD",
+          "sector": "Digital Assets & Tokenisation",
+          "price": "$69.96",
+          "changePct": -0.46,
+          "note": "-11.62% 1W"
+        },
+        {
+          "ticker": "CRCL",
+          "sector": "Digital Assets & Tokenisation",
+          "price": "$43.89",
+          "changePct": 1.18,
+          "note": "-9.41% 1W"
+        },
+        {
+          "ticker": "MSTR",
+          "sector": "Digital Assets & Tokenisation",
+          "price": "$64.10",
+          "changePct": 2.69,
+          "note": "Top Digital Assets gainer (+0.38% 1W)"
+        }
+      ]
+    },
+    {
+      "name": "Autonomous Mobility",
+      "catalyst": "PONY (+5.97%) led a rebound, with JOBY +1.51% and ACHR +1.10%; KDK was flat. No company-specific catalyst confirmed for PONY's move.",
+      "tickers": [
+        {
+          "ticker": "KDK",
+          "sector": "Autonomous Mobility",
+          "price": "$1.29",
+          "changePct": 0,
+          "note": "-1.53% 1W"
+        },
+        {
+          "ticker": "PONY",
+          "sector": "Autonomous Mobility",
+          "price": "$2.84",
+          "changePct": 5.97,
+          "note": "Led Autonomous Mobility rebound (-5.33% 1W)"
+        },
+        {
+          "ticker": "JOBY",
+          "sector": "Autonomous Mobility",
+          "price": "$3.36",
+          "changePct": 1.51,
+          "note": "-6.67% 1W"
+        },
+        {
+          "ticker": "ACHR",
+          "sector": "Autonomous Mobility",
+          "price": "$2.76",
+          "changePct": 1.1,
+          "note": "-5.48% 1W"
+        }
+      ]
+    }
+  ],
+  "upcoming": [
+    {
+      "when": "Fri 1 Jan 2027",
+      "title": "U.S. markets closed; copper tariff, chip export law and Pentagon magnet ban take effect",
+      "detail": "The 15% refined-copper tariff, the Export Controls Modernization Act (including the Blackwell ban on China) and the defense ban on Chinese rare-earth magnets all start Jan 1. Watch FCX, MP, USAR, CRML and NVDA."
+    },
+    {
+      "when": "Mon 4 Jan 2027",
+      "title": "First U.S. session of 2027; IonQ joins the S&P MidCap 400",
+      "detail": "IonQ replaces Equitable Holdings before the open; index funds buy around the change."
+    },
+    {
+      "when": "Tue 5 – Sat 9 Jan (U.S.)",
+      "title": "CES 2027, Las Vegas",
+      "detail": "NVIDIA lists CES 2027 as Jan 5–9. A read on AI PCs, robotics and autonomous driving for the AI & Compute, Robotics and Autonomous Mobility sleeves."
+    },
+    {
+      "when": "Wed 6 Jan, 1:00 AM AEST",
+      "title": "ISM Manufacturing PMI (Dec) and JOLTS Job Openings (Nov)",
+      "detail": "ISM previous 55.4, forecast 55.1. JOLTS previous 7.739M, forecast 7.75M."
+    },
+    {
+      "when": "Fri 8 Jan, 11:30 PM AEST",
+      "title": "December Nonfarm Payrolls and Unemployment Rate",
+      "detail": "Payrolls previous -6K, forecast +67K. Unemployment previous 4.0%, forecast 4.1%. With the 10-year at 5.20%, the first big rates test of 2027."
+    },
+    {
+      "when": "Sun 10 Jan 2027",
+      "title": "China's rare-earth export-control pause expires",
+      "detail": "China's suspension of six 2025 export rules (rare earths, magnets, battery materials, graphite anodes) runs to Jan 10 (Export.cn). An extension or lapse is a key driver for the Critical Minerals sleeve."
+    }
+  ],
+  "watchNote": {
+    "lead": "U.S. markets closed today",
+    "detail": "U.S. markets are closed Friday, 1 Jan for New Year's Day. Thursday 31 Dec was the final session of 2026; the next session is Monday, 4 Jan (U.S. time)."
+  }
+}
