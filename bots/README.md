@@ -2,6 +2,19 @@
 
 The live page is [`/bots/`](https://fynaptix.com/bots/). It shows Jeremy’s paper books only. No real money is traded from this page.
 
+## Access gate
+
+Vercel Routing Middleware in [`middleware.js`](../middleware.js) password-protects `/bots` and every path under it, including `/bots/setup/`, `/bots/archive/`, and `/bots/?bot=` detail views. The password is never stored in the repo.
+
+Set these Vercel environment variables for Production, and for Preview if preview deployments should use the same gate:
+
+- `BOTS_PASSWORD` — the shared password entered on the login form
+- `BOTS_AUTH_SECRET` — a long random string used to sign the login cookie
+
+If either variable is missing, `/bots/` returns 503 and stays closed. A successful login sets an HttpOnly cookie for 14 days. Open [`/bots/logout`](https://fynaptix.com/bots/logout) to clear it.
+
+`/private/` has no server-side gate. Those pages are public HTML with `noindex` only. This bots gate does not run on `/private/` or any other route.
+
 The overview lists every book in Active, Experimental, and Retired groups. Open a book at `/bots/?bot=<id>` (for example `/bots/?bot=xsmom_p`) for the full curve, stats, positions, and trades. The back button returns to the overview.
 
 ## Data source
